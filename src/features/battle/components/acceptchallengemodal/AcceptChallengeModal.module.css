@@ -1,0 +1,98 @@
+.modal
+{
+ width: 700px;
+}
+
+
+.content
+{
+ display: flex;
+ flex-direction: column;
+ gap: var(--space-xl);
+}
+
+
+.opponent
+{
+ display: flex;
+ flex-direction: row;
+ flex-wrap: wrap;
+ align-items: center;
+ justify-content: space-between;
+ gap: var(--space-md);
+ padding: var(--space-sm) var(--space-lg);
+ background-color: var(--bg-light);
+ border: 1px solid var(--border-dark);
+ border-radius: var(--radius-lg);
+}
+
+
+.user
+{
+ display: flex;
+ flex-direction: row;
+ align-items: center;
+ gap: var(--space-md);
+}
+
+
+.info
+{
+ display: flex;
+ flex-direction: column;
+ gap: var(--space-xs);
+}
+
+
+.label
+{
+ color: var(--text-primary);
+}
+
+
+.separation
+{
+ width: 1px;
+ height: 60px;
+ background-color: var(--border-dark);
+}
+
+
+.mode
+{
+ display: flex;
+ flex-direction: row;
+ align-items: center;
+ gap: var(--space-sm);
+}
+
+
+.deck
+{
+ display: flex;
+ flex-direction: column;
+ gap: var(--space-xs);
+}
+
+
+.actions
+{
+ display: flex;
+ flex-direction: row;
+ gap: var(--space-sm);
+}
+
+
+.button
+{
+ flex: 1;
+}
+
+
+@media (max-width: 600px)
+{
+ .separation
+ {
+  display: none;
+ }
+}

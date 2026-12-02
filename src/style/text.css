@@ -1,0 +1,180 @@
+/* Classi tipografiche pronte, una per ogni stile di testo di Figma.
+   Si usano insieme alle classi dei CSS Modules:
+   className={`text-h4 ${styles.name}`}
+   Il colore resta al componente. */
+
+
+/* headings/* */
+
+.text-h1
+{
+ font-family: var(--font-heading);
+ font-size: var(--size-h1);
+ font-style: italic;
+ font-weight: 800;
+ line-height: var(--line-h1);
+}
+
+
+.text-h2
+{
+ font-family: var(--font-heading);
+ font-size: var(--size-h2);
+ font-style: italic;
+ font-weight: 700;
+ line-height: var(--line-h2);
+}
+
+
+.text-h3
+{
+ font-family: var(--font-heading);
+ font-size: var(--size-h3);
+ font-style: italic;
+ font-weight: 700;
+ line-height: var(--line-h3);
+}
+
+
+.text-h4
+{
+ font-family: var(--font-body);
+ font-size: var(--size-h4);
+ font-weight: 700;
+ line-height: var(--line-h4);
+}
+
+
+.text-h5
+{
+ font-family: var(--font-body);
+ font-size: var(--size-h5);
+ font-weight: 700;
+ line-height: var(--line-h5);
+}
+
+
+.text-h6
+{
+ font-family: var(--font-body);
+ font-size: var(--size-h6);
+ font-weight: 700;
+ line-height: var(--line-h6);
+}
+
+
+/* body/* */
+
+.text-display
+{
+ font-family: var(--font-heading);
+ font-size: var(--size-display);
+ font-style: italic;
+ font-weight: 900;
+ line-height: normal;
+ letter-spacing: -1px;
+}
+
+
+.text-title
+{
+ font-family: var(--font-heading);
+ font-size: var(--size-title);
+ font-style: italic;
+ font-weight: 700;
+ line-height: normal;
+}
+
+
+.text-subtitle
+{
+ font-family: var(--font-body);
+ font-size: var(--size-subtitle);
+ font-style: italic;
+ font-weight: 500;
+ line-height: normal;
+}
+
+
+.text-body-bold-uppercase
+{
+ font-family: var(--font-body);
+ font-size: var(--size-body-bold-uppercase);
+ font-weight: 700;
+ line-height: normal;
+ text-transform: uppercase;
+}
+
+
+.text-body-big
+{
+ font-family: var(--font-body);
+ font-size: var(--size-body-big);
+ font-weight: 500;
+ line-height: normal;
+}
+
+
+.text-body-semi-bold
+{
+ font-family: var(--font-body);
+ font-size: var(--size-body-semi-bold);
+ font-weight: 600;
+ line-height: normal;
+}
+
+
+.text-body
+{
+ font-family: var(--font-body);
+ font-size: var(--size-body);
+ font-weight: 500;
+ line-height: normal;
+}
+
+
+.text-body-small
+{
+ font-family: var(--font-body);
+ font-size: var(--size-body-small);
+ font-weight: 500;
+ line-height: normal;
+}
+
+
+.text-button
+{
+ font-family: var(--font-heading);
+ font-size: var(--size-button);
+ font-style: italic;
+ font-weight: 700;
+ line-height: normal;
+}
+
+
+.text-button-small
+{
+ font-family: var(--font-heading);
+ font-size: var(--size-button-small);
+ font-style: italic;
+ font-weight: 700;
+ line-height: normal;
+}
+
+
+.text-label
+{
+ font-family: var(--font-body);
+ font-size: var(--size-label);
+ font-weight: 600;
+ line-height: var(--line-label);
+}
+
+
+.text-stat
+{
+ font-family: var(--font-body);
+ font-size: var(--size-stat);
+ font-weight: 700;
+ line-height: normal;
+}

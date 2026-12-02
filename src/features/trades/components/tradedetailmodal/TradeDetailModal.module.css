@@ -1,0 +1,133 @@
+.modal
+{
+ width: 1000px;
+}
+
+
+.content
+{
+ display: flex;
+ flex-direction: column;
+ gap: var(--space-xl);
+}
+
+
+.info
+{
+ display: flex;
+ flex-direction: row;
+ flex-wrap: wrap;
+ align-items: center;
+ justify-content: space-between;
+ gap: var(--space-md);
+ padding: var(--space-sm) var(--space-lg);
+ background-color: var(--bg-light);
+ border: 1px solid var(--border-dark);
+ border-radius: var(--radius-lg);
+}
+
+
+.user
+{
+ display: flex;
+ flex-direction: row;
+ align-items: center;
+ gap: var(--space-md);
+}
+
+
+.data
+{
+ display: flex;
+ flex-direction: column;
+ gap: var(--space-xxs);
+}
+
+
+.label
+{
+ color: var(--text-primary);
+}
+
+
+.separation
+{
+ width: 1px;
+ height: 48px;
+ background-color: var(--border-dark);
+}
+
+
+.time
+{
+ display: flex;
+ flex-direction: row;
+ align-items: center;
+ gap: var(--space-xxs);
+}
+
+
+.trade
+{
+ display: flex;
+ flex-direction: row;
+ align-items: center;
+ gap: var(--space-sm);
+}
+
+
+.side
+{
+ flex: 1;
+ min-height: 320px;
+ gap: var(--space-xs);
+}
+
+
+.cards
+{
+ display: flex;
+ flex-direction: row;
+ flex-wrap: wrap;
+ justify-content: center;
+ gap: var(--space-xs);
+}
+
+
+.card
+{
+ width: 120px;
+}
+
+
+.actions
+{
+ display: flex;
+ flex-direction: row;
+ gap: var(--space-sm);
+}
+
+
+.button
+{
+ flex: 1;
+}
+
+
+@media (max-width: 900px)
+{
+ .trade
+ {
+  flex-direction: column;
+ }
+
+ .side
+ {
+  width: 100%;
+ }
+
+ .separation
+ {
+  display: none;
+ }
+}

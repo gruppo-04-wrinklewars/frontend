@@ -1,0 +1,104 @@
+.button
+{
+ display: inline-flex;
+ flex-direction: row;
+ align-items: center;
+ justify-content: center;
+ flex-shrink: 0;
+ border-width: 1px;
+ border-style: solid;
+ border-radius: var(--radius-lg);
+ box-shadow: var(--shadow-button);
+ white-space: nowrap;
+}
+
+
+.button:disabled
+{
+ cursor: default;
+}
+
+
+/* Dimensioni */
+
+.large
+{
+ height: 55px;
+ padding: 0px var(--space-xl);
+}
+
+
+.medium
+{
+ height: 50px;
+ padding: 0px var(--space-md);
+}
+
+
+.small
+{
+ height: 35px;
+ padding: 0px var(--space-md);
+}
+
+
+.with-icon
+{
+ gap: var(--space-sm);
+ padding: 0px var(--space-md);
+}
+
+
+.large.with-icon
+{
+ height: 60px;
+}
+
+
+.small.with-icon
+{
+ height: 40px;
+}
+
+
+/* Stili */
+
+.gold
+{
+ color: var(--text-secondary);
+ background: var(--gradient-yellow);
+ border-color: var(--border-dark);
+}
+
+
+.bordeaux
+{
+ color: var(--text-tertiary);
+ background: var(--gradient-bordeaux);
+ border-color: var(--border-light);
+}
+
+
+.green
+{
+ color: var(--text-tertiary);
+ background: var(--gradient-green);
+ border-color: var(--border-medium);
+}
+
+
+.red
+{
+ color: var(--text-tertiary);
+ background: var(--gradient-red);
+ border-color: var(--border-medium);
+}
+
+
+.grey
+{
+ color: var(--text-muted);
+ background: var(--primary-disabled);
+ border-color: var(--border-dark);
+ box-shadow: none;
+}

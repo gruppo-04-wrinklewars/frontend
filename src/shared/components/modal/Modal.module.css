@@ -1,0 +1,104 @@
+
+.scrim
+{
+ position: fixed;
+ inset: 0px;
+ z-index: 100;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ padding: var(--space-huge) var(--space-md) var(--space-md);
+ overflow-y: auto;
+ background-color: var(--bg-overlay);
+}
+
+
+.modal
+{
+ position: relative;
+ width: 450px;
+ max-width: 100%;
+ margin: auto;
+ padding: var(--space-huge) var(--space-lg) var(--space-lg);
+ background-image: var(--background-pagine);
+ background-color: var(--bg-light);
+ background-size: cover;
+ border: 3px solid var(--border-dark);
+ border-radius: var(--radius-lg);
+ box-shadow: var(--shadow-card);
+}
+
+
+.header
+{
+ position: absolute;
+ top: -36px;
+ left: 50%;
+ transform: translateX(-50%);
+ height: 72px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ padding: 0px var(--space-huge) var(--space-xxs);
+background-image: url('../../../assets/decorations/ribbon.svg');
+ background-size: 100% 100%;
+}
+
+
+.title
+{
+ color: var(--text-white);
+ white-space: nowrap;
+}
+
+
+.close
+{
+ position: absolute;
+ top: -16px;
+ right: -18px;
+ z-index: 1;
+}
+
+
+.content
+{
+ display: flex;
+ flex-direction: column;
+ gap: var(--space-xs);
+ padding: var(--space-xxs) var(--space-xs);
+}
+
+
+.decoration
+{
+ position: absolute;
+ width: 55px;
+ height: 53px;
+ pointer-events: none;
+}
+
+
+.top-left { top: 4px; left: 4px; }
+.top-right { top: 4px; right: 4px; transform: rotate(90deg); }
+.bottom-left { bottom: 4px; left: 4px; transform: rotate(-90deg); }
+.bottom-right { bottom: 4px; right: 4px; transform: rotate(180deg); }
+
+
+@media (max-width: 760px)
+{
+ .header
+ {
+  padding: 0px var(--space-xl) var(--space-xxs);
+ }
+
+ .title
+ {
+  font-size: var(--size-h3);
+ }
+
+ .close
+ {
+  right: -8px;
+ }
+}

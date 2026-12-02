@@ -1,0 +1,49 @@
+.content
+{
+ display: flex;
+ flex: 1;
+ flex-direction: column;
+ gap: var(--space-sm);
+ padding: var(--space-sm) var(--space-md);
+}
+
+
+.banner
+{
+ width: 100%;
+ height: 265px;
+ object-fit: cover;
+ border: 2px solid var(--border-dark);
+ border-radius: var(--radius-md);
+}
+
+
+.packs
+{
+ display: grid;
+ grid-template-columns: repeat(4, 1fr);
+ gap: var(--space-md);
+}
+
+
+@media (max-width: 1300px)
+{
+ .packs
+ {
+  grid-template-columns: repeat(2, 1fr);
+ }
+}
+
+
+@media (max-width: 600px)
+{
+ .banner
+ {
+  height: 160px;
+ }
+
+ .packs
+ {
+  grid-template-columns: 1fr;
+ }
+}

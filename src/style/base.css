@@ -1,0 +1,36 @@
+/* Stili generali della pagina. */
+
+body
+{
+ min-height: 100vh;
+ color: var(--text-black);
+ font-family: var(--font-body);
+ font-weight: 500;
+ background-color: var(--bg-light);
+ background-image: var(--background-pagine);
+ background-size: cover;
+ background-attachment: fixed;
+}
+
+
+/* Focus visibile da tastiera (non disegnato in Figma, serve per l'accessibilità) */
+:focus-visible
+{
+ outline: 3px solid var(--state-info);
+ outline-offset: 2px;
+}
+
+
+/* Testo leggibile solo dagli screen reader */
+.visually-hidden
+{
+ position: absolute;
+ width: 1px;
+ height: 1px;
+ margin: -1px;
+ padding: 0px;
+ overflow: hidden;
+ clip: rect(0, 0, 0, 0);
+ white-space: nowrap;
+ border: 0px;
+}

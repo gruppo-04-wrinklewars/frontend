@@ -1,0 +1,33 @@
+.card
+{
+ width: 148px;
+ display: flex;
+ flex-direction: column;
+ flex-shrink: 0;
+}
+
+
+.art
+{
+ width: 100%;
+ display: block;
+}
+
+
+.image
+{
+ width: 100%;
+ aspect-ratio: 148 / 224;
+ object-fit: cover;
+}
+
+
+.data
+{
+ height: 30px;
+ display: flex;
+ flex-direction: row;
+ align-items: center;
+ justify-content: space-between;
+ padding: 0px var(--space-sm);
+}

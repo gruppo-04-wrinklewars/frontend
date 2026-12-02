@@ -1,0 +1,23 @@
+.wrapper
+{
+ min-height: 100vh;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ padding: var(--space-md);
+}
+
+
+.error
+{
+ width: 500px;
+ max-width: 100%;
+ align-items: center;
+ text-align: center;
+}
+
+
+.code
+{
+ color: var(--text-secondary);
+}

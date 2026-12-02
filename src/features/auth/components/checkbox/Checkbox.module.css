@@ -1,0 +1,21 @@
+.checkbox
+{
+ display: flex;
+ flex-direction: row;
+ align-items: center;
+ gap: var(--space-xs);
+ cursor: pointer;
+}
+
+
+.checkbox:focus-within
+{
+ outline: 3px solid var(--state-info);
+ outline-offset: 2px;
+}
+
+
+.text
+{
+ color: var(--text-secondary);
+}

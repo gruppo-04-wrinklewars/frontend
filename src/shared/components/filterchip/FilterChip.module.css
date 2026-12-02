@@ -1,0 +1,20 @@
+.filter-chip
+{
+ height: 37px;
+ display: inline-flex;
+ flex-direction: row;
+ flex-shrink: 0;
+ align-items: center;
+ gap: var(--space-xxs);
+ padding: var(--space-xxs) var(--space-sm);
+ color: var(--text-black);
+ background-color: var(--bg-light);
+ border: 1px solid var(--border-dark);
+ border-radius: var(--radius-md);
+}
+
+
+.active
+{
+ background-color: var(--primary);
+}

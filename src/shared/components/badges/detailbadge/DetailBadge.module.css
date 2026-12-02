@@ -1,0 +1,14 @@
+.detail-badge
+{
+ height: 26px;
+ display: inline-flex;
+ flex-direction: row;
+ flex-shrink: 0;
+ align-items: center;
+ gap: var(--space-xxs);
+ padding: 0px var(--space-xs);
+ color: var(--text-black);
+ background-color: var(--state-warning-light);
+ border: 0.5px solid var(--border-light);
+ border-radius: var(--radius-full);
+}

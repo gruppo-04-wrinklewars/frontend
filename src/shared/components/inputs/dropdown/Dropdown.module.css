@@ -1,0 +1,42 @@
+.dropdown
+{
+ position: relative;
+ height: 45px;
+ display: flex;
+ flex-direction: row;
+ align-items: center;
+ gap: var(--space-xs);
+ padding: var(--space-xs) var(--space-sm);
+ background-color: var(--bg-light);
+ border: 1.5px solid var(--border-black);
+ border-radius: var(--radius-sm);
+ cursor: pointer;
+}
+
+
+.label
+{
+ flex-shrink: 0;
+ color: var(--text-muted);
+}
+
+
+.value
+{
+ flex: 1;
+ min-width: 0;
+ padding: 0px;
+ color: var(--text-black);
+ background: none;
+ border: none;
+ outline: none;
+ appearance: none;
+ cursor: pointer;
+}
+
+
+.dropdown:focus-within
+{
+ outline: 3px solid var(--state-info);
+ outline-offset: 2px;
+}

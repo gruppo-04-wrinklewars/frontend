@@ -1,0 +1,121 @@
+.navbar
+{
+ position: relative;
+ z-index: 20;
+ height: var(--navbar-height);
+ display: flex;
+ flex-direction: row;
+ flex-shrink: 0;
+ align-items: center;
+ justify-content: space-between;
+ padding: var(--space-xs) var(--space-xl);
+ background-image: var(--background-blocco-medio);
+ background-color: var(--bg-light);
+ background-size: cover;
+ box-shadow: var(--shadow-tile);
+}
+
+
+.items
+{
+ display: flex;
+ flex-direction: row;
+ align-items: center;
+ gap: var(--space-xl);
+ margin-left: auto;
+}
+
+
+.credits
+{
+ position: relative;
+ display: flex;
+ flex-direction: row;
+ align-items: center;
+ padding: 0px var(--space-xs) 0px var(--space-xl);
+ background-color: var(--state-warning-light);
+ border: 2px solid var(--primary);
+ border-radius: var(--radius-full);
+}
+
+
+.credits-icon
+{
+ position: absolute;
+ left: -10px;
+}
+
+
+.count
+{
+ color: var(--text-primary);
+}
+
+
+.notifications
+{
+ display: flex;
+}
+
+
+.user
+{
+ display: flex;
+ flex-direction: row;
+ align-items: center;
+ gap: var(--space-xxs);
+}
+
+
+.nickname
+{
+ color: var(--text-primary);
+}
+
+
+.hamburger
+{
+ width: 35px;
+ height: 35px;
+ display: none;
+ flex-direction: column;
+ justify-content: center;
+ gap: 6px;
+}
+
+
+.hamburger span
+{
+ width: 100%;
+ height: 4px;
+ background-color: var(--text-secondary);
+ border-radius: var(--radius-full);
+}
+
+
+@media (max-width: 1024px)
+{
+ .hamburger
+ {
+  display: flex;
+ }
+}
+
+
+@media (max-width: 600px)
+{
+ .navbar
+ {
+  padding: var(--space-xs) var(--space-md);
+ }
+
+ .items
+ {
+  gap: var(--space-md);
+ }
+
+ .nickname
+ {
+  display: none;
+ }
+}

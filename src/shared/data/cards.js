@@ -1,0 +1,186 @@
+import { getAsset } from '../utils/getAsset'
+
+/**
+ * Catalogo dei 65 anziani (da anziani.csv).
+ * Dati statici: verranno sostituiti dalle API del backend.
+ * Le immagini sono in public/images/cards: i nomi dei 16 Saggi
+ * sono quelli degli stili card/* di Figma.
+ */
+
+export const cards = [
+  {
+    id: 1,
+    name: 'Gustavo',
+    nickname: 'Il Barometro',
+    faction: 'saggi',
+    rarity: 'porcellana',
+    atk: 3,
+    hp: 6,
+    weight: 9,
+    image: getAsset('cards/Gustavo.png'),
+  },
+  {
+    id: 2,
+    name: 'Pia',
+    nickname: 'Santi in Calendario',
+    faction: 'saggi',
+    rarity: 'porcellana',
+    atk: 3,
+    hp: 6,
+    weight: 9,
+    image: getAsset('cards/Pia.png'),
+  },
+  {
+    id: 3,
+    name: 'Osvaldo',
+    nickname: 'Il Potatore',
+    faction: 'saggi',
+    rarity: 'porcellana',
+    atk: 3,
+    hp: 5,
+    weight: 8,
+    image: getAsset('cards/Osvaldo.png'),
+  },
+  {
+    id: 4,
+    name: 'Berta',
+    nickname: 'Dama a Occhi Chiusi',
+    faction: 'saggi',
+    rarity: 'porcellana',
+    atk: 3,
+    hp: 6,
+    weight: 9,
+    image: getAsset('cards/Berta.png'),
+  },
+  {
+    id: 5,
+    name: 'Fiorenzo',
+    nickname: 'Il Tutorial',
+    faction: 'saggi',
+    rarity: 'porcellana',
+    atk: 3,
+    hp: 5,
+    weight: 8,
+    image: getAsset('cards/Fiorenzo.png'),
+  },
+  {
+    id: 6,
+    name: 'Ines',
+    nickname: 'Pesa-Tutto',
+    faction: 'saggi',
+    rarity: 'porcellana',
+    atk: 3,
+    hp: 6,
+    weight: 9,
+    image: getAsset('cards/Ines.png'),
+  },
+  {
+    id: 7,
+    name: 'Ruggero',
+    nickname: 'L\'Orologiaio Ostinato',
+    faction: 'saggi',
+    rarity: 'porcellana',
+    atk: 3,
+    hp: 6,
+    weight: 9,
+    image: getAsset('cards/Ruggero.png'),
+  },
+  {
+    id: 8,
+    name: 'Maddalena',
+    nickname: 'Voce di Sottofondo',
+    faction: 'saggi',
+    rarity: 'porcellana',
+    atk: 3,
+    hp: 5,
+    weight: 8,
+    image: getAsset('cards/Maddalena.png'),
+  },
+  {
+    id: 9,
+    name: 'Notaio Cesare',
+    nickname: 'Mille Firme',
+    faction: 'saggi',
+    rarity: 'argento',
+    atk: 4,
+    hp: 7,
+    weight: 11,
+    image: getAsset('cards/Notaio.png'),
+  },
+  {
+    id: 10,
+    name: 'Maestra Elvira',
+    nickname: 'Matita Rossa',
+    faction: 'saggi',
+    rarity: 'argento',
+    atk: 4,
+    hp: 7,
+    weight: 11,
+    image: getAsset('cards/Elvira.png'),
+  },
+  {
+    id: 11,
+    name: 'Egidio',
+    nickname: 'L\'Oracolo del Bar',
+    faction: 'saggi',
+    rarity: 'argento',
+    atk: 4,
+    hp: 7,
+    weight: 11,
+    image: getAsset('cards/Egidio.png'),
+  },
+  {
+    id: 12,
+    name: 'Teodora',
+    nickname: 'Rammendo',
+    faction: 'saggi',
+    rarity: 'argento',
+    atk: 4,
+    hp: 6,
+    weight: 10,
+    image: getAsset('cards/Teodora.png'),
+  },
+  {
+    id: 13,
+    name: 'Dottor Aurelio',
+    nickname: 'Il Diagnosta',
+    faction: 'saggi',
+    rarity: 'argento',
+    atk: 4,
+    hp: 7,
+    weight: 11,
+    image: getAsset('cards/Aurelio.png'),
+  },
+  {
+    id: 14,
+    name: 'Contessa Lavinia',
+    nickname: 'Proverbia',
+    faction: 'saggi',
+    rarity: 'oro',
+    atk: 5,
+    hp: 8,
+    weight: 13,
+    image: getAsset('cards/Lavinia.png'),
+  },
+  {
+    id: 15,
+    name: 'Commendator Anselmo',
+    nickname: 'Scacco Matto',
+    faction: 'saggi',
+    rarity: 'oro',
+    atk: 6,
+    hp: 7,
+    weight: 13,
+    image: getAsset('cards/Anselmo.png'),
+  },
+]
+
+
+/**
+ * Restituisce una carta del catalogo dato il suo id.
+ * @param {number} id
+ * @returns {object | undefined}
+ */
+export function getCardById(id) {
+  return cards.find((card) => card.id === id)
+}

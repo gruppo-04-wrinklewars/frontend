@@ -1,0 +1,11 @@
+:root
+{
+ --background-pagine: url('../../assets/backgrounds/parchment-general.webp');
+ --background-blocco-chiaro: url('../../assets/backgrounds/parchment-light.png');
+ --background-blocco-medio: url('../../assets/backgrounds/parchment-medium.png');
+ --background-blocco-scuro: url('../../assets/backgrounds/parchment-dark.png');
+ --background-accesso: url('../../assets/backgrounds/scenery.png');
+ --background-banner: url('../../assets/banners/banner.png');
+ --background-sidebar: url('../../assets/backgrounds/wallpaper.png');
+
+}

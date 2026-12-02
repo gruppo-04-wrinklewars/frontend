@@ -1,0 +1,138 @@
+.content
+{
+ display: grid;
+ flex: 1;
+ grid-template-columns: 1fr 300px 320px;
+ gap: var(--space-md);
+ padding: var(--space-sm) var(--space-md);
+}
+
+
+.editor
+{
+ gap: var(--space-md);
+}
+
+
+.settings
+{
+ display: flex;
+ flex-direction: row;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: var(--space-xs);
+}
+
+
+.label
+{
+ color: var(--text-black);
+}
+
+
+.name,
+.search
+{
+ width: auto;
+ flex: 1;
+ min-width: 160px;
+}
+
+
+.cards
+{
+ display: flex;
+ flex-direction: row;
+ flex-wrap: wrap;
+ gap: var(--space-xs);
+}
+
+
+.slot
+{
+ width: 110px;
+}
+
+
+.validation
+{
+ gap: var(--space-sm);
+}
+
+
+.group
+{
+ display: flex;
+ flex-direction: column;
+ gap: var(--space-xs);
+}
+
+
+.title
+{
+ color: var(--text-primary);
+}
+
+
+.counters
+{
+ display: flex;
+ flex-direction: row;
+ justify-content: space-between;
+}
+
+
+.checks
+{
+ display: flex;
+ flex-direction: column;
+ gap: var(--space-xs);
+}
+
+
+.button
+{
+ width: 100%;
+}
+
+
+.list
+{
+ gap: var(--space-sm);
+}
+
+
+.decks
+{
+ display: flex;
+ flex-direction: column;
+ gap: var(--space-sm);
+}
+
+
+@media (max-width: 1300px)
+{
+ .content
+ {
+  grid-template-columns: 1fr 1fr;
+ }
+
+ .editor
+ {
+  grid-column: span 2;
+ }
+}
+
+
+@media (max-width: 760px)
+{
+ .content
+ {
+  grid-template-columns: 1fr;
+ }
+
+ .editor
+ {
+  grid-column: auto;
+ }
+}

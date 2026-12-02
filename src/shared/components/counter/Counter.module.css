@@ -1,0 +1,21 @@
+.counter
+{
+ height: 30px;
+ display: inline-flex;
+ flex-direction: row;
+ align-items: center;
+ justify-content: center;
+ gap: var(--space-xxs);
+ padding: 0px var(--space-xs);
+ color: var(--text-tertiary);
+ background-color: var(--bg-dark);
+ border: 1px solid var(--border-light);
+ border-radius: var(--radius-sm);
+ box-shadow: var(--shadow-button);
+}
+
+
+.unavailable
+{
+ background-image: linear-gradient(var(--bg-overlay), var(--bg-overlay));
+}

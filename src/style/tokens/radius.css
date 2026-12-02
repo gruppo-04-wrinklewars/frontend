@@ -1,0 +1,10 @@
+/* Raggi dal file Figma (Radius/radius-*). */
+
+:root
+{
+ --radius-sm: 10px;
+ --radius-md: 15px;
+ --radius-lg: 20px;
+ --radius-xl: 45px;
+ --radius-full: 999px;
+}

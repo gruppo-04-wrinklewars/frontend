@@ -1,0 +1,36 @@
+.tabs
+{
+ display: flex;
+ flex-direction: row;
+ align-items: flex-end;
+}
+
+
+.tab
+{
+ height: 65px;
+ display: flex;
+ flex: 1;
+ align-items: center;
+ justify-content: center;
+ color: var(--text-secondary);
+ background-color: var(--bg-light);
+ border: 2px solid var(--border-dark);
+ border-radius: var(--radius-lg) var(--radius-lg) 0px 0px;
+}
+
+
+.tab.active
+{
+ height: 80px;
+ background: var(--gradient-yellow);
+}
+
+
+@media (max-width: 600px)
+{
+ .tab
+ {
+  font-size: var(--size-h4);
+ }
+}

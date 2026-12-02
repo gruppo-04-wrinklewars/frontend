@@ -1,0 +1,31 @@
+.form
+{
+ display: flex;
+ flex-direction: column;
+ gap: var(--space-lg);
+ margin-bottom: auto;
+}
+
+
+.actions
+{
+ display: flex;
+ flex-direction: row;
+ flex-wrap: wrap;
+ align-items: center;
+ justify-content: space-between;
+ gap: var(--space-xs);
+}
+
+
+.link
+{
+ color: var(--text-primary);
+ text-decoration: underline;
+}
+
+
+.button
+{
+ width: 100%;
+}

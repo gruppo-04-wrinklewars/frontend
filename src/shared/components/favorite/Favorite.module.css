@@ -1,0 +1,24 @@
+.favorite
+{
+ height: 29px;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ padding: 0px var(--space-xs);
+ background-color: var(--bg-dark);
+ border: 1px solid var(--border-light);
+ border-radius: var(--radius-sm);
+ box-shadow: var(--shadow-button);
+}
+
+
+.favorite img
+{
+ opacity: 0.5;
+}
+
+
+.active img
+{
+ opacity: 1;
+}

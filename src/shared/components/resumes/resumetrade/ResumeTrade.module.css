@@ -1,0 +1,55 @@
+.resume-trade
+{
+ min-height: 59px;
+ display: flex;
+ flex-direction: row;
+ align-items: center;
+ justify-content: space-between;
+ gap: var(--space-xs);
+ padding: var(--space-xxs) var(--space-sm);
+ border-style: solid;
+ border-width: 0.5px 0.5px 0.5px 5px;
+ border-radius: var(--radius-md);
+}
+
+
+.result
+{
+ width: 173px;
+ display: flex;
+ flex-direction: row;
+ flex-shrink: 0;
+ align-items: center;
+ justify-content: space-between;
+}
+
+
+.accepted
+{
+ background-color: var(--state-success-tile);
+ border-color: var(--state-success);
+}
+
+
+.denied
+{
+ background-color: var(--state-danger-tile);
+ border-color: var(--state-danger);
+}
+
+
+.expired
+{
+ background-color: var(--bg-light);
+ border-color: var(--border-dark);
+}
+
+
+@media (max-width: 600px)
+{
+ .result
+ {
+  width: auto;
+  gap: var(--space-xs);
+ }
+}

@@ -1,0 +1,78 @@
+.day
+{
+ position: relative;
+ width: 70px;
+ height: 80px;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: space-between;
+}
+
+
+/* Linee di collegamento: sinistra e destra del pallino */
+.day::before,
+.day::after
+{
+ content: '';
+ position: absolute;
+ top: 28px;
+ width: 35px;
+ height: 4px;
+ background-color: var(--border-dark);
+}
+
+
+.day::before
+{
+ left: 0px;
+}
+
+
+.day::after
+{
+ right: 0px;
+}
+
+
+.full::before,
+.full::after,
+.half::before
+{
+ background-color: var(--state-success);
+}
+
+
+.day:first-child::before,
+.day:last-child::after
+{
+ display: none;
+}
+
+
+.ball
+{
+ position: relative;
+ z-index: 1;
+ width: var(--icon-huge);
+ height: var(--icon-huge);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+}
+
+
+.circle
+{
+ width: 48px;
+ height: 48px;
+ background-color: var(--bg-light);
+ border: 2.5px solid var(--border-dark);
+ border-radius: 50%;
+}
+
+
+.label
+{
+ color: var(--text-secondary);
+}

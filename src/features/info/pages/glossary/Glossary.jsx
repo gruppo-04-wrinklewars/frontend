@@ -1,0 +1,43 @@
+import { glossary } from '../../data/info'
+import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
+import Section from '../../../../shared/components/section/Section'
+import Tile from '../../../../shared/components/tile/Tile'
+import Icon from '../../../../shared/components/icon/Icon'
+import styles from './Glossary.module.css'
+
+
+/**
+ * Glossario: termini e meccaniche del gioco divisi per argomento.
+ */
+function Glossary() {
+
+  return (
+    <>
+      <title>Glossario · Wrinkle Wars</title>
+      <meta name='description' content='Il significato dei termini di Wrinkle Wars: HP, ATK, Punti Casa, peso, fazione, rarità e altro.' />
+
+      <HeadingPage title='Glossario' />
+
+      <div className={styles.content}>
+        {glossary.map((group) => (
+          <Section key={group.title} title={group.title} icon={group.icon} className={styles.group}>
+            <ul className={styles.entries}>
+              {group.entries.map((entry) => (
+                <li key={entry.term} className={styles.item}>
+                  <Tile className={styles.entry}>
+                    <Icon name={entry.icon} size='lg' />
+                    <span className={styles.separation} />
+                    <h3 className={`text-h4 ${styles.term}`}>{entry.term}</h3>
+                    <p className='text-body-big'>{entry.description}</p>
+                  </Tile>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        ))}
+      </div>
+    </>
+  )
+}
+
+export default Glossary

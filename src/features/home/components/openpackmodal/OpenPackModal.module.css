@@ -1,0 +1,50 @@
+.modal
+{
+ width: 1000px;
+}
+
+
+.content
+{
+ display: flex;
+ flex-direction: column;
+ gap: var(--space-xl);
+}
+
+
+.cards
+{
+ display: flex;
+ flex-direction: row;
+ flex-wrap: wrap;
+ justify-content: center;
+ gap: var(--space-xs);
+}
+
+
+.cards li
+{
+ flex: 1 1 140px;
+ max-width: 180px;
+}
+
+
+.cover
+{
+ width: 100%;
+ display: block;
+}
+
+
+.card
+{
+ width: 100%;
+ aspect-ratio: 180 / 269;
+ object-fit: cover;
+}
+
+
+.button
+{
+ width: 100%;
+}

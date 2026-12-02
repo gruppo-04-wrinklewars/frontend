@@ -1,0 +1,54 @@
+.section
+{
+ position: relative;
+ min-width: 0;
+ display: flex;
+ flex-direction: column;
+ gap: var(--space-md);
+ padding: var(--space-lg);
+ background-image: var(--background-blocco-medio);
+ background-color: var(--bg-light);
+ background-size: cover;
+ border-radius: var(--radius-lg);
+ box-shadow: 0px 0px 0px 3px var(--border-dark), var(--shadow-card);
+}
+
+
+.decoration
+{
+ position: absolute;
+ width: 55px;
+ height: 53px;
+ pointer-events: none;
+}
+
+
+.top-left
+{
+ top: 4px;
+ left: 4px;
+}
+
+
+.top-right
+{
+ top: 4px;
+ right: 4px;
+ transform: rotate(90deg);
+}
+
+
+.bottom-left
+{
+ bottom: 4px;
+ left: 4px;
+ transform: rotate(-90deg);
+}
+
+
+.bottom-right
+{
+ bottom: 4px;
+ right: 4px;
+ transform: rotate(180deg);
+}

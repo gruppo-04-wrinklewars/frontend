@@ -1,0 +1,15 @@
+.heading-section
+{
+ width: 100%;
+ display: flex;
+ flex-direction: row;
+ align-items: center;
+ gap: var(--space-xs);
+ border-bottom: 0.3px solid var(--border-dark);
+}
+
+
+.text
+{
+ color: var(--text-secondary);
+}

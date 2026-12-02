@@ -1,0 +1,53 @@
+.notification-item
+{
+ min-height: 60px;
+ display: flex;
+ flex-direction: row;
+ align-items: center;
+ gap: var(--space-sm);
+ padding: var(--space-xs) var(--space-sm);
+ border-radius: var(--radius-sm);
+}
+
+
+.unread
+{
+ background-color: var(--state-warning-light);
+}
+
+
+.text
+{
+ display: flex;
+ flex: 1;
+ flex-direction: column;
+ gap: var(--space-xxs);
+}
+
+
+.title
+{
+ color: var(--text-black);
+}
+
+
+.unread .title
+{
+ color: var(--text-primary);
+}
+
+
+.meta
+{
+ color: var(--text-muted);
+}
+
+
+.dot
+{
+ width: 10px;
+ height: 10px;
+ flex-shrink: 0;
+ background-color: var(--state-danger);
+ border-radius: 50%;
+}

@@ -1,0 +1,32 @@
+.trade-tile
+{
+ min-height: 58px;
+ display: grid;
+ grid-template-columns: 1fr auto 100px;
+ align-items: center;
+ gap: var(--space-xs);
+ padding: var(--space-xxs) var(--space-sm);
+ background-color: var(--bg-light);
+ border: 0.5px solid var(--border-dark);
+ border-radius: var(--radius-md);
+}
+
+
+.trade-tile > :last-child
+{
+ justify-self: end;
+}
+
+
+@media (max-width: 600px)
+{
+ .trade-tile
+ {
+  grid-template-columns: 1fr auto;
+ }
+
+ .trade-tile > :last-child
+ {
+  display: none;
+ }
+}

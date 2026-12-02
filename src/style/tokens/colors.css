@@ -1,0 +1,57 @@
+/* Colori e gradienti dal file Figma (collezione "Variables", gruppo Colors).
+   In Figma gli stati hover/disabled usano i due punti (primary:hover):
+   nelle variabili CSS diventano un trattino (--primary-hover). */
+
+:root
+{
+ /* Brand */
+ --primary: #F6B72B;
+ --primary-hover: #FFC94D;
+ --primary-disabled: #D6C8A5;
+ --secondary: #7E1731;
+ --secondary-hover: #9B2142;
+ --secondary-disabled: #B99AA2;
+
+ /* Background */
+ --bg-lighter: #FFFFFF;
+ --bg-light: #F8E6C2;
+ --bg-dark: #6E1027;
+ --bg-overlay: rgba(0, 0, 0, 0.55);
+ --bg-grey: #8D8D8D;
+
+ /* Text */
+ --text-primary: #A31124;
+ --text-secondary: #6D2300;
+ --text-tertiary: #FFD689;
+ --text-muted: #7A6A5A;
+ --text-black: #000000;
+ --text-white: #FFFFFF;
+
+ /* Border */
+ --border-light: #E8D3A5;
+ --border-medium: #EDB02F;
+ --border-dark: #8D4511;
+ --border-black: #000000;
+ --border-white: #FFFFFF;
+
+ /* State */
+ --state-success: #348C21;
+ --state-success-light: #DDEFC6;
+ --state-success-tile: rgba(209, 229, 185, 0.6);
+ --state-danger: #C41E2A;
+ --state-danger-light: #F7D4CE;
+ --state-danger-tile: rgba(246, 173, 168, 0.6);
+ --state-warning: #CC8F00;
+ --state-warning-light: #FFDE8C;
+ --state-warning-tile: rgba(246, 241, 168, 0.6);
+ --state-info: #1F6FD6;
+ --state-info-light: #C6D6EC;
+ --state-info-tile: rgba(194, 218, 249, 0.6);
+
+ /* Gradients (stili gradients/*) */
+ --gradient-yellow: linear-gradient(180deg, #FFD76B 0%, #F6B72B 55%, #E39A14 100%);
+ --gradient-bordeaux: linear-gradient(180deg, #B42149 0%, #7E1731 60%, #6C1429 100%);
+ --gradient-green: linear-gradient(180deg, #41B12D 0%, #2A7A1F 60%, #276C1B 100%);
+ --gradient-red: linear-gradient(180deg, #DF2B2B 0%, #B31212 60%, #9C0F0F 100%);
+ --gradient-text: linear-gradient(90deg, #7E1731 0%, #9B2142 25%, #7E1731 50%, #9B2142 100%);
+}

@@ -1,0 +1,33 @@
+.carousel
+{
+ display: flex;
+ flex-direction: row;
+ align-items: center;
+ justify-content: center;
+ gap: var(--space-xs);
+}
+
+
+.arrow
+{
+ display: flex;
+ flex-shrink: 0;
+}
+
+
+.previous
+{
+ transform: rotate(180deg);
+}
+
+
+.decks
+{
+ max-width: 428px;
+ display: flex;
+ flex-direction: row;
+ gap: var(--space-sm);
+ padding: 4px;
+ overflow-x: auto;
+ scrollbar-width: none;
+}

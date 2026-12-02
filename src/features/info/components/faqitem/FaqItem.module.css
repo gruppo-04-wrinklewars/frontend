@@ -1,0 +1,34 @@
+.faq
+{
+ background-color: var(--bg-light);
+ border: 1px solid var(--border-dark);
+ border-radius: var(--radius-lg);
+ box-shadow: var(--shadow-card);
+}
+
+
+.question
+{
+ width: 100%;
+ display: flex;
+ flex-direction: row;
+ align-items: center;
+ gap: var(--space-sm);
+ padding: var(--space-sm) var(--space-lg);
+ text-align: left;
+}
+
+
+.text
+{
+ flex: 1;
+ color: var(--text-secondary);
+}
+
+
+.answer
+{
+ padding: var(--space-sm) var(--space-lg) var(--space-md);
+ color: var(--text-black);
+ border-top: 1px solid var(--border-medium);
+}

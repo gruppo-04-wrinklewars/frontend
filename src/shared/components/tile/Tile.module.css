@@ -1,0 +1,31 @@
+.tile
+{
+ display: flex;
+ flex-direction: row;
+ align-items: center;
+ gap: var(--space-md);
+ padding: var(--space-sm) var(--space-md);
+ border: 1px solid;
+ border-radius: var(--radius-md);
+}
+
+
+.neutral
+{
+ background-color: var(--bg-light);
+ border-color: var(--border-dark);
+}
+
+
+.success
+{
+ background-color: var(--state-success-tile);
+ border-color: var(--state-success);
+}
+
+
+.danger
+{
+ background-color: var(--state-danger-tile);
+ border-color: var(--state-danger);
+}

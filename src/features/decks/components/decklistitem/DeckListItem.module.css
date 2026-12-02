@@ -1,0 +1,80 @@
+.deck-list-item
+{
+ position: relative;
+ display: flex;
+ flex-direction: row;
+ align-items: center;
+ gap: var(--space-sm);
+ padding: var(--space-xs);
+ background-color: var(--bg-light);
+ border: 0.5px solid var(--border-dark);
+ border-radius: var(--radius-md);
+ box-shadow: var(--shadow-card);
+}
+
+
+.active
+{
+ border: 2px solid var(--border-medium);
+}
+
+
+.art
+{
+ width: 60px;
+ height: 90px;
+ flex-shrink: 0;
+ object-fit: cover;
+}
+
+
+.info
+{
+ min-width: 0;
+ display: flex;
+ flex: 1;
+ flex-direction: column;
+ gap: var(--space-xs);
+}
+
+
+.name
+{
+ color: var(--text-black);
+}
+
+
+.row
+{
+ display: flex;
+ flex-direction: row;
+ align-items: center;
+ gap: var(--space-xxs);
+}
+
+
+.more
+{
+ position: absolute;
+ top: 50%;
+ right: var(--space-md);
+ width: 30px;
+ height: 20px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ transform: translateY(-50%);
+ color: var(--text-black);
+ background-color: var(--bg-light);
+ border: 1px solid var(--border-dark);
+ border-radius: var(--radius-full);
+}
+
+
+.menu
+{
+ position: absolute;
+ top: calc(50% + 15px);
+ right: var(--space-xs);
+ z-index: 10;
+}

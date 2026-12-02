@@ -1,0 +1,39 @@
+/* Tipografia dal file Figma (Typography/Family e Typography/Size).
+   Le interlinee in px sono quelle degli stili di testo: alcune sono
+   più basse della dimensione del font, ed è voluto. */
+
+:root
+{
+ /* Famiglie */
+ --font-heading: 'Sansita', sans-serif;
+ --font-body: 'Fira Sans Extra Condensed', sans-serif;
+
+ /* Dimensioni */
+ --size-h1: 40px;
+ --size-h2: 35px;
+ --size-h3: 30px;
+ --size-h4: 25px;
+ --size-h5: 20px;
+ --size-h6: 18px;
+ --size-display: 50px;
+ --size-title: 32px;
+ --size-subtitle: 20px;
+ --size-body-bold-uppercase: 18px;
+ --size-body-big: 18px;
+ --size-body-semi-bold: 16px;
+ --size-body: 16px;
+ --size-body-small: 14px;
+ --size-button: 20px;
+ --size-button-small: 16px;
+ --size-label: 14px;
+ --size-stat: 24px;
+
+ /* Interlinee */
+ --line-h1: 40px;
+ --line-h2: 30px;
+ --line-h3: 25px;
+ --line-h4: 20px;
+ --line-h5: 15px;
+ --line-h6: 15px;
+ --line-label: 10px;
+}

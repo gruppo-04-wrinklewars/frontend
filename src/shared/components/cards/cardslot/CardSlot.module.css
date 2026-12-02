@@ -1,0 +1,36 @@
+.card-slot
+{
+ width: 148px;
+ display: flex;
+ flex-direction: column;
+ flex-shrink: 0;
+}
+
+
+.art
+{
+ position: relative;
+}
+
+
+.image
+{
+ width: 100%;
+ aspect-ratio: 148 / 224;
+ object-fit: cover;
+}
+
+
+.selected .image
+{
+ outline: 4px solid var(--state-success);
+ outline-offset: -4px;
+}
+
+
+.check
+{
+ position: absolute;
+ top: 2px;
+ right: 2px;
+}

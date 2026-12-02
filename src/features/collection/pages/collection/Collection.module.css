@@ -1,0 +1,58 @@
+.content
+{
+ display: flex;
+ flex: 1;
+ flex-direction: column;
+ gap: var(--space-sm);
+ padding: var(--space-sm) var(--space-md);
+}
+
+
+.filters
+{
+ display: flex;
+ flex-direction: row;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: var(--space-xs);
+}
+
+
+.search
+{
+ width: 280px;
+}
+
+
+.cards
+{
+ display: flex;
+ flex-direction: row;
+ flex-wrap: wrap;
+ gap: var(--space-md);
+}
+
+
+.card
+{
+ width: 183px;
+}
+
+
+@media (max-width: 600px)
+{
+ .search
+ {
+  width: 100%;
+ }
+
+ .cards
+ {
+  justify-content: center;
+ }
+
+ .card
+ {
+  width: 150px;
+ }
+}

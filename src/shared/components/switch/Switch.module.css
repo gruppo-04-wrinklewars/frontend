@@ -1,0 +1,29 @@
+.switch
+{
+ width: 60px;
+ height: 36px;
+ display: flex;
+ flex-shrink: 0;
+ align-items: center;
+ justify-content: flex-start;
+ padding: var(--space-xxs);
+ background-color: var(--bg-grey);
+ border: 0.5px solid var(--border-white);
+ border-radius: var(--radius-full);
+}
+
+
+.on
+{
+ justify-content: flex-end;
+ background-color: var(--state-success);
+}
+
+
+.knob
+{
+ width: 26px;
+ height: 26px;
+ background-color: var(--bg-lighter);
+ border-radius: 50%;
+}

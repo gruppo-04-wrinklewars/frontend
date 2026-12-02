@@ -1,0 +1,42 @@
+.modal
+{
+ width: 600px;
+}
+
+
+.content
+{
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: var(--space-sm);
+ text-align: center;
+}
+
+
+.icon
+{
+ width: 100px;
+ height: 100px;
+}
+
+
+.title
+{
+ color: var(--text-primary);
+}
+
+
+.actions
+{
+ width: 100%;
+ display: flex;
+ flex-direction: row;
+ gap: var(--space-sm);
+}
+
+
+.button
+{
+ flex: 1;
+}

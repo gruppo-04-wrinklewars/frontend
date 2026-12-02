@@ -1,0 +1,75 @@
+.pack-card
+{
+ position: relative;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: var(--space-xs);
+ padding: var(--space-lg);
+ background-image: var(--background-blocco-chiaro);
+ background-color: var(--bg-light);
+ background-size: cover;
+ border: 2px solid var(--border-medium);
+ border-radius: var(--radius-lg);
+ box-shadow: var(--shadow-card);
+}
+
+
+.art
+{
+ position: relative;
+}
+
+
+.image
+{
+ width: 210px;
+ height: 352px;
+ object-fit: contain;
+}
+
+
+.tooltip
+{
+ position: absolute;
+ top: 50%;
+ left: 50%;
+ z-index: 10;
+ display: none;
+ transform: translate(-50%, -50%);
+}
+
+
+.art:hover .tooltip,
+.art:focus-visible .tooltip
+{
+ display: block;
+}
+
+
+.price
+{
+ display: flex;
+ flex-direction: row;
+ align-items: center;
+ gap: var(--space-xs);
+}
+
+
+.button
+{
+ width: 100%;
+}
+
+
+.label
+{
+ position: absolute;
+ top: var(--space-lg);
+ right: var(--space-lg);
+ padding: var(--space-xxs) var(--space-sm);
+ color: var(--text-white);
+ background-color: var(--secondary);
+ border: 1px solid var(--border-light);
+ border-radius: var(--radius-sm);
+}

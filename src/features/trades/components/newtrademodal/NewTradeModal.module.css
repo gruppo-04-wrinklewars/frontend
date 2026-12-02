@@ -1,0 +1,104 @@
+.modal
+{
+ width: 1160px;
+}
+
+
+.content
+{
+ display: flex;
+ flex-direction: column;
+ gap: var(--space-xl);
+}
+
+
+.user
+{
+ display: flex;
+ flex-direction: row;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: var(--space-md);
+}
+
+
+.label
+{
+ color: var(--text-secondary);
+}
+
+
+.input
+{
+ width: 280px;
+}
+
+
+.found
+{
+ gap: var(--space-xs);
+}
+
+
+.trade
+{
+ display: flex;
+ flex-direction: row;
+ align-items: center;
+ gap: var(--space-sm);
+}
+
+
+.side
+{
+ flex: 1;
+ gap: var(--space-xs);
+}
+
+
+.cards
+{
+ display: flex;
+ flex-direction: row;
+ flex-wrap: wrap;
+ gap: var(--space-xs);
+}
+
+
+.slot
+{
+ width: 104px;
+}
+
+
+.actions
+{
+ display: flex;
+ flex-direction: row;
+ gap: var(--space-md);
+}
+
+
+.button
+{
+ flex: 1;
+}
+
+
+@media (max-width: 900px)
+{
+ .trade
+ {
+  flex-direction: column;
+ }
+
+ .side
+ {
+  width: 100%;
+ }
+
+ .input
+ {
+  width: 100%;
+ }
+}

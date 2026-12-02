@@ -1,0 +1,70 @@
+import { getAsset } from '../../../../shared/utils/getAsset'
+import { contactReasons } from '../../data/info'
+import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
+import Section from '../../../../shared/components/section/Section'
+import Icon from '../../../../shared/components/icon/Icon'
+import Button from '../../../../shared/components/button/Button'
+import TextInput from '../../../../shared/components/inputs/textinput/TextInput'
+import Dropdown from '../../../../shared/components/inputs/dropdown/Dropdown'
+import styles from './Contact.module.css'
+
+
+/**
+ * Contatti: modulo per scrivere al team e indirizzo del supporto di gioco.
+ * L'invio del modulo verrà collegato in seguito.
+ */
+function Contact() {
+
+  return (
+    <>
+      <title>Contatti · Wrinkle Wars</title>
+      <meta name='description' content='Scrivi al team di Wrinkle Wars per domande, problemi o suggerimenti.' />
+
+      <HeadingPage title='Contattaci' />
+
+      <div className={styles.content}>
+
+        <Section title='Contattaci' icon='lettera' className={styles.section}>
+          <p className='text-body-big'>
+            Hai una domanda, un problema o un suggerimento su Wrinkle Wars? Compila il modulo
+            qui sotto e il nostro team ti risponderà al più presto.
+          </p>
+          <form className={styles.form} onSubmit={(e) => e.preventDefault()}>
+            <div className={styles.field}>
+              <label htmlFor='contact-name' className={`text-h5 ${styles.label}`}>Nome</label>
+              <TextInput id='contact-name' name='name' placeholder='Il tuo nome' />
+            </div>
+            <div className={styles.field}>
+              <label htmlFor='contact-email' className={`text-h5 ${styles.label}`}>Email</label>
+              <TextInput id='contact-email' name='email' type='email' placeholder='La tua email' />
+            </div>
+            <div className={styles.field}>
+              <label htmlFor='contact-reason' className={`text-h5 ${styles.label}`}>Motivo</label>
+              <Dropdown id='contact-reason' label='Seleziona un motivo:' name='reason' options={contactReasons} />
+            </div>
+            <div className={styles.field}>
+              <label htmlFor='contact-message' className={`text-h5 ${styles.label}`}>Messaggio</label>
+              <TextInput id='contact-message' name='message' type='textarea' placeholder='Scrivi qui il tuo messaggio' />
+            </div>
+            <Button title='Invia messaggio' icon='aeroplanino' type='submit' className={styles.button} />
+          </form>
+        </Section>
+
+        <Section title='Supporto di gioco' icon='telefono' className={styles.section}>
+          <p className='text-body-big'>
+            Problemi con una partita, uno scambio o il tuo account? Il nostro team di supporto
+            è a tua disposizione. Contattaci via mail e parlaci del tuo problema.
+          </p>
+          <a href='mailto:supporto@wrinklewars.it' className={styles.email}>
+            <Icon name='mail' size='md' />
+            <span className='text-h4'>supporto@wrinklewars.it</span>
+          </a>
+          <img className={styles.illustration} src={getAsset('illustrations/contatti.png')} alt='' />
+        </Section>
+
+      </div>
+    </>
+  )
+}
+
+export default Contact

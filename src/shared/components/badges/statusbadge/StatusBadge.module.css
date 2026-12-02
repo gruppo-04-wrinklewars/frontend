@@ -1,0 +1,43 @@
+.status-badge
+{
+ height: 22px;
+ display: inline-flex;
+ flex-direction: row;
+ flex-shrink: 0;
+ align-items: center;
+ gap: var(--space-xxs);
+ padding: 0px var(--space-xs);
+ color: var(--state-success-light);
+ border: 0.5px solid;
+ border-radius: var(--radius-sm);
+ box-shadow: var(--shadow-badge);
+}
+
+
+.accepted
+{
+ background-color: var(--state-success);
+ border-color: var(--border-black);
+}
+
+
+.waiting
+{
+ background-color: var(--state-warning);
+ border-color: var(--state-warning-light);
+}
+
+
+.denied
+{
+ background-color: var(--state-danger);
+ border-color: var(--state-danger-light);
+}
+
+
+.expired
+{
+ color: var(--text-muted);
+ background-color: var(--primary-disabled);
+ border-color: var(--border-dark);
+}

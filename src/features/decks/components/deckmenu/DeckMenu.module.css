@@ -1,0 +1,26 @@
+.menu
+{
+ width: 107px;
+ display: flex;
+ flex-direction: column;
+ padding: var(--space-xxs);
+ background-color: var(--bg-light);
+ border: 1px solid var(--border-dark);
+ border-radius: var(--radius-md);
+ box-shadow: var(--shadow-card);
+}
+
+
+.item
+{
+ width: 100%;
+ padding: var(--space-xs) var(--space-sm);
+ color: var(--text-black);
+ text-align: left;
+}
+
+
+.delete
+{
+ color: var(--text-primary);
+}

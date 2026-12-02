@@ -1,0 +1,50 @@
+.login-input
+{
+ width: 100%;
+ height: 50px;
+ display: flex;
+ flex-direction: row;
+ align-items: center;
+ gap: var(--space-xs);
+ padding: var(--space-xs) var(--space-sm);
+ background-color: var(--bg-light);
+ border: 1.5px solid var(--border-black);
+ border-radius: var(--radius-sm);
+}
+
+
+.login-input button
+{
+ display: flex;
+}
+
+
+.input
+{
+ width: 100%;
+ min-width: 0;
+ padding: 0px;
+ color: var(--text-black);
+ background: none;
+ border: none;
+ outline: none;
+}
+
+
+.input::placeholder
+{
+ color: var(--text-muted);
+}
+
+
+.login-input:focus-within
+{
+ outline: 3px solid var(--state-info);
+ outline-offset: 2px;
+}
+
+
+.error
+{
+ border: 2px solid var(--state-danger);
+}

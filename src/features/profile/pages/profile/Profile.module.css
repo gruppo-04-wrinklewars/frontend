@@ -1,0 +1,175 @@
+.content
+{
+ display: flex;
+ flex: 1;
+ flex-direction: column;
+ gap: var(--space-sm);
+ padding: var(--space-sm) var(--space-md);
+}
+
+
+.banner
+{
+ min-height: 170px;
+ display: flex;
+ flex-direction: row;
+ align-items: center;
+ gap: var(--space-sm);
+ padding: var(--space-lg) var(--space-xxxl);
+ background-image: url('../../../../assets/banners/panorama.png');
+ background-color: var(--bg-light);
+ background-size: cover;
+ background-position: center;
+ border: 2px solid var(--border-dark);
+ border-radius: var(--radius-lg);
+}
+
+
+.nickname
+{
+ padding: var(--space-sm) var(--space-xl);
+ color: var(--text-secondary);
+ background-color: var(--bg-light);
+ border: 2px solid var(--border-dark);
+ border-radius: var(--radius-lg);
+}
+
+
+.sections
+{
+ display: grid;
+ flex: 1;
+ grid-template-columns: 1fr 1fr;
+ gap: var(--space-md);
+}
+
+
+.account
+{
+ gap: var(--space-sm);
+}
+
+
+.data
+{
+ display: flex;
+ flex-direction: column;
+ gap: var(--space-sm);
+}
+
+
+.field
+{
+ display: flex;
+ flex-direction: row;
+ align-items: center;
+ gap: var(--space-sm);
+}
+
+
+.label
+{
+ width: 110px;
+ flex-shrink: 0;
+ color: var(--text-secondary);
+}
+
+
+.button
+{
+ width: 100%;
+}
+
+
+.delete
+{
+ display: flex;
+ flex-direction: row;
+ flex-wrap: wrap;
+ align-items: center;
+ justify-content: space-between;
+ gap: var(--space-xs);
+ margin-top: auto;
+ padding: var(--space-xs) var(--space-xxs) var(--space-xxs);
+ border-top: 1px solid var(--border-dark);
+}
+
+
+.text
+{
+ display: flex;
+ flex-direction: column;
+ gap: var(--space-xxs);
+}
+
+
+.title
+{
+ color: var(--text-secondary);
+}
+
+
+.stats
+{
+ display: flex;
+ flex-direction: column;
+ gap: var(--space-sm);
+}
+
+
+.tile
+{
+ min-height: 113px;
+}
+
+
+.stat
+{
+ flex: 1;
+}
+
+
+.value
+{
+ color: var(--text-secondary);
+}
+
+
+.progress
+{
+ flex-direction: column;
+ align-items: flex-start;
+ justify-content: center;
+ gap: var(--space-xxs);
+}
+
+
+.bar
+{
+ max-width: 420px;
+}
+
+
+@media (max-width: 1200px)
+{
+ .sections
+ {
+  grid-template-columns: 1fr;
+ }
+}
+
+
+@media (max-width: 600px)
+{
+ .banner
+ {
+  flex-direction: column;
+  padding: var(--space-md);
+ }
+
+ .field
+ {
+  flex-direction: column;
+  align-items: flex-start;
+ }
+}
