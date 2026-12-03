@@ -15,7 +15,7 @@ function Icon({ name, size = 'xxl', alt = '', className = '' }) {
   return (
     <img
       className={`${styles.icon} ${styles[size]} ${className}`}
-      src={getAsset(`icons/${name}.png`)}
+      src={getAsset(`icons/${name}.svg`)}
       alt={alt}
     />
   )

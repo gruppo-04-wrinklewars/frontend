@@ -14,7 +14,7 @@ function Avatar({ src, alt = '', size = 48 }) {
   return (
     <span className={styles.avatar} style={{ width: size, height: size }}>
       {src && <img className={styles.photo} src={src} alt={alt} />}
-      <img className={styles.frame} src={getAsset('icons/cornice.png')} alt='' />
+      <img className={styles.frame} src={getAsset('icons/cornice.svg')} alt='' />
     </span>
   )
 }
