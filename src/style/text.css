@@ -1,10 +1,4 @@
-/* Classi tipografiche pronte, una per ogni stile di testo di Figma.
-   Si usano insieme alle classi dei CSS Modules:
-   className={`text-h4 ${styles.name}`}
-   Il colore resta al componente. */
-
-
-/* headings/* */
+/* HEADING */
 
 .text-h1
 {
@@ -63,7 +57,8 @@
 }
 
 
-/* body/* */
+
+/* TITLE */
 
 .text-display
 {
@@ -95,6 +90,9 @@
  line-height: normal;
 }
 
+
+
+/* BODY */
 
 .text-body-bold-uppercase
 {
@@ -141,6 +139,9 @@
  line-height: normal;
 }
 
+
+
+/* BUTTON */
 
 .text-button
 {

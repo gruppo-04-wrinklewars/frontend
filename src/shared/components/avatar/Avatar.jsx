@@ -3,7 +3,7 @@ import styles from './Avatar.module.css'
 
 
 /**
- * Avatar rotondo con cornice dorata (icona Figma "avatar-placeholder" + stile avatar/*).
+ * Avatar rotondo con cornice dorata (icona Figma "cornice" + stile avatar/*).
  * @param {object} props
  * @param {string} [props.src] foto dell'utente; senza foto resta la sola cornice
  * @param {string} [props.alt='']
@@ -14,7 +14,7 @@ function Avatar({ src, alt = '', size = 48 }) {
   return (
     <span className={styles.avatar} style={{ width: size, height: size }}>
       {src && <img className={styles.photo} src={src} alt={alt} />}
-      <img className={styles.frame} src={getAsset('icons/avatar-placeholder.png')} alt='' />
+      <img className={styles.frame} src={getAsset('icons/cornice.png')} alt='' />
     </span>
   )
 }

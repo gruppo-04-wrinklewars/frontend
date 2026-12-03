@@ -1,5 +1,3 @@
-/* Ombre dal file Figma (stili shadow/*). */
-
 :root
 {
  --shadow-card: 0px 5px 2px rgba(110, 64, 26, 0.35), inset 0px 0px 10px rgba(242, 178, 51, 0.55);

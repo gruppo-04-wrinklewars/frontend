@@ -1,9 +1,6 @@
-/* Dimensioni icone dal file Figma (Size/Icon/icon-*)
-   e misure fisse della struttura delle schermate. */
-
 :root
 {
- /* Icone */
+ /* ICONE */
  --icon-xxs: 15px;
  --icon-xs: 20px;
  --icon-sm: 25px;
@@ -12,9 +9,4 @@
  --icon-xl: 45px;
  --icon-xxl: 48px;
  --icon-huge: 60px;
-
- /* Struttura */
- --sidebar-width: 250px;
- --navbar-height: 70px;
- --heading-height: 128px;
 }

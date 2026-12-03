@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 25"><path d="M3 22Q93-5 211 4Q296 8 327 19Q208 6 3 22Z" fill="#EBA000"/></svg>
+<svg
+  width="324"
+  height="20"
+  viewBox="0 0 324 20"
+  fill="none"
+  preserveAspectRatio="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path
+    d="M0 20
+      C60 2.22222 129.333 -3.7037 208 2.22222
+      C264.667 4.85597 303.333 9.79424 324 17.037
+      C244.667 8.47737 136.667 9.46502 0 20Z"
+      fill="#F6B72B"
+    />
+</svg>

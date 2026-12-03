@@ -2,7 +2,6 @@ import { createBrowserRouter } from 'react-router-dom'
 
 import AppLayout from '../shared/layouts/applayout/AppLayout'
 import AuthLayout from '../shared/layouts/authlayout/AuthLayout'
-import NotFound from '../shared/pages/notfound/NotFound'
 
 import Login from '../features/auth/pages/login/Login'
 import Register from '../features/auth/pages/register/Register'
@@ -21,16 +20,12 @@ import Contact from '../features/info/pages/contact/Contact'
 import PrivacyPolicy from '../features/info/pages/privacypolicy/PrivacyPolicy'
 import CookiePreferences from '../features/info/pages/cookiepreferences/CookiePreferences'
 import Glossary from '../features/info/pages/glossary/Glossary'
+import NotFound from '../shared/pages/notfound/NotFound'
 
 
-/**
- * Rotte dell'app.
- * AuthLayout: pagine di accesso, senza sidebar e navbar.
- * AppLayout: tutte le altre pagine; le pagine informative sono annidate in /informazioni.
- */
 export const router = createBrowserRouter([
   {
-  element: <AuthLayout />,
+    element: <AuthLayout />,
     children: [
       {
         path: '/accesso',
@@ -52,62 +47,62 @@ export const router = createBrowserRouter([
   },
   {
     path: '/',
-    element: <AppLayout />,
+    element: <AppLayout/>,
     children: [
       {
         index: true,
-        element: <Home />
+        element: <Home/>
       },
       {
         path: 'battaglia',
-        element: <Battle />
+        element: <Battle/>
       },
       {
         path: 'mazzi',
-        element: <Decks />
+        element: <Decks/>
       },
       {
         path: 'collezione',
-        element: <Collection />
+        element: <Collection/>
       },
       {
         path: 'scambi',
-        element: <Trades />
+        element: <Trades/>
       },
       {
         path: 'negozio',
-        element: <Shop />
+        element: <Shop/>
       },
       {
         path: 'profilo',
-        element: <Profile />
+        element: <Profile/>
       },
       {
         path: 'informazioni',
         children: [
           {
             index: true,
-            element: <Info />
+            element: <Info/>
           },
           {
             path: 'faq',
-            element: <Faq />
+            element: <Faq/>
           },
           {
             path: 'contatti',
-            element: <Contact />
+            element: <Contact/>
           },
           {
             path: 'privacy-policy',
-            element: <PrivacyPolicy />
+            element: <PrivacyPolicy/>
           },
           {
             path: 'cookie',
-            element: <CookiePreferences />
+            element: <CookiePreferences/>
           },
           {
             path: 'glossario',
-            element: <Glossary />
+            element: <Glossary/>
           }
         ]
       }

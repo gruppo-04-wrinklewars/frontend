@@ -2,7 +2,7 @@
 {
  position: sticky;
  top: 0px;
- width: var(--sidebar-width);
+ width: 250px;
  height: 100vh;
  display: flex;
  flex-direction: column;

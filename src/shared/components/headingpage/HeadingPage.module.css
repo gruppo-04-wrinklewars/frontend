@@ -12,7 +12,7 @@
 
 .with-banner
 {
- height: var(--heading-height);
+ height: 125px;
 }
 
 
@@ -27,6 +27,7 @@
 
 .text
 {
+ padding-right: 0.15em;
  text-align: center;
  white-space: nowrap;
  background: var(--gradient-text);
