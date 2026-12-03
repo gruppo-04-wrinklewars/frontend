@@ -58,6 +58,10 @@ function Navbar({ isMenuOpen, handleMenu }) {
           <span className={`text-h4 ${styles.nickname}`}>{user.nickname}</span>
         </Link>
 
+        <Link to='/accesso' className={styles.logout} title='Esci'>
+          <Icon name='esci' size='lg' alt='Esci' />
+        </Link>
+
       </div>
 
       {showNotifications && <NotificationMenu notifications={notifications} />}

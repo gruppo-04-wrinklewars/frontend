@@ -68,6 +68,15 @@
  color: var(--text-tertiary);
  border: 2px solid transparent;
  border-radius: var(--radius-lg);
+ transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+
+.nav-item:hover
+{
+ color: var(--text-primary);
+ background-color: var(--bg-overlay);
+ border-color: var(--border-medium);
 }
 
 

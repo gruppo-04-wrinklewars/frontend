@@ -15,7 +15,6 @@ const mainItems = [
 
 const bottomItems = [
   { to: '/informazioni', title: 'Informazioni', icon: 'info' },
-  { to: '/accesso', title: 'Esci', icon: 'esci' },
 ]
 
 
