@@ -41,7 +41,7 @@ function Decks() {
           <div className={styles.settings}>
             <label htmlFor='deck-name' className={`text-body-semi-bold ${styles.label}`}>Nome mazzo</label>
             <TextInput id='deck-name' name='deckName' placeholder='Nonni in Azione' className={styles.name} />
-            <Searchbar placeholder='Cerca una carta' className={styles.search} />
+            <Searchbar placeholder='Cerca carta ...' className={styles.search} />
           </div>
           <ul className={styles.cards}>
             {slots.map((slot) => (

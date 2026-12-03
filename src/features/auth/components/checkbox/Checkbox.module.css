@@ -8,13 +8,6 @@
 }
 
 
-.checkbox:focus-within
-{
- outline: 3px solid var(--state-info);
- outline-offset: 2px;
-}
-
-
 .text
 {
  color: var(--text-secondary);

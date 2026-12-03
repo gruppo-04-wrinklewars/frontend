@@ -37,6 +37,6 @@
 
 .dropdown:focus-within
 {
- outline: 3px solid var(--state-info);
- outline-offset: 2px;
+ outline: 2px solid var(--border-dark);
+ outline-offset: 0px;
 }

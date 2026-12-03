@@ -37,7 +37,7 @@ function Collection() {
       <div className={styles.content}>
 
         <form className={styles.filters} onSubmit={(e) => e.preventDefault()} aria-label='Filtri della collezione'>
-          <Searchbar placeholder='Cerca una carta...' className={styles.search} />
+          <Searchbar placeholder='Cerca carta...' className={styles.search} />
           <Dropdown label='Tipo carta:' name='type' options={filters.type} />
           <Dropdown label='Fazione :' name='faction' options={filters.faction} />
           <Dropdown label='Rarità:' name='rarity' options={filters.rarity} />

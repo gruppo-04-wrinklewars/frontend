@@ -9,7 +9,6 @@ export const ownedCards = [
   { id: 11, copies: 2, favorite: true },
   { id: 14, copies: 1, favorite: true },
   { id: 13, copies: 4, favorite: true },
-  { id: 16, copies: 4, favorite: true },
   { id: 12, copies: 3, favorite: true },
   { id: 7, copies: 2, favorite: true },
   { id: 9, copies: 2, favorite: true },
