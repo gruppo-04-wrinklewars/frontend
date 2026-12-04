@@ -15,13 +15,28 @@ export const infoPages = [
 export const faqs = [
   {
     question: 'Come apro i pacchetti di carte?',
-    answer: 'Acquista i pacchetti dalla sezione Negozio. Successivamente vai alla pagina Home e aprili da lì. Le carte ottenute verranno automaticamente aggiunte alla tua collezione insieme alle altre.',
+    answer: "I pacchetti che acquisti nel Negozio, e i 5 pacchetti Ricordi gratuiti che ricevi al primo accesso, ti aspettano nella Home. Da lì puoi aprirli quando vuoi. Ogni pacchetto contiene un numero fisso di carte per ogni rarità, senza doppioni dentro lo stesso pacchetto, e le carte che trovi vanno subito nella tua Collezione.",
   },
-  { question: 'Quali sono le rarità delle carte?', answer: 'Risposta alla domanda.' },
-  { question: 'Come creo un mazzo?', answer: 'Risposta alla domanda.' },
-  { question: 'Come funzionano gli scambi?', answer: 'Risposta alla domanda.' },
-  { question: 'Come posso sfidare un altro giocatore?', answer: 'Risposta alla domanda.' },
-  { question: 'Come recupero la password?', answer: 'Risposta alla domanda.' },
+  {
+    question: 'Quali sono le rarità delle carte?',
+    answer: "Sono quattro: dentiera di porcellana, d'argento, d'oro e di diamante. Più una carta è rara, più è forte e più è difficile da trovare: ne esistono 30 di porcellana, 20 d'argento, 10 d'oro e solo 5 di diamante. La rarità decide anche quante copie puoi mettere nello stesso mazzo: 4 per la porcellana, 3 per l'argento, 2 per l'oro e 1 per il diamante.",
+  },
+  {
+    question: 'Come creo un mazzo?',
+    answer: "Vai su Mazzi, dai un nome al mazzo e scegli da 15 a 20 anziani dalla tua collezione. Per poterlo salvare devi rispettare tre regole: non superare le copie massime per rarità, avere al massimo metà delle carte della stessa fazione e restare sotto il peso massimo, cioè 90 più 5 punti per ogni carta (il peso di una carta è ATK più HP). Mentre scegli, i controlli ti mostrano quali regole sono già rispettate. Puoi salvare più mazzi.",
+  },
+  {
+    question: 'Come funzionano gli scambi?',
+    answer: "Nella pagina Scambi premi Scambio, scrivi il nickname dell'altro giocatore e scegli le carte che offri e quelle che chiedi. Quando invii la proposta, l'altro giocatore può accettarla o rifiutarla. Lo scambio è tutto o niente: o passano tutte le carte, o nessuna. Ogni proposta ha una scadenza e, se nessuno risponde in tempo, le carte tornano libere. Una carta non può stare in due scambi aperti nello stesso momento. Gli scambi attivi e lo storico sono sempre nella stessa pagina.",
+  },
+  {
+    question: 'Come posso sfidare un altro giocatore?',
+    answer: "Vai su Battaglia, scegli la modalità e sfida un altro giocatore con uno dei tuoi mazzi. In Rissa si gioca solo con gli anziani, in Acciacchi anche con i consumabili. Il tuo mazzo viene copiato al momento dell'invio e quello dell'avversario resta nascosto fino alla fine. Ogni giocatore parte con 20 Punti Casa: vince chi porta a zero quelli dell'altro, o lo lascia senza carte. Con una vittoria ricevi 15 crediti, con un pareggio 5. Una sfida non accettata in tempo scade.",
+  },
+  {
+    question: 'Come recupero la password?',
+    answer: "Nella pagina di accesso premi Password dimenticata?, scrivi la tua email e premi Invia email. Riceverai le istruzioni per scegliere una nuova password. Se non vedi il messaggio dopo qualche minuto, controlla anche nella posta indesiderata.",
+  },
 ]
 
 

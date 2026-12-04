@@ -1,5 +1,5 @@
 :root
-{
+{   
  /* BRAND */
  --primary: #F6B72B;
  --primary-hover: #FFC94D;
@@ -44,7 +44,7 @@
  --state-info-light: #C6D6EC;
  --state-info-tile: rgba(194, 218, 249, 0.6);
 
- /* GRADIENTS */
+ /* GRADIENT */
  --gradient-yellow: linear-gradient(180deg, #FFD76B 0%, #F6B72B 55%, #E39A14 100%);
  --gradient-bordeaux: linear-gradient(180deg, #B42149 0%, #7E1731 60%, #6C1429 100%);
  --gradient-green: linear-gradient(180deg, #41B12D 0%, #2A7A1F 60%, #276C1B 100%);

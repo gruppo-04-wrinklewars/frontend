@@ -13,7 +13,7 @@ body
 
 :focus-visible
 {
- outline: 3px solid var(--state-info);
+ outline: 3px solid var(--state-darl);
  outline-offset: 2px;
 }
 
