@@ -14,7 +14,7 @@ import styles from './Dropdown.module.css'
  * @param {string} [props.className]
  */
 function Dropdown({ label, name, options, defaultValue, id, className = '' }) {
-
+  
   return (
     <label className={`${styles.dropdown} ${className}`}>
       <span className={`text-body-big ${styles.label}`}>{label}</span>

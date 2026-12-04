@@ -13,6 +13,13 @@
 }
 
 
+.login-input:focus-within
+{
+ outline: 2px solid var(--border-dark);
+ outline-offset: 0px;
+}
+
+
 .login-input button
 {
  display: flex;
@@ -34,13 +41,6 @@
 .input::placeholder
 {
  color: var(--text-muted);
-}
-
-
-.login-input:focus-within
-{
- outline: 2px solid var(--border-dark);
- outline-offset: 0px;
 }
 
 

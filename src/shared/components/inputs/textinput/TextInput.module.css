@@ -16,6 +16,13 @@
 }
 
 
+.text-input:focus-within
+{
+ outline: 2px solid var(--border-dark);
+ outline-offset: 0px;
+}
+
+
 .textarea
 {
  height: 100px;

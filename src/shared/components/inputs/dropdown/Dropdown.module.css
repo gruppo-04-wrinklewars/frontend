@@ -26,6 +26,7 @@
  flex: 1;
  min-width: 0;
  padding: 0px;
+ align-items: center;
  color: var(--text-black);
  background: none;
  border: none;
@@ -39,4 +40,63 @@
 {
  outline: 2px solid var(--border-dark);
  outline-offset: 0px;
+}
+
+
+.value,
+.value::picker(select)
+{
+ appearance: base-select;
+}
+
+
+.value::picker-icon
+{
+ display: none;
+}
+
+
+
+.value::picker(select)
+{
+ margin-block: var(--space-xxs);
+ padding: var(--space-xxs);
+ background-color: var(--bg-light);
+ border: 1px solid var(--border-dark);
+ border-radius: var(--radius-md);
+ box-shadow: var(--shadow-card);
+}
+
+
+.value option
+{
+ padding: var(--space-xs) var(--space-sm);
+ color: var(--text-black);
+ border-radius: var(--radius-sm);
+ cursor: pointer;
+}
+
+
+.value option + option
+{
+ margin-top: var(--space-xxs);
+}
+
+
+.value option:hover,
+.value option:checked
+{
+ background-color: var(--state-warning-light);
+}
+
+
+.value option:checked
+{
+ color: var(--text-primary);
+}
+
+
+.value option::checkmark
+{
+ display: none;
 }
