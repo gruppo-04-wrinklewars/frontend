@@ -21,7 +21,7 @@ function CardSlot({ card, value, selected = false, handleMinus, handlePlus, clas
 
       <div className={styles.art}>
         <img className={styles.image} src={card.image} alt={`${card.name} «${card.nickname}»`} />
-        {selected && <Icon name='corretto' size='sm' alt='Selezionata' className={styles.check} />}
+        {selected && <Icon name='corretto' size='md' alt='Selezionata' className={styles.check} />}
       </div>
 
       <Stepper

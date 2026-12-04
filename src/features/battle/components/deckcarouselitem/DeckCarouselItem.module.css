@@ -43,14 +43,9 @@
 }
 
 
-.selected .art
+.check
 {
- outline: 4px solid var(--primary);
- outline-offset: -6px;
-}
-
-
-.selected .content
-{
- border: 3px solid var(--primary);
+ position: absolute;
+ top: 2px;
+ right: 2px;
 }

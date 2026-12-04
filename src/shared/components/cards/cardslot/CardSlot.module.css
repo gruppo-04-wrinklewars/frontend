@@ -21,13 +21,6 @@
 }
 
 
-.selected .image
-{
- outline: 4px solid var(--state-success);
- outline-offset: -4px;
-}
-
-
 .check
 {
  position: absolute;
