@@ -11,6 +11,9 @@
 .editor
 {
  gap: var(--space-md);
+ height: 0;
+ min-height: 100%;
+ overflow-y: auto;
 }
 
 
@@ -41,16 +44,21 @@
 
 .cards
 {
- display: flex;
- flex-direction: row;
- flex-wrap: wrap;
+ display: grid;
+ grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+ align-content: start;
  gap: var(--space-xs);
+ flex: 1;
+ min-height: 0;
+ overflow-y: auto;
+ overscroll-behavior: contain;
+ scrollbar-width: none;
 }
 
 
 .slot
 {
- width: 110px;
+ width: 100%;
 }
 
 
