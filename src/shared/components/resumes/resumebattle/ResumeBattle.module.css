@@ -15,7 +15,7 @@
 
 .result
 {
- width: 200px;
+ width: 240px;
  display: flex;
  flex-direction: row;
  flex-shrink: 0;

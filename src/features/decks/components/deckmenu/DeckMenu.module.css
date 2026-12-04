@@ -20,6 +20,15 @@
 }
 
 
+.item:hover
+{   
+ background-color: var(--bg-dark);
+ color: var(--text-white);
+ border-radius: var(--radius-sm);
+}
+
+
+
 .delete
 {
  color: var(--text-primary);

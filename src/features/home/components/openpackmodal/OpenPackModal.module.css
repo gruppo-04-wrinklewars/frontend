@@ -40,7 +40,7 @@
 {
  width: 100%;
  aspect-ratio: 180 / 269;
- object-fit: cover;
+ object-fit: contain;
 }
 
 

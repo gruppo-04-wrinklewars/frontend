@@ -12,6 +12,7 @@
  background-image: var(--background-blocco-nav);
  background-color: var(--bg-light);
  background-size: cover;
+ background-position: center;
  box-shadow: var(--shadow-tile);
 }
 

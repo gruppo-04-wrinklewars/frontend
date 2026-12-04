@@ -51,7 +51,6 @@
 
 .reward
 {
- justify-content: center;
  gap: var(--space-md);
  padding: var(--space-sm);
 }
