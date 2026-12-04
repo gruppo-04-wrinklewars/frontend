@@ -6,6 +6,8 @@
 @import './tokens/shadows.css';
 @import './tokens/images.css';
 
+
 @import './reset.css';
 @import './base.css';
 @import './text.css';
+@import './scrollbar.css';

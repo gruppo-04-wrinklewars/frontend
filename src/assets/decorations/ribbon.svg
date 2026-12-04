@@ -1,1 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 68"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF4AD"/><stop offset=".24" stop-color="#FFDB63"/><stop offset=".8" stop-color="#F5AC15"/><stop offset="1" stop-color="#AD5C09"/></linearGradient><linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9D2638"/><stop offset="1" stop-color="#690D21"/></linearGradient></defs><path d="M7 13Q160-6 313 13L300 34 313 56Q160 42 7 56L20 34Z" fill="url(#r)" stroke="#48111B" stroke-width="3"/><path d="M17 15Q160 1 303 15" fill="none" stroke="#DA6C60" stroke-width="1.5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 68" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="r" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#9D2638"/>
+      <stop offset="1" stop-color="#690D21"/>
+    </linearGradient>
+  </defs>
+
+  <path
+    d="M7 13Q160-6 313 13L300 34 313 56Q160 42 7 56L20 34Z"
+    fill="url(#r)"
+    stroke="#48111B"
+    stroke-width="3"
+    vector-effect="non-scaling-stroke"/>
+
+  <path
+    d="M17 15Q160 1 303 15"
+    fill="none"
+    stroke="#DA6C60"
+    stroke-width="1.5"
+    vector-effect="non-scaling-stroke"/>
+</svg>
