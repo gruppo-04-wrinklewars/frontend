@@ -4,7 +4,8 @@ import Icon from '../icon/Icon'
 import styles from './Sidebar.module.css'
 
 
-const mainItems = [
+const mainItems = 
+[
   { to: '/', title: 'Home', icon: 'home' },
   { to: '/battaglia', title: 'Battaglia', icon: 'battaglia' },
   { to: '/mazzi', title: 'Mazzi', icon: 'mazzi' },
@@ -13,7 +14,8 @@ const mainItems = [
   { to: '/negozio', title: 'Negozio', icon: 'negozio' },
 ]
 
-const bottomItems = [
+const bottomItems = 
+[
   { to: '/informazioni', title: 'Informazioni', icon: 'info' },
 ]
 
@@ -26,6 +28,8 @@ const bottomItems = [
  * @param {boolean} props.isOpen drawer aperto (solo mobile)
  * @param {Function} props.onClose chiude il drawer
  */
+
+
 function Sidebar({ isOpen, onClose }) {
 
   const activeItem = ({ isActive }) =>

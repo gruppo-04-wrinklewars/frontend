@@ -9,6 +9,8 @@ import styles from './DetailBadge.module.css'
  * @param {string} [props.ariaLabel] descrizione completa per i lettori di schermo
  * @param {Function} [props.handleClick]
  */
+
+
 function DetailBadge({ title = 'Mostra', ariaLabel, handleClick }) {
 
   return (

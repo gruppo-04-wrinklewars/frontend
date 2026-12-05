@@ -13,6 +13,6 @@
 }
 
 
-.win { background-color: var(--state-info); }
+.win  { background-color: var(--state-info); }
 .draw { background-color: var(--state-warning); }
 .loss { background-color: var(--state-danger); }

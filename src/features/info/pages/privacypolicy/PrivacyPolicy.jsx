@@ -8,6 +8,8 @@ import styles from './PrivacyPolicy.module.css'
 /**
  * Privacy Policy: informativa sul trattamento dei dati, divisa in clausole numerate.
  */
+
+
 function PrivacyPolicy() {
 
   return (

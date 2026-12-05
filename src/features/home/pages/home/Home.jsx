@@ -15,9 +15,6 @@ import OpenPackModal from '../../components/openpackmodal/OpenPackModal'
 import styles from './Home.module.css'
 
 
-/**
- * Home: pacchetti da aprire, accessi giornalieri, ultime battaglie e ultimi scambi.
- */
 function Home() {
 
   const { user } = useContext(UserContext)

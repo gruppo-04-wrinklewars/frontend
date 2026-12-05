@@ -16,6 +16,8 @@
 }
 
 
+
+
 .title
 {
  display: flex;
@@ -51,6 +53,8 @@
  object-fit: cover;
  object-position: right;
 }
+
+
 
 
 @media (max-width: 760px)

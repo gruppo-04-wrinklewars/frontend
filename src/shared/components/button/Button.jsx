@@ -14,6 +14,8 @@ import styles from './Button.module.css'
  * @param {string} [props.className] classe aggiuntiva (es. larghezza piena)
  * @param {Function} [props.handleClick]
  */
+
+
 function Button({ title, variant = 'gold', size = 'large', icon, type = 'button', disabled = false, className = '', handleClick }) {
 
   return (

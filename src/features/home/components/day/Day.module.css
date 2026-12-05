@@ -10,7 +10,6 @@
 }
 
 
-/* Linee di collegamento: sinistra e destra del pallino */
 .day::before,
 .day::after
 {

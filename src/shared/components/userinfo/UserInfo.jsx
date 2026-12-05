@@ -9,6 +9,8 @@ import styles from './UserInfo.module.css'
  * @param {{ nickname: string, avatar: string }} props.player
  * @param {string} props.date
  */
+
+
 function UserInfo({ player, date }) {
 
   return (

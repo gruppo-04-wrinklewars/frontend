@@ -8,6 +8,8 @@ import styles from './CheckLine.module.css'
  * @param {string} props.title
  * @param {'success'|'danger'} props.state
  */
+
+
 function CheckLine({ title, state }) {
 
   return (

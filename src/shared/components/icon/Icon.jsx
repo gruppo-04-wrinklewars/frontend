@@ -10,6 +10,8 @@ import styles from './Icon.module.css'
  * @param {string} [props.alt=''] testo alternativo; vuoto se l'icona è decorativa
  * @param {string} [props.className] classe aggiuntiva (es. dimensioni fuori scala)
  */
+
+
 function Icon({ name, size = 'xxl', alt = '', className = '' }) {
 
   return (

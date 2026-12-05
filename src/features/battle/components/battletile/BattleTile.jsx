@@ -5,7 +5,8 @@ import StatusBadge from '../../../../shared/components/badges/statusbadge/Status
 import styles from './BattleTile.module.css'
 
 
-const titles = {
+const titles = 
+{
   waiting: 'IN ATTESA',
   accepted: 'ACCETTATA',
   denied: 'RIFIUTATA',
@@ -20,6 +21,8 @@ const titles = {
  * @param {'sent'|'received'} props.direction
  * @param {Function} [props.handleClick] apre il modale per accettare (solo ricevute)
  */
+
+
 function BattleTile({ battle, direction, handleClick }) {
 
   if (direction === 'received') {

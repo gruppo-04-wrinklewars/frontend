@@ -8,6 +8,8 @@ import { currentUser } from '../data/users'
  * Per ora usa i dati del mockup: con l'autenticazione verrà caricato dal backend.
  * @param {{ children: React.ReactNode }} props
  */
+
+
 export function UserProvider({ children }) {
 
   const [user, setUser] = useState(currentUser)

@@ -2,7 +2,8 @@ import Icon from '../../icon/Icon'
 import styles from './ModeBadge.module.css'
 
 
-const modes = {
+const modes = 
+{
   rissa: { title: 'Rissa', icon: 'guanto' },
   acciacchi: { title: 'Acciacchi', icon: 'cerotto' },
 }
@@ -14,6 +15,8 @@ const modes = {
  * @param {'rissa'|'acciacchi'} props.mode
  * @param {boolean} [props.highlight=false] sfondo giallo usato dentro le tile
  */
+
+
 function ModeBadge({ mode, highlight = false }) {
 
   return (

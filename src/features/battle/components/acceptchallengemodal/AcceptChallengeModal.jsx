@@ -17,6 +17,8 @@ import styles from './AcceptChallengeModal.module.css'
  * @param {Function} props.onClose
  * @param {Function} props.onAccept riceve l'id del mazzo scelto
  */
+
+
 function AcceptChallengeModal({ battle, onClose, onAccept }) {
 
   const [selectedDeck, setSelectedDeck] = useState(decks[0].id)

@@ -10,6 +10,8 @@ import styles from './PackToOpen.module.css'
  * @param {number} props.count pacchetti posseduti
  * @param {Function} props.handleOpen
  */
+
+
 function PackToOpen({ pack, count, handleOpen }) {
 
   return (

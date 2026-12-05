@@ -9,6 +9,8 @@ import styles from './NewPassword.module.css'
  * Pagina per impostare una nuova password (si apre dal link ricevuto via mail).
  * Il salvataggio non è ancora collegato: la conferma porta all'accesso.
  */
+
+
 function NewPassword() {
 
   const navigate = useNavigate()

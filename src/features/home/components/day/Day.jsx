@@ -16,6 +16,8 @@ const descriptions = {
  * @param {'todo'|'done'|'streak'} props.state
  * @param {'empty'|'half'|'full'} props.line linee di collegamento con i giorni vicini
  */
+
+
 function Day({ day, state, line }) {
 
   return (

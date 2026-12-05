@@ -3,7 +3,8 @@ import Icon from '../../components/icon/Icon'
 import styles from './AuthLayout.module.css'
 
 
-const links = [
+const links = 
+[
   { to: '/informazioni/privacy-policy', title: 'Privacy Policy' },
   { to: '/informazioni/cookie', title: 'Cookie' },
   { to: '/informazioni/contatti', title: 'Contatti' },
@@ -16,6 +17,8 @@ const links = [
  * Struttura delle pagine di accesso: card orizzontale con illustrazione a sinistra,
  * modulo a destra (Outlet) e link alle pagine informative in fondo.
  */
+
+
 function AuthLayout() {
 
   return (

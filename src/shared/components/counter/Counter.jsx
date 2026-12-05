@@ -8,6 +8,8 @@ import styles from './Counter.module.css'
  * @param {boolean} [props.available=true] false = velato (es. nessun pacchetto)
  * @param {string} [props.className]
  */
+
+
 function Counter({ count, available = true, className = '' }) {
 
   return (

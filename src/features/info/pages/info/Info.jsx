@@ -9,6 +9,8 @@ import styles from './Info.module.css'
 /**
  * Informazioni: elenco delle pagine informative e legali.
  */
+
+
 function Info() {
 
   return (

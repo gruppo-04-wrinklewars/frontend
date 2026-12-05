@@ -12,6 +12,8 @@ import styles from './DeckListItem.module.css'
  * @param {boolean} [props.isMenuOpen=false]
  * @param {Function} props.handleMenu apre o chiude il menu
  */
+
+
 function DeckListItem({ deck, active = false, isMenuOpen = false, handleMenu }) {
 
   return (

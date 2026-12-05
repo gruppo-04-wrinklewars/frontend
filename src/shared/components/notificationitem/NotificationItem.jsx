@@ -2,7 +2,8 @@ import Icon from '../icon/Icon'
 import styles from './NotificationItem.module.css'
 
 
-const icons = {
+const icons = 
+{
   sfida: 'battaglia',
   scambio: 'scambi',
   news: 'info',
@@ -15,6 +16,8 @@ const icons = {
  * @param {object} props
  * @param {{ type: 'sfida'|'scambio'|'news', title: string, meta: string, read: boolean }} props.notification
  */
+
+
 function NotificationItem({ notification }) {
 
   return (

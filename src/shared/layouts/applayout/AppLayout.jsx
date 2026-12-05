@@ -9,6 +9,8 @@ import styles from './AppLayout.module.css'
  * Struttura delle pagine dell'app: sidebar a sinistra, navbar e contenuto a destra.
  * Gestisce l'apertura del drawer su mobile.
  */
+
+
 function AppLayout() {
 
   const [isMenuOpen, setIsMenuOpen] = useState(false)

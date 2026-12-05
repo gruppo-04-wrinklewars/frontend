@@ -14,6 +14,8 @@ import styles from './Card.module.css'
  * @param {Function} [props.handleFavorite]
  * @param {string} [props.className] larghezza della carta
  */
+
+
 function Card({ card, copies, favorite = false, handleClick, handleFavorite, className = '' }) {
 
   return (

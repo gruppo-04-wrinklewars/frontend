@@ -20,6 +20,8 @@ const titles = {
  * @param {'sent'|'received'} props.direction
  * @param {Function} props.handleDetail
  */
+
+
 function TradeTile({ trade, direction, handleDetail, handleAccept, handleDeny }) {
 
   return (

@@ -10,6 +10,8 @@ import styles from './Stepper.module.css'
  * @param {Function} [props.handleMinus]
  * @param {Function} [props.handlePlus]
  */
+
+
 function Stepper({ value, label = '', handleMinus, handlePlus }) {
 
   return (

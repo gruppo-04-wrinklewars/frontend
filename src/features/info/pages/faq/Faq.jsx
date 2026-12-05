@@ -11,6 +11,8 @@ import styles from './Faq.module.css'
 /**
  * Domande frequenti a fisarmonica e invito a contattare il supporto.
  */
+
+
 function Faq() {
 
   const navigate = useNavigate()

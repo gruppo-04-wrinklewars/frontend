@@ -9,6 +9,8 @@ import styles from './HeadingSection.module.css'
  * @param {string} props.icon nome dell'icona
  * @param {string} [props.id] id del titolo, per aria-labelledby
  */
+
+
 function HeadingSection({ title, icon, id }) {
 
   return (

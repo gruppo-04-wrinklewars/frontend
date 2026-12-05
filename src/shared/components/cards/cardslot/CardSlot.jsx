@@ -14,6 +14,8 @@ import styles from './CardSlot.module.css'
  * @param {Function} [props.handlePlus]
  * @param {string} [props.className] larghezza della carta
  */
+
+
 function CardSlot({ card, value, selected = false, handleMinus, handlePlus, className = '' }) {
 
   return (

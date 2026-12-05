@@ -11,6 +11,8 @@ import styles from './DeckCarousel.module.css'
  * @param {number|null} props.selectedId mazzo selezionato
  * @param {Function} props.handleSelect riceve l'id del mazzo
  */
+
+
 function DeckCarousel({ decks, selectedId, handleSelect }) {
 
   return (

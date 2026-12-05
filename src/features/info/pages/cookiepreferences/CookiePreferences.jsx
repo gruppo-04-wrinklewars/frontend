@@ -12,6 +12,8 @@ import styles from './CookiePreferences.module.css'
  * Preferenze cookie: categorie con interruttore e salvataggio delle scelte.
  * Il salvataggio del consenso verrà collegato in seguito.
  */
+
+
 function CookiePreferences() {
 
   const [preferences, setPreferences] = useState({

@@ -8,6 +8,8 @@ import styles from './NotificationMenu.module.css'
  * @param {object} props
  * @param {object[]} props.notifications
  */
+
+
 function NotificationMenu({ notifications }) {
 
   return (

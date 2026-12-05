@@ -11,6 +11,8 @@ import styles from './Shop.module.css'
  * Negozio: banner dell'offerta stagionale e pacchetti acquistabili con i crediti.
  * Il bottone è disattivato se i crediti non bastano; l'acquisto verrà collegato alle API.
  */
+
+
 function Shop() {
 
   const { user } = useContext(UserContext)

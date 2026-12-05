@@ -14,6 +14,8 @@ import styles from './Collection.module.css'
  * Collezione: carte possedute in griglia, con filtri e dettaglio della carta.
  * Ricerca, filtri e ordinamento verranno collegati in seguito.
  */
+
+
 function Collection() {
 
   const [favorites, setFavorites] = useState(

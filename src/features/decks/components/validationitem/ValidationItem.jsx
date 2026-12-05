@@ -12,6 +12,8 @@ import styles from './ValidationItem.module.css'
  * @param {number} props.progress percentuale della barra
  * @param {'success'|'danger'} props.state
  */
+
+
 function ValidationItem({ icon, label, value, progress, state }) {
 
   return (

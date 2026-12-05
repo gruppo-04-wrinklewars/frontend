@@ -15,6 +15,8 @@ import styles from './Navbar.module.css'
  * @param {boolean} props.isMenuOpen stato del drawer
  * @param {Function} props.handleMenu apre o chiude il drawer
  */
+
+
 function Navbar({ isMenuOpen, handleMenu }) {
 
   const { user } = useContext(UserContext)

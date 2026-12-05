@@ -10,6 +10,8 @@ import styles from './FilterChip.module.css'
  * @param {boolean} [props.active=false]
  * @param {Function} [props.handleClick]
  */
+
+
 function FilterChip({ title, icon = 'cuore', active = false, handleClick }) {
 
   return (

@@ -10,6 +10,8 @@ import styles from './FaqItem.module.css'
  * @param {string} props.answer
  * @param {boolean} [props.defaultOpen=false]
  */
+
+
 function FaqItem({ question, answer, defaultOpen = false }) {
 
   const [isOpen, setIsOpen] = useState(defaultOpen)

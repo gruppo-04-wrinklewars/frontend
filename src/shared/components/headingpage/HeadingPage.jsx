@@ -9,6 +9,8 @@ import styles from './HeadingPage.module.css'
  * @param {string} props.title
  * @param {boolean} [props.banner=true] mostra l'immagine a destra
  */
+
+
 function HeadingPage({ title, banner = true }) {
 
   return (

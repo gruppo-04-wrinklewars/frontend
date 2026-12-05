@@ -17,6 +17,8 @@ import styles from './Profile.module.css'
  * Profilo: dati dell'account, statistiche ed eliminazione dell'account.
  * Il salvataggio dei dati verrà collegato alle API.
  */
+
+
 function Profile() {
 
   const { user } = useContext(UserContext)

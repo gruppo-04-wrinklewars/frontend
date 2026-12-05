@@ -8,6 +8,8 @@ import styles from './Switch.module.css'
  * @param {string} props.label testo per i lettori di schermo
  * @param {Function} [props.handleChange]
  */
+
+
 function Switch({ checked, label, handleChange }) {
 
   return (

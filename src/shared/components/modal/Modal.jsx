@@ -16,6 +16,8 @@ const corners = ['top-left', 'top-right', 'bottom-left', 'bottom-right']
  * @param {string} [props.className] larghezza e layout del contenuto
  * @param {React.ReactNode} props.children contenuto (slot "content" di Figma)
  */
+
+
 function Modal({ title, onClose, className = '', children }) {
 
   const titleId = useId()

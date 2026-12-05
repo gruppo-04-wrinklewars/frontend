@@ -9,7 +9,8 @@ import Button from '../../../../shared/components/button/Button'
 import styles from './TradeDetailModal.module.css'
 
 
-const titles = {
+const titles = 
+{
   waiting: 'IN ATTESA',
   accepted: 'ACCETTATO',
   denied: 'RIFIUTATO',
@@ -24,6 +25,8 @@ const titles = {
  * @param {'sent'|'received'} props.direction
  * @param {Function} props.onClose
  */
+
+
 function TradeDetailModal({ trade, direction, onClose }) {
 
   const renderCards = (ids) => (

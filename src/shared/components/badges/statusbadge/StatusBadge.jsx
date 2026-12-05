@@ -2,7 +2,8 @@ import Icon from '../../icon/Icon'
 import styles from './StatusBadge.module.css'
 
 
-const icons = {
+const icons = 
+{
   accepted: 'corretto',
   waiting: 'sospeso',
   denied: 'errato',
@@ -17,6 +18,8 @@ const icons = {
  * @param {'accepted'|'waiting'|'denied'|'expired'} props.status
  * @param {string} props.title
  */
+
+
 function StatusBadge({ status, title }) {
 
   return (

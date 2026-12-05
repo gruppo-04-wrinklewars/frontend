@@ -4,7 +4,8 @@ import StatusBadge from '../../badges/statusbadge/StatusBadge'
 import styles from './ResumeTrade.module.css'
 
 
-const titles = {
+const titles = 
+{
   accepted: 'CONCLUSO',
   denied: 'RIFIUTATO',
   expired: 'SCADUTO',
@@ -16,6 +17,8 @@ const titles = {
  * @param {object} props
  * @param {{ player: object, date: string, status: 'accepted'|'denied'|'expired' }} props.trade
  */
+
+
 function ResumeTrade({ trade }) {
 
   return (

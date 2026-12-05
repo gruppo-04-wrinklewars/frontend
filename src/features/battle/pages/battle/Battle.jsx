@@ -19,6 +19,8 @@ import styles from './Battle.module.css'
  * sfide in corso inviate e ricevute, ultime battaglie.
  * L'invio e l'accettazione delle sfide verranno collegati alle API.
  */
+
+
 function Battle() {
 
   const [mode, setMode] = useState('rissa')

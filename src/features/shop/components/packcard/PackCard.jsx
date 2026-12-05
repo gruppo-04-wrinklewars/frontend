@@ -13,6 +13,8 @@ import styles from './PackCard.module.css'
  * @param {'available'|'unavailable'|'soon'} props.state
  * @param {Function} [props.handleBuy]
  */
+
+
 function PackCard({ pack, state, handleBuy }) {
 
   const tooltipId = useId()

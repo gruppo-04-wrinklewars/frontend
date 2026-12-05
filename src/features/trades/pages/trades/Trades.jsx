@@ -19,6 +19,8 @@ import styles from './Trades.module.css'
  * Scambi: carte doppie e avvio di un nuovo scambio, scambi attivi inviati e ricevuti,
  * storico degli scambi conclusi.
  */
+
+
 function Trades() {
 
   const [list, setList] = useState('sent')

@@ -20,6 +20,8 @@ import styles from './Decks.module.css'
  * Composizione, ricerca, validazione e salvataggio verranno collegati in seguito
  * (vincoli nel regolamento, paragrafo 2).
  */
+
+
 function Decks() {
 
   const [openMenu, setOpenMenu] = useState(null)

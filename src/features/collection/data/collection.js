@@ -1,9 +1,5 @@
-/**
- * Carte possedute dall'utente (dati di esempio).
- * id: carta del catalogo · copies: copie possedute · favorite: nei preferiti
- */
-
-export const ownedCards = [
+export const ownedCards = 
+[
   { id: 1, copies: 1, favorite: true },
   { id: 15, copies: 1, favorite: true },
   { id: 11, copies: 2, favorite: true },
@@ -22,7 +18,6 @@ export const ownedCards = [
 ]
 
 
-// Opzioni dei menu a tendina (il filtro verrà collegato in seguito)
 export const filters = {
   type: [
     { value: 'tutte', label: 'Tutte' },

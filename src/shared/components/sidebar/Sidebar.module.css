@@ -18,6 +18,14 @@
 }
 
 
+.scrim
+{
+ display: none;
+}
+
+
+
+
 .logo img
 {
  width: 95px;
@@ -88,13 +96,8 @@
 }
 
 
-.scrim
-{
- display: none;
-}
 
 
-/* Mobile: drawer */
 @media (max-width: 1024px)
 {
  .sidebar

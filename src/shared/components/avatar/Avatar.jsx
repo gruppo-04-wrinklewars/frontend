@@ -9,6 +9,8 @@ import styles from './Avatar.module.css'
  * @param {string} [props.alt='']
  * @param {number} [props.size=48] lato in px (48, 60, 130 nel mockup)
  */
+
+
 function Avatar({ src, alt = '', size = 48 }) {
 
   return (

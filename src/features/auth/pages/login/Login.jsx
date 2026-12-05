@@ -10,6 +10,8 @@ import styles from './Login.module.css'
  * Pagina di accesso.
  * L'autenticazione non è ancora collegata: l'invio porta alla Home, come nel prototipo.
  */
+
+
 function Login() {
 
   const navigate = useNavigate()
@@ -22,7 +24,7 @@ function Login() {
   return (
     <>
       <title>Accedi · Wrinkle Wars</title>
-      <meta name='description' content='Accedi a Wrinkle Wars, il gioco di carte collezionabili degli anziani più combattivi delle Terre Canute.' />
+      <meta name='description' content='Accedi a Wrinkle Wars' />
 
       <Tab />
 

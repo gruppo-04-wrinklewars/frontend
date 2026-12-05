@@ -1,7 +1,8 @@
 import styles from './ResultBadge.module.css'
 
 
-const titles = {
+const titles = 
+{
   win: 'VITTORIA',
   draw: 'PAREGGIO',
   loss: 'SCONFITTA',
@@ -13,6 +14,8 @@ const titles = {
  * @param {object} props
  * @param {'win'|'draw'|'loss'} props.result
  */
+
+
 function ResultBadge({ result }) {
 
   return (

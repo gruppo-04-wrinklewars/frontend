@@ -17,6 +17,8 @@ import styles from './CardDetailModal.module.css'
  * @param {Function} props.handleFavorite
  * @param {Function} props.onClose
  */
+
+
 function CardDetailModal({ card, copies, favorite, handleFavorite, onClose }) {
 
   const faction = factions[card.faction]

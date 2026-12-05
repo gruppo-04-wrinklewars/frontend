@@ -9,6 +9,8 @@ import styles from './ValidationCounter.module.css'
  * @param {string} props.label nome della fazione o rarità, per i lettori di schermo
  * @param {number} props.count
  */
+
+
 function ValidationCounter({ icon, label, count }) {
 
   return (

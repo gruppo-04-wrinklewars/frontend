@@ -1,9 +1,5 @@
-/**
- * Dati di esempio degli scambi (dal mockup).
- */
-
-// Carte doppie dell'utente: id del catalogo e copie possedute
-export const duplicates = [
+export const duplicates = 
+[
   { id: 7, copies: 3 },
   { id: 13, copies: 2 },
   { id: 14, copies: 2 },
@@ -13,8 +9,8 @@ export const duplicates = [
 ]
 
 
-// Carte mostrate nelle colonne Offri / Chiedi del nuovo scambio, con quantità scelte
-export const offerSlots = [
+export const offerSlots = 
+[
   { id: 7, count: 1 },
   { id: 13, count: 1 },
   { id: 14, count: 0 },
@@ -24,6 +20,7 @@ export const offerSlots = [
   { id: 2, count: 0 },
   { id: 1, count: 0 },
 ]
+
 
 export const requestSlots = [
   { id: 7, count: 0 },

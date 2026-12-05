@@ -19,6 +19,8 @@ import styles from './NewTradeModal.module.css'
  * @param {string} props.opponent nickname dell'avversario
  * @param {Function} props.onClose
  */
+
+
 function NewTradeModal({ opponent, onClose }) {
 
   const renderSlots = (slots) => (

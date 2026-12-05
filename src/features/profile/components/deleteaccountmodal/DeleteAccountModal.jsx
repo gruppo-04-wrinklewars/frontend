@@ -11,6 +11,8 @@ import styles from './DeleteAccountModal.module.css'
  * @param {object} props
  * @param {Function} props.onClose
  */
+
+
 function DeleteAccountModal({ onClose }) {
 
   const navigate = useNavigate()

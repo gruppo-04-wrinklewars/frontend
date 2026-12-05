@@ -9,6 +9,8 @@ import styles from './Glossary.module.css'
 /**
  * Glossario: termini e meccaniche del gioco divisi per argomento.
  */
+
+
 function Glossary() {
 
   return (

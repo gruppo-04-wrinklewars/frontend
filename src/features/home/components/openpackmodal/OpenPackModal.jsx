@@ -16,6 +16,8 @@ import styles from './OpenPackModal.module.css'
  * @param {{ name: string }} props.pack
  * @param {Function} props.onClose
  */
+
+
 function OpenPackModal({ pack, onClose }) {
 
   const cards = openedCards.map(getCardById)

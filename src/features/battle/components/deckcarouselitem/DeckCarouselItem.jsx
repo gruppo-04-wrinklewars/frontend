@@ -10,6 +10,8 @@ import styles from './DeckCarouselItem.module.css'
  * @param {boolean} [props.selected=false]
  * @param {Function} [props.handleClick]
  */
+
+
 function DeckCarouselItem({ deck, selected = true, handleClick }) {
 
   return (

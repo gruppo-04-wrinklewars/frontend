@@ -13,6 +13,8 @@ import styles from './Contact.module.css'
  * Contatti: modulo per scrivere al team e indirizzo del supporto di gioco.
  * L'invio del modulo verrà collegato in seguito.
  */
+
+
 function Contact() {
 
   return (

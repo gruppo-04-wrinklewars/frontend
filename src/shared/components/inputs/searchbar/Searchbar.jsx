@@ -10,6 +10,8 @@ import styles from './Searchbar.module.css'
  * @param {string} [props.name='search']
  * @param {string} [props.className]
  */
+
+
 function Searchbar({ placeholder, name = 'search', className = '' }) {
 
   return (

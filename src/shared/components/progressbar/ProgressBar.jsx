@@ -9,6 +9,8 @@ import styles from './ProgressBar.module.css'
  * @param {string} props.label descrizione per i lettori di schermo
  * @param {string} [props.className]
  */
+
+
 function ProgressBar({ value, state = 'success', label, className = '' }) {
 
   return (

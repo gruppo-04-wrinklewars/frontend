@@ -3,13 +3,15 @@ import Icon from '../../../../shared/components/icon/Icon'
 import styles from './LoginInput.module.css'
 
 
-const icons = {
+const icons = 
+{
   nickname: 'nickname',
   mail: 'mail',
   password: 'password',
 }
 
-const inputTypes = {
+const inputTypes = 
+{
   nickname: 'text',
   mail: 'email',
   password: 'password',
@@ -28,6 +30,8 @@ const inputTypes = {
  * @param {boolean} [props.error=false] variante state=error
  * @param {string} [props.className]
  */
+
+
 function LoginInput({ type, id, name, placeholder, autoComplete, error = false, className = '' }) {
 
   const [showPassword, setShowPassword] = useState(false)

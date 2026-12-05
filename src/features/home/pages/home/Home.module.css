@@ -110,6 +110,8 @@
 }
 
 
+
+
 @media (max-width: 1200px)
 {
  .content
@@ -118,6 +120,8 @@
   grid-template-rows: none;
  }
 }
+
+
 
 
 @media (max-width: 600px)

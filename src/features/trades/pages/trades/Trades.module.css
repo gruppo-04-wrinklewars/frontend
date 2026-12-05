@@ -64,6 +64,8 @@
 }
 
 
+
+
 @media (max-width: 1200px)
 {
  .content
@@ -77,6 +79,8 @@
   grid-row: auto;
  }
 }
+
+
 
 
 @media (max-width: 600px)

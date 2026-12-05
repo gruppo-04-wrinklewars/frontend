@@ -8,6 +8,8 @@ import styles from './Favorite.module.css'
  * @param {boolean} props.favorite
  * @param {Function} [props.handleClick]
  */
+
+
 function Favorite({ favorite, handleClick }) {
 
   return (

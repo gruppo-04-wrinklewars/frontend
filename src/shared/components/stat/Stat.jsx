@@ -9,6 +9,8 @@ import styles from './Stat.module.css'
  * @param {string} props.label es. "ATK:"
  * @param {string|number} props.value
  */
+
+
 function Stat({ icon, label, value }) {
 
   return (

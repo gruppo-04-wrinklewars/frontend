@@ -19,7 +19,7 @@
 }
 
 
-/* Dimensioni */
+
 
 .large
 {
@@ -42,6 +42,8 @@
 }
 
 
+
+
 .with-icon
 {
  gap: var(--space-sm);
@@ -61,7 +63,7 @@
 }
 
 
-/* Stili */
+
 
 .gold
 {

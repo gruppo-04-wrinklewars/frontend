@@ -8,6 +8,8 @@ import styles from './PackTooltip.module.css'
  * @param {string} props.id id dell'elemento, per aria-describedby
  * @param {{ icon: string, label: string }[]} props.content
  */
+
+
 function PackTooltip({ id, content }) {
 
   return (

@@ -8,6 +8,8 @@ import styles from './NotFound.module.css'
  * Pagina 404 per gli indirizzi inesistenti.
  * Non è disegnata in Figma: usa solo componenti del design system.
  */
+
+
 function NotFound() {
 
   const navigate = useNavigate()

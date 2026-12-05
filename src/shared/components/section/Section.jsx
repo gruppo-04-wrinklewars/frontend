@@ -16,6 +16,8 @@ const corners = ['top-left', 'top-right', 'bottom-left', 'bottom-right']
  * @param {string} [props.className] layout del contenuto (gap, griglie, dimensioni)
  * @param {React.ReactNode} props.children contenuto (slot "content" di Figma)
  */
+
+
 function Section({ title, icon, className = '', children }) {
 
   const titleId = useId()

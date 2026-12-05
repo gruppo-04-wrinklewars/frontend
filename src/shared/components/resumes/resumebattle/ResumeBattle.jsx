@@ -10,6 +10,8 @@ import styles from './ResumeBattle.module.css'
  * @param {object} props
  * @param {{ player: object, date: string, result: 'win'|'draw'|'loss', score: string }} props.battle
  */
+
+
 function ResumeBattle({ battle }) {
 
   return (

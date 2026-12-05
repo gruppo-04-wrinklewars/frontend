@@ -10,6 +10,8 @@ import styles from './Register.module.css'
  * Pagina di registrazione.
  * La registrazione non è ancora collegata: l'invio porta all'accesso, come nel prototipo.
  */
+
+
 function Register() {
 
   const navigate = useNavigate()

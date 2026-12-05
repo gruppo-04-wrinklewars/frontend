@@ -8,6 +8,8 @@ import styles from './Tile.module.css'
  * @param {string} [props.className] layout del contenuto
  * @param {React.ReactNode} props.children contenuto (slot "content" di Figma)
  */
+
+
 function Tile({ tone = 'neutral', className = '', children }) {
 
   return (

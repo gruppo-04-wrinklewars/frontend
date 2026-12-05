@@ -6,6 +6,8 @@ import styles from './Tab.module.css'
  * Linguette Accedi / Registrati (componente Figma "tab").
  * La linguetta attiva dipende dalla rotta.
  */
+
+
 function Tab() {
 
   const activeTab = ({ isActive }) =>
