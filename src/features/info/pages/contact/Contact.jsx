@@ -20,7 +20,32 @@ function Contact() {
   return (
     <>
       <title>Contatti · Wrinkle Wars</title>
-      <meta name='description' content='Scrivi al team di Wrinkle Wars per domande, problemi o suggerimenti.' />
+      <meta
+        name='description'
+        content='Contatta il team di Wrinkle Wars per ricevere supporto, segnalare problemi, fare domande o inviare suggerimenti.'
+      />
+
+      <link
+        rel='canonical'
+        href='https://DOMINIO-DA-DEFINIRE.it/informazioni/contatti'
+      />
+
+      <meta property='og:type' content='website' />
+      <meta property='og:locale' content='it_IT' />
+      <meta property='og:site_name' content='Wrinkle Wars' />
+      <meta property='og:title' content='Contatti | Wrinkle Wars' />
+      <meta
+        property='og:description'
+        content='Hai bisogno di aiuto? Contatta il team di Wrinkle Wars per domande, problemi o suggerimenti.'
+      />
+      <meta
+        property='og:url'
+        content='https://DOMINIO-DA-DEFINIRE.it/informazioni/contatti'
+      />
+      <meta
+        property='og:image'
+        content='https://DOMINIO-DA-DEFINIRE.it/PERCORSO-IMMAGINE-ANTEPRIMA'
+      />
 
       <HeadingPage title='Contattaci' />
 

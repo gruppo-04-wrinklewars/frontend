@@ -29,7 +29,34 @@ function CookiePreferences() {
   return (
     <>
       <title>Preferenze cookie · Wrinkle Wars</title>
-      <meta name='description' content='Scegli quali cookie accettare su Wrinkle Wars.' />
+      <meta
+        name='description'
+        content='Gestisci le tue preferenze sui cookie di Wrinkle Wars e scegli quali categorie di cookie accettare.'
+      />
+
+      <meta name='robots' content='noindex, nofollow' />
+
+      <link
+        rel='canonical'
+        href='https://DOMINIO-DA-DEFINIRE.it/informazioni/cookie'
+      />
+
+      <meta property='og:type' content='website' />
+      <meta property='og:locale' content='it_IT' />
+      <meta property='og:site_name' content='Wrinkle Wars' />
+      <meta property='og:title' content='Preferenze cookie | Wrinkle Wars' />
+      <meta
+        property='og:description'
+        content='Gestisci le preferenze relative ai cookie di Wrinkle Wars.'
+      />
+      <meta
+        property='og:url'
+        content='https://DOMINIO-DA-DEFINIRE.it/informazioni/cookie'
+      />
+      <meta
+        property='og:image'
+        content='https://DOMINIO-DA-DEFINIRE.it/PERCORSO-IMMAGINE-ANTEPRIMA'
+      />
 
       <HeadingPage title='Preferenze cookie' />
 

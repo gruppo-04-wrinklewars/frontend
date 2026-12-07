@@ -20,8 +20,29 @@ function Faq() {
   return (
     <>
       <title>Domande frequenti · Wrinkle Wars</title>
-      <meta name='description' content='Le risposte alle domande più comuni su Wrinkle Wars: pacchetti, rarità, mazzi, scambi e sfide.' />
+      <meta
+        name='description'
+        content='Trova le risposte alle domande più frequenti su Wrinkle Wars: pacchetti, rarità delle carte, mazzi, scambi e sfide.'
+      />
 
+      <link
+        rel='canonical'
+        href='https://DOMINIO-DA-DEFINIRE.it/informazioni/faq'
+      />
+
+      <meta property='og:type' content='website' />
+      <meta property='og:locale' content='it_IT' />
+      <meta property='og:site_name' content='Wrinkle Wars' />
+      <meta property='og:title' content='Domande frequenti | Wrinkle Wars' />
+      <meta property='og:description' content='Consulta le FAQ di Wrinkle Wars e scopri come funzionano pacchetti, carte, mazzi, scambi e sfide.'/>
+      <meta
+        property='og:url'
+        content='https://DOMINIO-DA-DEFINIRE.it/informazioni/faq'
+      />
+      <meta
+        property='og:image'
+        content='https://DOMINIO-DA-DEFINIRE.it/PERCORSO-IMMAGINE-ANTEPRIMA'
+      />
       <HeadingPage title='Domande frequenti' />
 
       <div className={styles.content}>

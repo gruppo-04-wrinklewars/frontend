@@ -33,6 +33,7 @@ function Collection() {
   return (
     <>
       <title>Collezione · Wrinkle Wars</title>
+      <meta name='robots' content='noindex, nofollow' />
 
       <HeadingPage title='La tua collezione' />
 

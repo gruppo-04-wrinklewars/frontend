@@ -25,6 +25,7 @@ function Register() {
     <>
       <title>Registrati · Wrinkle Wars</title>
       <meta name='description' content='Crea il tuo account Wrinkle Wars e ricevi cinque bustine di Ricordi in regalo.' />
+      <meta name='robots' content='noindex, nofollow' />
 
       <Tab />
 

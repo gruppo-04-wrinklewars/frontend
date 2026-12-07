@@ -28,6 +28,7 @@ function RecoverPassword() {
     <>
       <title>Password dimenticata · Wrinkle Wars</title>
       <meta name='description' content='Recupera la password del tuo account Wrinkle Wars.' />
+      <meta name='robots' content='noindex, nofollow' />
 
       {!isSent &&
         <div className={styles.header}>

@@ -30,6 +30,7 @@ function Trades() {
   return (
     <>
       <title>Scambi · Wrinkle Wars</title>
+      <meta name='robots' content='noindex, nofollow' />
 
       <HeadingPage title='Scambi' />
 

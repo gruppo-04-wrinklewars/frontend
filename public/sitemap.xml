@@ -1,21 +1,29 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
   <url>
-    <loc>https://DOMINIOE/</loc>
+    <loc>https://DOMINIO/</loc>
   </url>
+
   <url>
     <loc>https://DOMINIO/informazioni</loc>
   </url>
+
   <url>
     <loc>https://DOMINIO/informazioni/faq</loc>
   </url>
+
   <url>
-    <loc>https://DOMINIOt/informazioni/contatti</loc>
+    <loc>https://DOMINIO/informazioni/contatti</loc>
   </url>
+
   <url>
-    <loc>https://DOMINIO/informazioni/cookie</loc>
+    <loc>https://DOMINIO/informazioni/privacy-policy</loc>
   </url>
+
   <url>
     <loc>https://DOMINIO/informazioni/glossario</loc>
   </url>
+
 </urlset>

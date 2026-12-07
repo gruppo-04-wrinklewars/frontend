@@ -31,6 +31,7 @@ function Battle() {
   return (
     <>
       <title>Battaglia · Wrinkle Wars</title>
+      <meta name='robots' content='noindex, nofollow' />
 
       <HeadingPage title='Sfida i tuoi amici' />
 

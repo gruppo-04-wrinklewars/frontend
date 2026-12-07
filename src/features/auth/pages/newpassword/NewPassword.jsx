@@ -23,7 +23,7 @@ function NewPassword() {
   return (
     <>
       <title>Nuova password · Wrinkle Wars</title>
-      <meta name='robots' content='noindex' />
+      <meta name='robots' content='noindex, nofollow' />
 
       <div className={styles.header}>
         <Icon name='lucchetto' className={styles.lock} />

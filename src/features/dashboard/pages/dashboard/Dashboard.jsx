@@ -23,6 +23,7 @@ function Dashboard() {
   return (
     <>
       <title>Dashboard · Wrinkle Wars</title>
+      <meta name='robots' content='noindex, nofollow' />
 
       <HeadingPage title={`Bentornato, ${user.firstName}`} />
 

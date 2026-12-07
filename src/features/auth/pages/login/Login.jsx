@@ -25,6 +25,7 @@ function Login() {
     <>
       <title>Accedi · Wrinkle Wars</title>
       <meta name='description' content='Accedi a Wrinkle Wars' />
+      <meta name='robots' content='noindex, nofollow' />
 
       <Tab />
 

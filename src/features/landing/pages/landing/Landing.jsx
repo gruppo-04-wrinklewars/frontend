@@ -2,17 +2,49 @@ import { Link } from 'react-router-dom'
 import { getAsset } from '../../../../shared/utils/getAsset'
 import styles from './Landing.module.css'
 
-const highlights = [
+
+const highlights = 
+[
   { title: 'Colleziona le carte', description: 'Apri i pacchetti, scopri personaggi irresistibili e amplia la tua collezione di Ricordi.', image: 'banners/acciacchi.png' },
   { title: 'Sfida gli avversari', description: 'Costruisci il tuo mazzo e mettiti alla prova nelle battaglie contro altri giocatori.', image: 'banners/rissa.png' },
   { title: 'Scambia e completa', description: 'Trova le carte che ti mancano e proponi scambi per completare la collezione.', image: 'banners/market.png' }
 ]
 
+
 function Landing() {
+
   return (
+
     <div className={styles.page}>
+
       <title>Wrinkle Wars | Gioco di carte collezionabili</title>
-      <meta name='description' content='Scopri Wrinkle Wars: colleziona carte, costruisci mazzi, affronta battaglie e scambia carte.' />
+
+      <meta
+        name="description"
+        content="Entra in Wrinkle Wars, il gioco di carte collezionabili ambientato nelle Terre Canute. Colleziona personaggi, crea mazzi, combatti e scambia carte."
+      />
+
+      <link
+        rel="canonical"
+        href="https://DOMINIO-DA-DEFINIRE.it/"
+      />
+
+      <meta property="og:type" content="website"/>
+      <meta property="og:locale" content="it_IT" />
+      <meta property="og:site_name" content="Wrinkle Wars"/>
+      <meta property="og:title" content="Wrinkle Wars | Gioco di carte collezionabili"/>
+      <meta property="og:description" content="Entra in Wrinkle Wars, colleziona personaggi, crea mazzi, combatti e scambia carte."/>
+
+      <meta
+        property="og:url"
+        content="https://DOMINIO-DA-DEFINIRE.it/"
+      />
+
+      <meta
+        property="og:image"
+        content="https://DOMINIO-DA-DEFINIRE.it/PERCORSO-IMMAGINE-ANTEPRIMA"
+      />
+
       <header className={styles.header}>
         <Link to='/' className={styles.brand}><img src={getAsset('logos/logo.png')} alt='Wrinkle Wars' /></Link>
         <nav className={styles.nav} aria-label='Navigazione principale'>
@@ -21,6 +53,7 @@ function Landing() {
           <Link to='/registrazione' className={styles.button}>Gioca ora</Link>
         </nav>
       </header>
+
       <main>
         <section className={styles.hero} aria-labelledby='landing-title'>
           <img className={styles.heroIllustration} src={getAsset('banners/panorama.png')} alt='' />
@@ -60,6 +93,7 @@ function Landing() {
           <Link to='/registrazione' className={styles.button}>Registrati gratis</Link>
         </section>
       </main>
+
       <footer className={styles.footer}>
         <Link to='/'>Wrinkle Wars</Link>
         <nav aria-label='Informazioni e assistenza'>
@@ -71,6 +105,7 @@ function Landing() {
         </nav>
         <small>© {new Date().getFullYear()} Wrinkle Wars</small>
       </footer>
+      
     </div>
   )
 }

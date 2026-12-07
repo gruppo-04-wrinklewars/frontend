@@ -26,6 +26,7 @@ function Shop() {
     <>
       <title>Negozio · Wrinkle Wars</title>
       <meta name='description' content='Acquista le bustine di Wrinkle Wars: Ricordi, Medaglie e Reliquie.' />
+      <meta name='robots' content='noindex, nofollow' />
 
       <HeadingPage title='Negozio' />
 

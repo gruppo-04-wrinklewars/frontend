@@ -15,7 +15,32 @@ function PrivacyPolicy() {
   return (
     <>
       <title>Privacy Policy · Wrinkle Wars</title>
-      <meta name='description' content='Come Wrinkle Wars raccoglie, utilizza e conserva i dati personali degli utenti.' />
+      <meta
+        name='description'
+        content='Consulta la Privacy Policy di Wrinkle Wars e scopri come vengono raccolti, utilizzati e conservati i dati personali degli utenti.'
+      />
+
+      <link
+        rel='canonical'
+        href='https://DOMINIO-DA-DEFINIRE.it/informazioni/privacy-policy'
+      />
+
+      <meta property='og:type' content='website' />
+      <meta property='og:locale' content='it_IT' />
+      <meta property='og:site_name' content='Wrinkle Wars' />
+      <meta property='og:title' content='Privacy Policy | Wrinkle Wars' />
+      <meta
+        property='og:description'
+        content='Scopri come Wrinkle Wars gestisce i dati personali degli utenti.'
+      />
+      <meta
+        property='og:url'
+        content='https://DOMINIO-DA-DEFINIRE.it/informazioni/privacy-policy'
+      />
+      <meta
+        property='og:image'
+        content='https://DOMINIO-DA-DEFINIRE.it/PERCORSO-IMMAGINE-ANTEPRIMA'
+      />
 
       <HeadingPage title='Privacy Policy' />
 

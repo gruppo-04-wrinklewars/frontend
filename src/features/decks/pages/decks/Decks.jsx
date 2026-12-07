@@ -35,6 +35,7 @@ function Decks() {
       <title>Mazzi · Wrinkle Wars</title>
 
       <HeadingPage title='Crea il tuo mazzo' />
+      <meta name='robots' content='noindex, nofollow' />
 
       <div className={styles.content}>
 

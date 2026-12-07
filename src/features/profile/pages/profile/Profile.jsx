@@ -36,7 +36,7 @@ function Profile() {
   return (
     <>
       <title>Profilo · Wrinkle Wars</title>
-      <meta name='robots' content='noindex' />
+      <meta name='robots' content='noindex, nofollow' />
 
       <HeadingPage title='Il tuo profilo' />
 
