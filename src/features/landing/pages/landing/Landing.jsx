@@ -78,33 +78,6 @@ const factionDetails = [
 ]
 
 
-const features = [
-  {
-    number: '01',
-    title: 'Componi i tuoi mazzi',
-    description: 'Scegli da 15 a 20 anziani, rispetta i limiti di copie, fazioni, rarità e peso. La strategia comincia dalla selezione della squadra.',
-    symbol: '🃏',
-  },
-  {
-    number: '02',
-    title: 'Affronta una sfida',
-    description: 'Lancia una sfida o accettane una ricevuta. Il sistema simula gli scontri e rende consultabile il risultato turno per turno.',
-    symbol: '⚔️',
-  },
-  {
-    number: '03',
-    title: 'Scambia con gli altri',
-    description: 'Proponi scambi di sole carte, scegliendo cosa offrire e cosa chiedere. Lo scambio si conclude solo con l’accettazione.',
-    symbol: '🔁',
-  },
-  {
-    number: '04',
-    title: 'Segui la tua collezione',
-    description: 'Consulta le carte possedute, cercale, filtrale, ordinalele e aggiungi le tue preferite.',
-    symbol: '📚',
-  },
-]
-
 
 const rarities = [
   { id: 'porcellana', name: 'Porcellana', count: '30 carte', symbol: '⚪' },
@@ -117,6 +90,7 @@ const rarities = [
 const featuredCards = ['Gustavo.png', 'Pia.png', 'Osvaldo.png', 'Berta.png', 'Fiorenzo.png']
 
 
+/** Pagina pubblica di presentazione del gioco Wrinkle Wars. */
 function Landing() {
   const storyTrackRef = useRef(null)
 
