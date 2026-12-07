@@ -810,7 +810,7 @@
  border-radius: 12px;
  background: var(--bg-dark);
  box-shadow: 0 10px 24px rgba(75,35,13,.25);
- transform: rotate(calc((var(--card-index) - 2) * 4deg)) translateY(calc(abs(var(--card-index) - 2) * 8px));
+ transform: rotate(-6deg) translateY(12px);
  transition: transform .3s ease;
 }
 
@@ -819,6 +819,12 @@
  z-index: 2;
  transform: translateY(-13px) rotate(0deg) scale(1.07);
 }
+
+
+.collectible:nth-child(2) { transform: rotate(-3deg) translateY(4px); }
+.collectible:nth-child(3) { transform: rotate(0deg) translateY(-2px); }
+.collectible:nth-child(4) { transform: rotate(3deg) translateY(4px); }
+.collectible:nth-child(5) { transform: rotate(6deg) translateY(12px); }
 
 .collectible img
 {
