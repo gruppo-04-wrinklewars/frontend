@@ -78,7 +78,6 @@ const factionDetails = [
 ]
 
 
-
 const rarities = [
   { id: 'porcellana', name: 'Porcellana', count: '30 carte', symbol: '⚪' },
   { id: 'argento', name: 'Argento', count: '20 carte', symbol: '🥈' },
@@ -94,7 +93,7 @@ const featuredCards = ['Gustavo.png', 'Pia.png', 'Osvaldo.png', 'Berta.png', 'Fi
 function Landing() {
   const storyTrackRef = useRef(null)
 
-  const scrollStory = (direction) => {
+  const handleStoryScroll = (direction) => {
     if (!storyTrackRef.current) return
 
     storyTrackRef.current.scrollBy({
@@ -215,10 +214,10 @@ function Landing() {
           <div className={styles.storyControls}>
             <p>Le cronache <span aria-hidden='true'>·</span> scorri per esplorare</p>
             <div className={styles.storyButtons}>
-              <button type='button' onClick={() => scrollStory(-1)} aria-label='Capitolo precedente'>
+              <button type='button' onClick={() => handleStoryScroll(-1)} aria-label='Capitolo precedente'>
                 ←
               </button>
-              <button type='button' onClick={() => scrollStory(1)} aria-label='Capitolo successivo'>
+              <button type='button' onClick={() => handleStoryScroll(1)} aria-label='Capitolo successivo'>
                 →
               </button>
             </div>
