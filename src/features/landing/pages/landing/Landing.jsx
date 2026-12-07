@@ -213,7 +213,7 @@ function Landing() {
           </div>
           <div className={styles.cardShowcase}>
             {['Gustavo.png', 'Pia.png', 'Osvaldo.png', 'Berta.png', 'Fiorenzo.png'].map((name, index) => (
-              <div className={styles.collectible} key={name} style={{ '--card-index': index }}>
+              <div className={styles.collectible} key={name}>
                 <img src={getAsset(`cards/${name}`)} alt={name.replace('.png', '')} loading='lazy' />
               </div>
             ))}
