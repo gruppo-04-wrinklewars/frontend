@@ -15,7 +15,7 @@ export const infoPages = [
 export const faqs = [
   {
     question: 'Come apro i pacchetti di carte?',
-    answer: "I pacchetti che acquisti nel Negozio, e i 5 pacchetti Ricordi gratuiti che ricevi al primo accesso, ti aspettano nella Home. Da lì puoi aprirli quando vuoi. Ogni pacchetto contiene un numero fisso di carte per ogni rarità, senza doppioni dentro lo stesso pacchetto, e le carte che trovi vanno subito nella tua Collezione.",
+    answer: "I pacchetti che acquisti nel Negozio, e i 5 pacchetti Ricordi gratuiti che ricevi al primo accesso, ti aspettano nella Dashboard. Da lì puoi aprirli quando vuoi. Ogni pacchetto contiene un numero fisso di carte per ogni rarità, senza doppioni dentro lo stesso pacchetto, e le carte che trovi vanno subito nella tua Collezione.",
   },
   {
     question: 'Quali sono le rarità delle carte?',

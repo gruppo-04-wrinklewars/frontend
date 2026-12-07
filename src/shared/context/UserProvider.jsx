@@ -4,7 +4,7 @@ import { currentUser } from '../data/users'
 
 
 /**
- * Fornisce l'utente collegato a tutta l'app (navbar, profilo, negozio, home).
+ * Fornisce l'utente collegato a tutta l'app (navbar, profilo, negozio, dashboard).
  * Per ora usa i dati del mockup: con l'autenticazione verrà caricato dal backend.
  * @param {{ children: React.ReactNode }} props
  */

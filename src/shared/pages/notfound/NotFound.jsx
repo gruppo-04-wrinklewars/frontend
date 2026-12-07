@@ -22,9 +22,9 @@ function NotFound() {
       <Section className={styles.error}>
         <h1 className={`text-display ${styles.code}`}>404</h1>
         <p className='text-body-big'>
-          Questa pagina si è persa, come le dentiere del Circolo. Torna alla home e riprova.
+          Questa pagina si è persa, come le dentiere del Circolo. Torna alla dashboard e riprova.
         </p>
-        <Button title='Torna alla home' handleClick={() => navigate('/')} />
+        <Button title='Torna alla dashboard' handleClick={() => navigate('/')} />
       </Section>
     </div>
   )

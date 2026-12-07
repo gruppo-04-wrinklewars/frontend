@@ -1,5 +1,5 @@
 /**
- * Dati di esempio della Home (dal mockup).
+ * Dati di esempio della Dashboard (dal mockup).
  */
 
 // Pacchetti acquistati e ancora da aprire

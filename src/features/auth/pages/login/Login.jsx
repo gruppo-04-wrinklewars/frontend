@@ -8,7 +8,7 @@ import styles from './Login.module.css'
 
 /**
  * Pagina di accesso.
- * L'autenticazione non è ancora collegata: l'invio porta alla Home, come nel prototipo.
+ * L'autenticazione non è ancora collegata: l'invio porta alla Dashboard, come nel prototipo.
  */
 
 
@@ -18,7 +18,7 @@ function Login() {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    navigate('/')
+    navigate('/dashboard')
   }
 
   return (

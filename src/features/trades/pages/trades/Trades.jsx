@@ -24,7 +24,7 @@ import styles from './Trades.module.css'
 function Trades() {
 
   const [list, setList] = useState('sent')
-  const [openedTrade, setOpenedTrade] = useState(null)
+  const [showTrade, setShowTrade] = useState(null)
   const [showNewTrade, setShowNewTrade] = useState(false)
 
   return (
@@ -79,7 +79,7 @@ function Trades() {
                 key={trade.id}
                 trade={trade}
                 direction={list}
-                handleDetail={() => setOpenedTrade({ trade, direction: list })}
+                handleDetail={() => setShowTrade({ trade, direction: list })}
               />
             ))}
           </ul>
@@ -95,11 +95,11 @@ function Trades() {
 
       </div>
 
-      {openedTrade &&
+      {showTrade &&
         <TradeDetailModal
-          trade={openedTrade.trade}
-          direction={openedTrade.direction}
-          onClose={() => setOpenedTrade(null)}
+          trade={showTrade.trade}
+          direction={showTrade.direction}
+          onClose={() => setShowTrade(null)}
         />}
 
       {showNewTrade &&

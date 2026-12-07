@@ -3,7 +3,7 @@ import { UserContext } from '../../../../shared/context/UserContext'
 import { packs } from '../../../../shared/data/packs'
 import { battleHistory } from '../../../../shared/data/battles'
 import { tradeHistory } from '../../../../shared/data/trades'
-import { packsToOpen, week, dailyStats } from '../../data/home'
+import { packsToOpen, week, dailyStats } from '../../data/dashboard'
 import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
 import Section from '../../../../shared/components/section/Section'
 import Icon from '../../../../shared/components/icon/Icon'
@@ -12,17 +12,17 @@ import ResumeTrade from '../../../../shared/components/resumes/resumetrade/Resum
 import PackToOpen from '../../components/packtoopen/PackToOpen'
 import Day from '../../components/day/Day'
 import OpenPackModal from '../../components/openpackmodal/OpenPackModal'
-import styles from './Home.module.css'
+import styles from './Dashboard.module.css'
 
 
-function Home() {
+function Dashboard() {
 
   const { user } = useContext(UserContext)
   const [openedPack, setOpenedPack] = useState(null)
 
   return (
     <>
-      <title>Home · Wrinkle Wars</title>
+      <title>Dashboard · Wrinkle Wars</title>
 
       <HeadingPage title={`Bentornato, ${user.firstName}`} />
 
@@ -101,4 +101,4 @@ function Home() {
   )
 }
 
-export default Home
+export default Dashboard

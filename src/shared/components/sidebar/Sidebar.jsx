@@ -6,7 +6,7 @@ import styles from './Sidebar.module.css'
 
 const mainItems = 
 [
-  { to: '/', title: 'Home', icon: 'home' },
+  { to: '/dashboard', title: 'Dashboard', icon: 'home' },
   { to: '/battaglia', title: 'Battaglia', icon: 'battaglia' },
   { to: '/mazzi', title: 'Mazzi', icon: 'mazzi' },
   { to: '/collezione', title: 'Collezione', icon: 'collezione' },
@@ -40,7 +40,7 @@ function Sidebar({ isOpen, onClose }) {
     <li key={item.to}>
       <NavLink
         to={item.to}
-        end={item.to === '/'}
+        end={item.to === '/dashboard'}
         className={activeItem}
         onClick={onClose}>
         <Icon name={item.icon} size='lg' />
@@ -53,8 +53,8 @@ function Sidebar({ isOpen, onClose }) {
     <>
       <aside id='sidebar' className={`${styles.sidebar} ${isOpen ? styles.open : ''}`}>
 
-        <Link to='/' className={styles.logo} onClick={onClose}>
-          <img src={getAsset('logos/logo.png')} alt='Wrinkle Wars, torna alla home' />
+        <Link to='/dashboard' className={styles.logo} onClick={onClose}>
+          <img src={getAsset('logos/logo.png')} alt='Wrinkle Wars, torna alla Dashboard' />
         </Link>
 
         <nav className={styles.nav} aria-label='Menu principale'>

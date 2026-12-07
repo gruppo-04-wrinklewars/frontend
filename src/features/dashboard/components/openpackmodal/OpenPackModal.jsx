@@ -1,7 +1,7 @@
 import { getAsset } from '../../../../shared/utils/getAsset'
 import { useState } from 'react'
 import { getCardById } from '../../../../shared/data/cards'
-import { openedCards } from '../../data/home'
+import { openedCards } from '../../data/dashboard'
 import Modal from '../../../../shared/components/modal/Modal'
 import Button from '../../../../shared/components/button/Button'
 import styles from './OpenPackModal.module.css'

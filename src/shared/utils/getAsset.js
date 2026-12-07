@@ -10,7 +10,7 @@ const files = import.meta.glob('../../assets/**/*.{png,svg}', { eager: true, imp
 /**
  * Restituisce l'indirizzo di un'immagine di src/assets.
  * Se il file non esiste ritorna undefined e in sviluppo avvisa in console.
- * @param {string} path percorso dentro src/assets (es. 'icons/home.png')
+ * @param {string} path percorso dentro src/assets (es. 'icons/dashboard.png')
  * @returns {string|undefined}
  */
 
