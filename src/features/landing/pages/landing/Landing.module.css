@@ -853,6 +853,11 @@
  font-size: 20px;
 }
 
+.rarityItem .porcelain { color: #b6a58c; }
+.rarityItem .silver { color: #9da9b7; }
+.rarityItem .gold { color: #c18a19; }
+.rarityItem .diamond { color: #4b9db4; }
+
 .rarityItem strong
 {
  color: var(--text-secondary);
