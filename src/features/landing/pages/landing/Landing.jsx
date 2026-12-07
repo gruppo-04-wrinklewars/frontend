@@ -212,7 +212,7 @@ function Landing() {
             <p className={styles.headingAside}>65 anziani, 4 fazioni e quattro livelli di rarità. Trova i tuoi preferiti e completa la raccolta.</p>
           </div>
           <div className={styles.cardShowcase}>
-            {['Gustavo.png', 'Pia.png', 'Osvaldo.png', 'Berta.png', 'Fiorenzo.png'].map((name, index) => (
+            {['Gustavo.png', 'Pia.png', 'Osvaldo.png', 'Berta.png', 'Fiorenzo.png'].map((name) => (
               <div className={styles.collectible} key={name}>
                 <img src={getAsset(`cards/${name}`)} alt={name.replace('.png', '')} loading='lazy' />
               </div>
