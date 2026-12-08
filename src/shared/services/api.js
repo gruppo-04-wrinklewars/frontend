@@ -66,7 +66,7 @@ export const authService = {
   register: (values) => apiRequest('/auth/register', { method: 'POST', ...body(values) }),
   logout: () => apiRequest('/auth/logout', { method: 'POST' }),
   forgotPassword: (email) => apiRequest('/auth/forgot-password', { method: 'POST', ...body({ email }) }),
-  resetPassword: (token, password) => apiRequest('/auth/reset-password', { method: 'POST', ...body({ token, password }) }),
+  resetPassword: (token, newPassword) => apiRequest('/auth/reset-password', { method: 'POST', ...body({ token, newPassword }) }),
 }
 
 export const dashboardService = {
