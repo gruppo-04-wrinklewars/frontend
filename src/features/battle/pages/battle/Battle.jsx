@@ -1,6 +1,7 @@
 import { useContext, useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { UserContext } from '../../../../shared/context/UserContext'
+import { getAsset } from '../../../../shared/utils/getAsset'
 import { battleService, gameService } from '../../../../shared/services/api'
 import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
 import Section from '../../../../shared/components/section/Section'
@@ -136,7 +137,7 @@ function Battle() {
                 <span className={`text-h5 ${styles.label}`}>In arrivo</span>
               </div>
             </div>
-            <img className={styles.banner} src='/images/banners/rissa.png' alt='Modalità Rissa' />
+            <img className={styles.banner} src={getAsset('banners/rissa.png')} alt='Modalità Rissa' />
           </div>
 
           <form className={styles.block} onSubmit={sendChallenge}>
