@@ -29,7 +29,7 @@ function Glossary() {
       <meta property='og:type' content='website' />
       <meta property='og:locale' content='it_IT' />
       <meta property='og:site_name' content='Wrinkle Wars' />
-      <meta property='og:title' content='Glossario | Wrinkle Wars' />
+      <meta property='og:title' content='Glossario · Wrinkle Wars' />
       <meta
         property='og:description'
         content='Consulta il glossario di Wrinkle Wars e scopri il significato dei termini, delle statistiche e delle meccaniche di gioco.'

@@ -33,7 +33,7 @@ function Contact() {
       <meta property='og:type' content='website' />
       <meta property='og:locale' content='it_IT' />
       <meta property='og:site_name' content='Wrinkle Wars' />
-      <meta property='og:title' content='Contatti | Wrinkle Wars' />
+      <meta property='og:title' content='Contatti · Wrinkle Wars' />
       <meta
         property='og:description'
         content='Hai bisogno di aiuto? Contatta il team di Wrinkle Wars per domande, problemi o suggerimenti.'

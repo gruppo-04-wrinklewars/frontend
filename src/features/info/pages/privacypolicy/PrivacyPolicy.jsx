@@ -28,7 +28,7 @@ function PrivacyPolicy() {
       <meta property='og:type' content='website' />
       <meta property='og:locale' content='it_IT' />
       <meta property='og:site_name' content='Wrinkle Wars' />
-      <meta property='og:title' content='Privacy Policy | Wrinkle Wars' />
+      <meta property='og:title' content='Privacy Policy · Wrinkle Wars' />
       <meta
         property='og:description'
         content='Scopri come Wrinkle Wars gestisce i dati personali degli utenti.'

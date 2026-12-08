@@ -24,7 +24,7 @@ function Info() {
       <meta property='og:type' content='website' />
       <meta property='og:locale' content='it_IT' />
       <meta property='og:site_name' content='Wrinkle Wars' />
-      <meta property='og:title' content='Informazioni | Wrinkle Wars' />
+      <meta property='og:title' content='Informazioni · Wrinkle Wars' />
       <meta property='og:description' content='Trova informazioni, assistenza e risposte alle domande più frequenti su Wrinkle Wars.'/>
       <meta
         property='og:url'

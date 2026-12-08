@@ -33,7 +33,7 @@ function Faq() {
       <meta property='og:type' content='website' />
       <meta property='og:locale' content='it_IT' />
       <meta property='og:site_name' content='Wrinkle Wars' />
-      <meta property='og:title' content='Domande frequenti | Wrinkle Wars' />
+      <meta property='og:title' content='Domande frequenti · Wrinkle Wars' />
       <meta property='og:description' content='Consulta le FAQ di Wrinkle Wars e scopri come funzionano pacchetti, carte, mazzi, scambi e sfide.'/>
       <meta
         property='og:url'

@@ -44,7 +44,7 @@ function CookiePreferences() {
       <meta property='og:type' content='website' />
       <meta property='og:locale' content='it_IT' />
       <meta property='og:site_name' content='Wrinkle Wars' />
-      <meta property='og:title' content='Preferenze cookie | Wrinkle Wars' />
+      <meta property='og:title' content='Preferenze cookie · Wrinkle Wars' />
       <meta
         property='og:description'
         content='Gestisci le preferenze relative ai cookie di Wrinkle Wars.'

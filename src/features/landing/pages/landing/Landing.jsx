@@ -27,12 +27,36 @@ function Landing() {
 
   return (
     <div className={styles.page}>
-      <title>Wrinkle Wars</title>
+
+      <title>Glossario · Wrinkle Wars</title>
+      <meta name='robots' content='index, follow' />
+
       <meta
         name='description'
-        content='Entra nelle Terre Canute: colleziona anziani, componi i tuoi mazzi, affronta sfide e indaga sul mistero delle Cinque Dentiere.'
+        content='Wrinkle Wars, scopri le terre canute e diventa il nuvo direttore'
       />
-      <meta name='robots' content='index, follow' />
+
+      <link
+        rel='canonical'
+        href='https://DOMINIO-DA-DEFINIRE.it/'
+      />
+
+      <meta property='og:type' content='website' />
+      <meta property='og:locale' content='it_IT' />
+      <meta property='og:site_name' content='Wrinkle Wars' />
+      <meta property='og:title' content='Wrinkle Wars' />
+      <meta
+        property='og:description'
+        content='Consulta il glossario di Wrinkle Wars e scopri il significato dei termini, delle statistiche e delle meccaniche di gioco.'
+      />
+      <meta
+        property='og:url'
+        content='https://DOMINIO-DA-DEFINIRE.it/'
+      />
+      <meta
+        property='og:image'
+        content='https://DOMINIO-DA-DEFINIRE.it/PERCORSO-IMMAGINE-ANTEPRIMA'
+      />
 
       <main>
         <section className={styles.hero}>
