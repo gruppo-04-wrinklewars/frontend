@@ -1,10 +1,11 @@
+
 import { getAsset } from '../utils/getAsset'
 
 /**
  * Catalogo dei 65 anziani (da anziani.csv).
  * Dati statici: verranno sostituiti dalle API del backend.
- * Le immagini sono in public/images/cards: i nomi dei 16 Saggi
- * sono quelli degli stili card/* di Figma.
+ * Le immagini sono in public/images/cards.
+ * Convenzione immagini: numero-nome.png
  */
 
 export const cards = [
@@ -17,7 +18,7 @@ export const cards = [
     atk: 3,
     hp: 6,
     weight: 9,
-    image: getAsset('cards/Gustavo.png'),
+    image: getAsset('cards/1-gustavo.png'),
   },
   {
     id: 2,
@@ -28,7 +29,7 @@ export const cards = [
     atk: 3,
     hp: 6,
     weight: 9,
-    image: getAsset('cards/Pia.png'),
+    image: getAsset('cards/2-pia.png'),
   },
   {
     id: 3,
@@ -39,7 +40,7 @@ export const cards = [
     atk: 3,
     hp: 5,
     weight: 8,
-    image: getAsset('cards/Osvaldo.png'),
+    image: getAsset('cards/3-osvaldo.png'),
   },
   {
     id: 4,
@@ -50,7 +51,7 @@ export const cards = [
     atk: 3,
     hp: 6,
     weight: 9,
-    image: getAsset('cards/Berta.png'),
+    image: getAsset('cards/4-berta.png'),
   },
   {
     id: 5,
@@ -61,7 +62,7 @@ export const cards = [
     atk: 3,
     hp: 5,
     weight: 8,
-    image: getAsset('cards/Fiorenzo.png'),
+    image: getAsset('cards/5-fiorenzo.png'),
   },
   {
     id: 6,
@@ -72,18 +73,18 @@ export const cards = [
     atk: 3,
     hp: 6,
     weight: 9,
-    image: getAsset('cards/Ines.png'),
+    image: getAsset('cards/6-ines.png'),
   },
   {
     id: 7,
     name: 'Ruggero',
-    nickname: 'L\'Orologiaio Ostinato',
+    nickname: "L'Orologiaio Ostinato",
     faction: 'saggi',
     rarity: 'porcellana',
     atk: 3,
     hp: 6,
     weight: 9,
-    image: getAsset('cards/Ruggero.png'),
+    image: getAsset('cards/7-ruggero.png'),
   },
   {
     id: 8,
@@ -94,7 +95,7 @@ export const cards = [
     atk: 3,
     hp: 5,
     weight: 8,
-    image: getAsset('cards/Maddalena.png'),
+    image: getAsset('cards/8-maddalena.png'),
   },
   {
     id: 9,
@@ -105,7 +106,7 @@ export const cards = [
     atk: 4,
     hp: 7,
     weight: 11,
-    image: getAsset('cards/Notaio.png'),
+    image: getAsset('cards/9-notaio.png'),
   },
   {
     id: 10,
@@ -116,18 +117,18 @@ export const cards = [
     atk: 4,
     hp: 7,
     weight: 11,
-    image: getAsset('cards/Elvira.png'),
+    image: getAsset('cards/10-elvira.png'),
   },
   {
     id: 11,
     name: 'Egidio',
-    nickname: 'L\'Oracolo del Bar',
+    nickname: "L'Oracolo del Bar",
     faction: 'saggi',
     rarity: 'argento',
     atk: 4,
     hp: 7,
     weight: 11,
-    image: getAsset('cards/Egidio.png'),
+    image: getAsset('cards/11-egidio.png'),
   },
   {
     id: 12,
@@ -138,7 +139,7 @@ export const cards = [
     atk: 4,
     hp: 6,
     weight: 10,
-    image: getAsset('cards/Teodora.png'),
+    image: getAsset('cards/12-teodora.png'),
   },
   {
     id: 13,
@@ -149,7 +150,7 @@ export const cards = [
     atk: 4,
     hp: 7,
     weight: 11,
-    image: getAsset('cards/Aurelio.png'),
+    image: getAsset('cards/13-aurelio.png'),
   },
   {
     id: 14,
@@ -160,7 +161,7 @@ export const cards = [
     atk: 5,
     hp: 8,
     weight: 13,
-    image: getAsset('cards/Lavinia.png'),
+    image: getAsset('cards/14-lavinia.png'),
   },
   {
     id: 15,
@@ -171,7 +172,7 @@ export const cards = [
     atk: 6,
     hp: 7,
     weight: 13,
-    image: getAsset('cards/Anselmo.png'),
+    image: getAsset('cards/15-anselmo.png'),
   },
 ]
 
