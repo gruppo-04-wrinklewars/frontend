@@ -15,8 +15,10 @@ function Partita() {
   useEffect(() => {
     let active = true
     let interval
+    let historical = false
 
     const loadProgress = async () => {
+      if (historical) return
       try {
         const [current, details] = await Promise.all([
           battleService.progress(id),
@@ -31,7 +33,30 @@ function Partita() {
           clearInterval(interval)
         }
       } catch (requestError) {
-        if (active) setError(requestError.message)
+        if (!active) return
+        if (requestError.status === 404) {
+          try {
+            const replay = await gameService.match(id)
+            if (!active) return
+            historical = true
+            setMatch(replay)
+            setProgress({
+              status: 'COMPLETED',
+              turns: replay.replay?.turns || [],
+              visibleTurns: replay.turns,
+              totalTurns: replay.turns,
+              isChallenger: replay.isChallenger,
+              myHouse: replay.playerHousePoints,
+              otherHouse: replay.opponentHousePoints,
+            })
+            clearInterval(interval)
+            return
+          } catch (matchError) {
+            setError(matchError.message)
+            return
+          }
+        }
+        setError(requestError.message)
       }
     }
 
