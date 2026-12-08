@@ -1,16 +1,16 @@
 import { useContext, useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { UserContext } from '../../../../shared/context/UserContext'
 import { battleService, gameService } from '../../../../shared/services/api'
 import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
 import Section from '../../../../shared/components/section/Section'
 import HeadingSection from '../../../../shared/components/headingsection/HeadingSection'
 import Button from '../../../../shared/components/button/Button'
-import TextInput from '../../../../shared/components/inputs/textinput/TextInput'
 import styles from './Battle.module.css'
 
 function Battle() {
   const { user } = useContext(UserContext)
+  const navigate = useNavigate()
   const [decks, setDecks] = useState([])
   const [challenges, setChallenges] = useState([])
   const [history, setHistory] = useState([])
@@ -92,7 +92,7 @@ function Battle() {
     try {
       const accepted = await battleService.accept(challenge.id, deckId)
       await refresh()
-      window.location.assign(`/partita/${accepted.id}`)
+      navigate(`/partita/${accepted.id}`)
     } catch (requestError) {
       setError(requestError.message)
     }
@@ -146,7 +146,7 @@ function Battle() {
             </select>
             <HeadingSection title='Nickname sfidante' icon='nickname' />
             <div className={styles.search}>
-              <TextInput id='opponent' name='opponent' placeholder='Inserisci nome utente ...' ariaLabel='Nickname dello sfidante' value={nickname} handleChange={setNickname} />
+              <input id='opponent' name='opponent' placeholder='Inserisci nome utente ...' aria-label='Nickname dello sfidante' value={nickname} onChange={(event) => setNickname(event.target.value)} />
               <Button title={sending ? 'Invio...' : 'Invia sfida'} size='medium' type='submit' />
             </div>
           </form>
@@ -163,7 +163,7 @@ function Battle() {
                 <li key={challenge.id} className='tile'>
                   <strong>{list === 'sent' ? challenge.opponentName : challenge.challengerName}</strong>
                   <span>{challenge.mode === 'BASE' ? 'Rissa' : 'Acciacchi'} · {challenge.status}</span>
-                  {challenge.status === 'IN_PROGRESS' && <Link to={`/partita/${challenge.id}`}>Visualizza partita</Link>}
+                  {['IN_PROGRESS', 'ACCEPTED'].includes(challenge.status) && <Link to={`/partita/${challenge.id}`}>Visualizza partita</Link>}
                   {challenge.status === 'PENDING' && list === 'sent' && <Button title='Annulla' variant='bordeaux' size='small' handleClick={() => cancelChallenge(challenge)} />}
                   {challenge.status === 'PENDING' && list === 'received' && (
                     <div className={styles.search}>
