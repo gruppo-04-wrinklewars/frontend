@@ -57,7 +57,15 @@ function Navbar({ isMenuOpen, handleMenu }) {
           <Icon name='esci' size='lg' alt='Esci' />
         </button>
       </div>
-      {showNotifications && <NotificationMenu notifications={notifications.map((item) => ({ ...item, read: item.readAt != null }))} />}
+      {showNotifications && <NotificationMenu notifications={notifications.map((item) => ({
+        id: item.id,
+        type: item.type?.startsWith('CHALLENGE') || item.type === 'BATTLE_COMPLETED'
+          ? 'sfida'
+          : item.type?.startsWith('TRADE') ? 'scambio' : 'news',
+        title: item.title,
+        meta: item.actorName || new Date(item.createdAt).toLocaleString('it-IT'),
+        read: item.isRead,
+      }))} />}
     </header>
   )
 }
