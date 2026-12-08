@@ -1,4 +1,7 @@
-import { Link, useNavigate } from 'react-router-dom'
+import { useContext, useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { UserContext } from '../../../../shared/context/Context'
+import { authService } from '../../services/authService'
 import Tab from '../../components/tab/Tab'
 import LoginInput from '../../components/logininput/LoginInput'
 import Checkbox from '../../components/checkbox/Checkbox'
@@ -6,19 +9,32 @@ import Button from '../../../../shared/components/button/Button'
 import styles from './Login.module.css'
 
 
-/**
- * Pagina di accesso.
- * L'autenticazione non è ancora collegata: l'invio porta alla Dashboard, come nel prototipo.
- */
-
-
 function Login() {
-
   const navigate = useNavigate()
+  const { state } = useLocation()
+  const { setUser } = useContext(UserContext)
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    navigate('/dashboard')
+  const handleSubmit = async (event) => {
+    event.preventDefault()
+    if (loading) return
+    setError('')
+    setLoading(true)
+    const form = new FormData(event.currentTarget)
+    try {
+      const user = await authService.login({
+        email: form.get('email'),
+        password: form.get('password'),
+        rememberMe: form.get('remember') === 'on',
+      })
+      setUser(user)
+      navigate(state?.from || '/dashboard', { replace: true })
+    } catch (requestError) {
+      setError(requestError.message)
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -41,7 +57,8 @@ function Login() {
           </Link>
         </div>
 
-        <Button title='Accedi' variant='bordeaux' type='submit' className={styles.button} />
+        {error && <p role='alert'>{error}</p>}
+        <Button title='Accedi' variant='bordeaux' type='submit' disabled={loading} className={styles.button} />
 
       </form>
     </>

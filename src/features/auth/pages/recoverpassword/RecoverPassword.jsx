@@ -1,3 +1,4 @@
+import { authService } from '../../services/authService'
 import { getAsset } from '../../../../shared/utils/getAsset'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -7,21 +8,25 @@ import Button from '../../../../shared/components/button/Button'
 import styles from './RecoverPassword.module.css'
 
 
-/**
- * Pagina di recupero password.
- * Dopo l'invio la conferma prende il posto dell'intestazione (il modulo resta, come in Figma);
- * l'icona di conferma porta a Nuova Password,
- * come nel prototipo (in seguito si arriverà dal link nella mail).
- */
-
-
 function RecoverPassword() {
-
   const [isSent, setIsSent] = useState(false)
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    setIsSent(true)
+  const handleSubmit = async (event) => {
+    event.preventDefault()
+    if (loading) return
+    setError('')
+    setLoading(true)
+    const form = new FormData(event.currentTarget)
+    try {
+      await authService.forgotPassword(form.get('email'))
+      setIsSent(true)
+    } catch (requestError) {
+      setError(requestError.message)
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -43,20 +48,19 @@ function RecoverPassword() {
 
       {isSent &&
         <div className={styles.header} role='status'>
-          <Link to='/nuova-password' aria-label='Imposta la nuova password'>
-            <Icon name='corretto' className={styles.check} />
-          </Link>
+          <Icon name='corretto' className={styles.check} />
           <div className={styles.text}>
             <h1 className={`text-h1 ${styles.title}`}>Mail Inviata !</h1>
             <p className={`text-stat ${styles.subtitle}`}>
-              Apri la tua casella di posta elettronica e controlla il codice che ti abbiamo inviato.
+              Apri la tua casella di posta elettronica e apri il link che ti abbiamo inviato.
             </p>
           </div>
         </div>}
 
       <form className={styles.form} onSubmit={handleSubmit}>
         <LoginInput type='mail' id='email' name='email' placeholder='Email' autoComplete='email' />
-        <Button title='Invia Email' variant='bordeaux' type='submit' className={styles.button} />
+        {error && <p role='alert'>{error}</p>}
+        <Button title='Invia Email' variant='bordeaux' type='submit' disabled={loading} className={styles.button} />
         <Link to='/accesso' className={styles.back}>
           <img src={getAsset('decorations/arrow-back.svg')} alt='' />
           <span className='text-stat'>Torna all’accesso</span>

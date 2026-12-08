@@ -10,6 +10,7 @@ const titles =
   waiting: 'IN ATTESA',
   accepted: 'ACCETTATA',
   denied: 'RIFIUTATA',
+  expired: 'SCADUTA',
 }
 
 
@@ -25,11 +26,12 @@ const titles =
 
 function BattleTile({ battle, direction, handleClick }) {
 
-  if (direction === 'received') {
+  if (direction === 'received' && battle.apiStatus === 'PENDING') {
     return (
       <li>
         <button
           className={styles['battle-tile']}
+          type='button'
           onClick={handleClick}
           aria-label={`Sfida di ${battle.player.nickname}, modalità ${battle.mode}: rispondi`}>
           <UserInfo player={battle.player} date={battle.date} />
@@ -43,12 +45,23 @@ function BattleTile({ battle, direction, handleClick }) {
     )
   }
 
-  return (
-    <li className={styles['battle-tile']}>
+  const status = (
+    <>
       <UserInfo player={battle.player} date={battle.date} />
       <ModeBadge mode={battle.mode} highlight />
       <StatusBadge status={battle.status} title={titles[battle.status]} />
+    </>
+  )
+
+  return handleClick ? (
+    <li>
+      <button type='button' className={styles['battle-tile']} onClick={handleClick}
+        aria-label={battle.apiStatus === 'PENDING' ? 'Annulla la sfida' : 'Visualizza partita'}>
+        {status}
+      </button>
     </li>
+  ) : (
+    <li className={styles['battle-tile']}>{status}</li>
   )
 }
 

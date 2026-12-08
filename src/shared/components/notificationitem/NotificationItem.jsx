@@ -21,7 +21,15 @@ const icons =
 function NotificationItem({ notification }) {
 
   return (
-    <li className={`${styles['notification-item']} ${notification.read ? '' : styles.unread}`}>
+    <li className={`${styles['notification-item']} ${notification.read ? '' : styles.unread}`}
+      tabIndex={notification.onOpen ? 0 : undefined}
+      onClick={notification.onOpen}
+      onKeyDown={(event) => {
+        if (notification.onOpen && ['Enter', ' '].includes(event.key)) {
+          event.preventDefault()
+          notification.onOpen()
+        }
+      }}>
       <Icon name={icons[notification.type]} size='lg' />
       <div className={styles.text}>
         <span className={`${notification.read ? 'text-body-big' : 'text-h6'} ${styles.title}`}>

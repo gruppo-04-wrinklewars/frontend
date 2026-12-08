@@ -1,7 +1,11 @@
 import { getAsset } from '../../../../shared/utils/getAsset'
-import { useState } from 'react'
-import { decks } from '../../../../shared/data/decks'
-import { sentBattles, receivedBattles, battleHistory } from '../../../../shared/data/battles'
+import { useContext, useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { UserContext } from '../../../../shared/context/Context'
+import { challengeView, matchView } from '../../../../shared/utils/activityView'
+import { battleService } from '../../services/battleService'
+import { deckService } from '../../../decks/services/deckService'
+import { playerService } from '../../../../shared/services/playerService'
 import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
 import Section from '../../../../shared/components/section/Section'
 import HeadingSection from '../../../../shared/components/headingsection/HeadingSection'
@@ -14,19 +18,109 @@ import AcceptChallengeModal from '../../components/acceptchallengemodal/AcceptCh
 import styles from './Battle.module.css'
 
 
-/**
- * Battaglia: lancio di una sfida (modalità, mazzo, avversario),
- * sfide in corso inviate e ricevute, ultime battaglie.
- * L'invio e l'accettazione delle sfide verranno collegati alle API.
- */
-
-
 function Battle() {
 
+  const { user } = useContext(UserContext)
+  const navigate = useNavigate()
   const [mode, setMode] = useState('rissa')
   const [selectedDeck, setSelectedDeck] = useState(null)
   const [list, setList] = useState('sent')
   const [openedBattle, setOpenedBattle] = useState(null)
+  const [decks, setDecks] = useState([])
+  const [challenges, setChallenges] = useState([])
+  const [battleHistory, setBattleHistory] = useState([])
+  const [working, setWorking] = useState(false)
+  const [error, setError] = useState('')
+  const [message, setMessage] = useState('')
+
+  useEffect(() => {
+    let active = true
+    let timer
+    const loadBattles = async () => {
+      try {
+        const [items, history] = await Promise.all([battleService.challenges(), battleService.matches(0, 5)])
+        if (!active) return
+        setChallenges(items)
+        setBattleHistory(history.map(matchView))
+      } catch (failure) {
+        if (active) setError(failure.message)
+      } finally {
+        if (active) timer = window.setTimeout(loadBattles, 5000)
+      }
+    }
+    loadBattles()
+    deckService.decks()
+      .then((items) => {
+        if (!active) return
+        setDecks(items.map((deck) => ({ ...deck, cards: deck.cardIds.length })))
+        setSelectedDeck(items[0]?.id ?? null)
+      })
+      .catch((failure) => { if (active) setError(failure.message) })
+    return () => { active = false; window.clearTimeout(timer) }
+  }, [])
+
+  const sentBattles = challenges.filter((item) => item.challengerId === user.id).map((item) => challengeView(item, user.id))
+  const receivedBattles = challenges.filter((item) => item.challengedId === user.id).map((item) => challengeView(item, user.id))
+  const busy = working || mode !== 'rissa' || !selectedDeck
+
+  const submit = async (event) => {
+    event.preventDefault()
+    if (busy) return
+    const form = event.currentTarget
+    const nickname = String(new FormData(form).get('opponent') || '').trim()
+    if (!nickname) {
+      setError('Inserisci il nickname del giocatore.')
+      return
+    }
+
+    setWorking(true)
+    setError('')
+    setMessage('')
+    try {
+      const players = await playerService.players(nickname)
+      const opponent = players.find((player) => player.displayName.toLowerCase() === nickname.toLowerCase())
+      if (!opponent) throw new Error('Giocatore non trovato.')
+      const challenge = await battleService.send(opponent.id, selectedDeck)
+      setChallenges((items) => [challenge, ...items.filter((item) => item.id !== challenge.id)])
+      setMessage('Sfida inviata.')
+      setList('sent')
+      form.reset()
+    } catch (failure) {
+      setError(failure.message)
+    } finally {
+      setWorking(false)
+    }
+  }
+
+  const act = async (battle, action, deckId) => {
+    if (working) return
+    setWorking(true)
+    setError('')
+    setMessage('')
+    try {
+      const updated = await battleService[action](battle.id, deckId)
+      setChallenges((items) => items.map((item) => item.id === updated.id ? updated : item))
+      setOpenedBattle(null)
+      if (action === 'accept') navigate('/partita/' + updated.id)
+    } catch (failure) {
+      setError(failure.message)
+    } finally {
+      setWorking(false)
+    }
+  }
+
+  const openBattle = (battle, direction) => {
+    if (['IN_PROGRESS', 'ACCEPTED'].includes(battle.apiStatus)) {
+      navigate('/partita/' + battle.id)
+    } else if (battle.apiStatus === 'PENDING' && direction === 'received') {
+      setError('')
+      setOpenedBattle(battle)
+    } else if (battle.apiStatus === 'PENDING' && window.confirm('Vuoi annullare questa sfida?')) {
+      act(battle, 'cancel')
+    }
+  }
+
+  const actionable = (battle) => ['PENDING', 'IN_PROGRESS', 'ACCEPTED'].includes(battle.apiStatus)
 
   return (
     <>
@@ -72,7 +166,7 @@ function Battle() {
             <DeckCarousel decks={decks} selectedId={selectedDeck} handleSelect={setSelectedDeck} />
           </div>
 
-          <form className={styles.block} onSubmit={(e) => e.preventDefault()}>
+          <form className={styles.block} onSubmit={submit}>
             <HeadingSection title='Nickname sfidante' icon='nickname' />
             <div className={styles.search}>
               <TextInput
@@ -81,7 +175,7 @@ function Battle() {
                 placeholder='Inserisci nome utente ...'
                 ariaLabel='Nickname dello sfidante'
               />
-              <Button title='Invia' size='medium' type='submit' />
+              <Button title='Invia' size='medium' type='submit' disabled={busy} />
             </div>
           </form>
 
@@ -108,14 +202,14 @@ function Battle() {
           </div>
           <ul className={styles.list}>
             {list === 'sent' && sentBattles.map((battle) => (
-              <BattleTile key={battle.id} battle={battle} direction='sent' />
+              <BattleTile key={battle.id} battle={battle} direction='sent' handleClick={actionable(battle) ? () => openBattle(battle, 'sent') : undefined} />
             ))}
             {list === 'received' && receivedBattles.map((battle) => (
               <BattleTile
                 key={battle.id}
                 battle={battle}
                 direction='received'
-                handleClick={() => setOpenedBattle(battle)}
+                handleClick={actionable(battle) ? () => openBattle(battle, 'received') : undefined}
               />
             ))}
           </ul>
@@ -131,11 +225,17 @@ function Battle() {
 
       </div>
 
+      {error && !openedBattle && <p role='alert'>{error}</p>}
+      {message && <p role='status'>{message}</p>}
       {openedBattle &&
         <AcceptChallengeModal
           battle={openedBattle}
           onClose={() => setOpenedBattle(null)}
-          onAccept={() => setOpenedBattle(null)}
+          decks={decks}
+          working={working}
+          error={error}
+          onAccept={(id) => act(openedBattle, 'accept', id)}
+          onReject={() => act(openedBattle, 'reject')}
         />}
     </>
   )

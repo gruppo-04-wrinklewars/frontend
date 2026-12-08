@@ -15,7 +15,7 @@ import styles from './TextInput.module.css'
  */
 
 
-function TextInput({ id, name, type = 'text', placeholder, defaultValue, ariaLabel, className = '' }) {
+function TextInput({ id, name, type = 'text', placeholder, defaultValue, ariaLabel, className = '', value, onChange, readOnly }) {
 
   if (type === 'textarea') {
     return (
@@ -25,6 +25,9 @@ function TextInput({ id, name, type = 'text', placeholder, defaultValue, ariaLab
         name={name}
         placeholder={placeholder}
         defaultValue={defaultValue}
+        value={value}
+        onChange={onChange}
+        readOnly={readOnly}
         aria-label={ariaLabel}
       />
     )
@@ -38,6 +41,9 @@ function TextInput({ id, name, type = 'text', placeholder, defaultValue, ariaLab
       name={name}
       placeholder={placeholder}
       defaultValue={defaultValue}
+        value={value}
+        onChange={onChange}
+        readOnly={readOnly}
       aria-label={ariaLabel}
     />
   )

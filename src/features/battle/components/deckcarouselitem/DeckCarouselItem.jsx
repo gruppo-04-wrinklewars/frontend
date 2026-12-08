@@ -17,6 +17,7 @@ function DeckCarouselItem({ deck, selected = true, handleClick }) {
   return (
     <li>
       <button
+        type='button'
         className={`${styles['deck-carousel-item']} ${selected ? styles.selected : ''}`}
         onClick={handleClick}
         aria-pressed={selected}>

@@ -12,7 +12,7 @@ import styles from './Searchbar.module.css'
  */
 
 
-function Searchbar({ placeholder, name = 'search', className = '' }) {
+function Searchbar({ placeholder, name = 'search', className = '', value, onChange }) {
 
   return (
     <label className={`${styles.searchbar} ${className}`}>
@@ -21,6 +21,8 @@ function Searchbar({ placeholder, name = 'search', className = '' }) {
         className={`text-body-big ${styles.input}`}
         type='search'
         name={name}
+        value={value}
+        onChange={onChange}
         placeholder={placeholder}
         aria-label={placeholder}
       />

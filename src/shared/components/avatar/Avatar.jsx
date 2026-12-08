@@ -15,7 +15,11 @@ function Avatar({ src, alt = '', size = 48 }) {
 
   return (
     <span className={styles.avatar} style={{ width: size, height: size }}>
-      {src && <img className={styles.photo} src={src} alt={alt} />}
+      {src && <img className={styles.photo} src={src} alt={alt} onError={(event) => {
+        const fallback = getAsset('avatars/fausto.png')
+        const image = event.currentTarget
+        if (image.getAttribute('src') !== fallback) image.src = fallback
+      }} />}
       <img className={styles.frame} src={getAsset('icons/cornice.svg')} alt='' />
     </span>
   )

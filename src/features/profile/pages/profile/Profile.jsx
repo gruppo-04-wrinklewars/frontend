@@ -1,6 +1,7 @@
-import { useContext, useState } from 'react'
-import { UserContext } from '../../../../shared/context/UserContext'
-import { stats } from '../../data/stats'
+import { useNavigate } from 'react-router-dom'
+import { useContext, useEffect, useState } from 'react'
+import { UserContext } from '../../../../shared/context/Context'
+import { profileService } from '../../services/profileService'
 import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
 import Section from '../../../../shared/components/section/Section'
 import Avatar from '../../../../shared/components/avatar/Avatar'
@@ -13,18 +14,67 @@ import DeleteAccountModal from '../../components/deleteaccountmodal/DeleteAccoun
 import styles from './Profile.module.css'
 
 
-/**
- * Profilo: dati dell'account, statistiche ed eliminazione dell'account.
- * Il salvataggio dei dati verrà collegato alle API.
- */
-
-
 function Profile() {
-
-  const { user } = useContext(UserContext)
+  const { user, setUser } = useContext(UserContext)
+  const navigate = useNavigate()
+  const [stats, setStats] = useState({ matches: 0, wins: 0, uniqueCards: 0, catalogSize: 0 })
   const [showDelete, setShowDelete] = useState(false)
+  const [error, setError] = useState('')
+  const [message, setMessage] = useState('')
+  const [loading, setLoading] = useState(false)
 
-  const completion = Math.round((stats.uniqueCards / stats.totalCards) * 100)
+  useEffect(() => {
+    profileService.stats()
+      .then(setStats)
+      .catch((requestError) => setError(requestError.message))
+  }, [])
+
+  const completion = stats.catalogSize ? Math.round((stats.uniqueCards / stats.catalogSize) * 100) : 0
+
+  const saveProfile = async (event) => {
+    event.preventDefault()
+    setError('')
+    setMessage('')
+    const form = new FormData(event.currentTarget)
+    setLoading(true)
+    try {
+      const updated = await profileService.update({
+        name: form.get('firstName'),
+        surname: form.get('lastName'),
+        displayName: form.get('nickname'),
+        email: form.get('email'),
+      })
+      setUser(updated)
+      setMessage('Dati account aggiornati.')
+    } catch (requestError) {
+      setError(requestError.message)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const uploadAvatar = async (event) => {
+    const file = event.target.files?.[0]
+    if (!file) return
+    try {
+      await profileService.uploadAvatar(file)
+      await profileService.get().then(setUser)
+      setMessage('Immagine profilo aggiornata.')
+    } catch (requestError) {
+      setError(requestError.message)
+    }
+  }
+
+  const deleteAccount = async () => {
+    try {
+      await profileService.delete()
+      setUser(null)
+      setShowDelete(false)
+      navigate('/accesso')
+    } catch (requestError) {
+      setError(requestError.message)
+    }
+  }
 
   const fields = [
     { id: 'first-name', name: 'firstName', label: 'Nome', value: user.firstName },
@@ -43,21 +93,24 @@ function Profile() {
       <div className={styles.content}>
 
         <div className={styles.banner}>
-          <Avatar src={user.avatar} size={130} />
+          <label>
+            <Avatar src={user.avatar} size={130} />
+            <input className='visually-hidden' type='file' accept='image/png,image/jpeg' onChange={uploadAvatar} aria-label='Cambia immagine profilo' />
+          </label>
           <p className={`text-h3 ${styles.nickname}`}>{user.nickname}</p>
         </div>
 
         <div className={styles.sections}>
 
           <Section title='Dati account' icon='nickname' className={styles.account}>
-            <form className={styles.data} onSubmit={(e) => e.preventDefault()}>
+            <form className={styles.data} onSubmit={saveProfile}>
               {fields.map((field) => (
                 <div key={field.id} className={styles.field}>
                   <label htmlFor={field.id} className={`text-h5 ${styles.label}`}>{field.label}</label>
                   <TextInput id={field.id} name={field.name} type={field.type} defaultValue={field.value} />
                 </div>
               ))}
-              <Button title='Salva modifiche' type='submit' className={styles.button} />
+              <Button title='Salva modifiche' type='submit' disabled={loading} className={styles.button} />
             </form>
 
             <div className={styles.delete}>
@@ -75,7 +128,7 @@ function Profile() {
                 <Tile className={styles.tile}>
                   <Icon name='battaglia' size='xl' />
                   <span className={`text-body-big ${styles.stat}`}>Partite giocate</span>
-                  <span className={`text-h2 ${styles.value}`}>{stats.games}</span>
+                  <span className={`text-h2 ${styles.value}`}>{stats.matches}</span>
                 </Tile>
               </li>
               <li>
@@ -94,7 +147,7 @@ function Profile() {
               </li>
               <li>
                 <Tile className={`${styles.tile} ${styles.progress}`}>
-                  <span className='text-body-big'>{stats.uniqueCards}/{stats.totalCards} carte uniche scoperte</span>
+                  <span className='text-body-big'>{stats.uniqueCards}/{stats.catalogSize} carte uniche scoperte</span>
                   <ProgressBar value={completion} label='Completamento della collezione' className={styles.bar} />
                 </Tile>
               </li>
@@ -105,7 +158,9 @@ function Profile() {
 
       </div>
 
-      {showDelete && <DeleteAccountModal onClose={() => setShowDelete(false)} />}
+      {error && <p role='alert'>{error}</p>}
+      {message && <p role='status'>{message}</p>}
+      {showDelete && <DeleteAccountModal onClose={() => setShowDelete(false)} onDelete={deleteAccount} />}
     </>
   )
 }

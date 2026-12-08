@@ -1,4 +1,4 @@
-import { UserProvider } from '../shared/context/UserProvider'
+import { UserProvider } from '../shared/context/Context'
 
 
 function Providers({ children }) {

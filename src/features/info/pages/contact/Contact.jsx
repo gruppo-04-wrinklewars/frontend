@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { infoService } from '../../services/infoService'
 import { getAsset } from '../../../../shared/utils/getAsset'
 import { contactReasons } from '../../data/info'
 import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
@@ -9,13 +11,34 @@ import Dropdown from '../../../../shared/components/inputs/dropdown/Dropdown'
 import styles from './Contact.module.css'
 
 
-/**
- * Contatti: modulo per scrivere al team e indirizzo del supporto di gioco.
- * L'invio del modulo verrà collegato in seguito.
- */
-
-
 function Contact() {
+  const [error, setError] = useState('')
+  const [message, setMessage] = useState('')
+  const [loading, setLoading] = useState(false)
+
+  const send = async (event) => {
+    event.preventDefault()
+    setError('')
+    setMessage('')
+    const formElement = event.currentTarget
+    const form = new FormData(formElement)
+    setLoading(true)
+    try {
+      await infoService.sendSupport({
+        type: 'CONTACT',
+        name: form.get('name'),
+        email: form.get('email'),
+        subject: form.get('reason'),
+        message: form.get('message'),
+      })
+      setMessage('Messaggio inviato. Il team prenderà in carico la richiesta.')
+      formElement.reset()
+    } catch (requestError) {
+      setError(requestError.message)
+    } finally {
+      setLoading(false)
+    }
+  }
 
   return (
     <>
@@ -56,7 +79,7 @@ function Contact() {
             Hai una domanda, un problema o un suggerimento su Wrinkle Wars? Compila il modulo
             qui sotto e il nostro team ti risponderà al più presto.
           </p>
-          <form className={styles.form} onSubmit={(e) => e.preventDefault()}>
+          <form className={styles.form} onSubmit={send}>
             <div className={styles.field}>
               <label htmlFor='contact-name' className={`text-h5 ${styles.label}`}>Nome</label>
               <TextInput id='contact-name' name='name' placeholder='Il tuo nome' />
@@ -73,7 +96,9 @@ function Contact() {
               <label htmlFor='contact-message' className={`text-h5 ${styles.label}`}>Messaggio</label>
               <TextInput id='contact-message' name='message' type='textarea' placeholder='Scrivi qui il tuo messaggio' />
             </div>
-            <Button title='Invia messaggio' icon='aeroplanino' type='submit' className={styles.button} />
+            {error && <p role='alert'>{error}</p>}
+            {message && <p role='status'>{message}</p>}
+            <Button title='Invia messaggio' icon='aeroplanino' type='submit' disabled={loading} className={styles.button} />
           </form>
         </Section>
 

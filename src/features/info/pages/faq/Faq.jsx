@@ -1,6 +1,7 @@
 import { getAsset } from '../../../../shared/utils/getAsset'
 import { useNavigate } from 'react-router-dom'
-import { faqs } from '../../data/info'
+import { useEffect, useState } from 'react'
+import { infoService } from '../../services/infoService'
 import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
 import Section from '../../../../shared/components/section/Section'
 import Button from '../../../../shared/components/button/Button'
@@ -16,6 +17,14 @@ import styles from './Faq.module.css'
 function Faq() {
 
   const navigate = useNavigate()
+  const [faqs, setFaqs] = useState([])
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    infoService.publications()
+      .then((items) => setFaqs(items.filter((item) => item.kind === 'faq')))
+      .catch((failure) => setError(failure.message))
+  }, [])
 
   return (
     <>
@@ -53,9 +62,10 @@ function Faq() {
             le domande che fanno quotidianamente gli utenti ma se non trovi quello che cerchi
             puoi procedere a contattarci.
           </p>
+          {error && <p role='alert'>{error}</p>}
           <ul className={styles.faqs}>
             {faqs.map((faq, index) => (
-              <FaqItem key={faq.question} question={faq.question} answer={faq.answer} defaultOpen={index === 0} />
+              <FaqItem key={faq.id} question={faq.title} answer={faq.content} defaultOpen={index === 0} />
             ))}
           </ul>
         </Section>

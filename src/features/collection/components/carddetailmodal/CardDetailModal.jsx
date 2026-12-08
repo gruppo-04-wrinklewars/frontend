@@ -23,8 +23,8 @@ function CardDetailModal({ card, copies, favorite, handleFavorite, onClose }) {
 
   const faction = factions[card.faction]
   const rarity = rarities[card.rarity]
-  const strong = factions[faction.strongAgainst]
-  const weak = factions[faction.weakAgainst]
+  const strong = factions[faction?.strongAgainst]
+  const weak = factions[faction?.weakAgainst]
 
   return (
     <Modal title='Dettaglio carta' onClose={onClose} className={styles.modal}>
@@ -39,19 +39,20 @@ function CardDetailModal({ card, copies, favorite, handleFavorite, onClose }) {
             <p className='text-h4'>«{card.nickname}»</p>
           </div>
 
-          <Tile className={styles.tile}>
+          {faction && rarity && <Tile className={styles.tile}>
             <Stat icon={faction.icon} label='Fazione:' value={faction.name} />
             <span className={styles.separation} />
             <Stat icon={rarity.icon} label='Rarità:' value={rarity.name} />
-          </Tile>
+          </Tile>}
 
-          <Tile className={styles.tile}>
+          {faction && <Tile className={styles.tile}>
             <Stat icon='dentiera' label='ATK:' value={card.atk} />
             <span className={styles.separation} />
             <Stat icon='pillola' label='HP:' value={card.hp} />
             <span className={styles.separation} />
             <Stat icon='bilancia' label='Peso:' value={card.weight} />
-          </Tile>
+          </Tile>}
+          {card.effect && <Tile className={styles.tile}><p>{card.effect}</p></Tile>}
 
           <div className={styles.duplicate}>
             <p className={styles.copies}>
@@ -61,21 +62,21 @@ function CardDetailModal({ card, copies, favorite, handleFavorite, onClose }) {
             <FilterChip title='Preferiti' active={favorite} handleClick={handleFavorite} />
           </div>
 
-          <Tile tone='success' className={styles.tile}>
+          {strong && <Tile tone='success' className={styles.tile}>
             <span className={`text-h5 ${styles.success}`}>Forte contro:</span>
             <Icon name={strong.icon} size='lg' />
             <span className='text-stat'>{strong.name}</span>
             <span className={styles.separation} />
             <span className={`text-stat ${styles.success}`}>+1 ATK inflitto</span>
-          </Tile>
+          </Tile>}
 
-          <Tile tone='danger' className={styles.tile}>
+          {weak && <Tile tone='danger' className={styles.tile}>
             <span className={`text-h5 ${styles.danger}`}>Subisce da:</span>
             <Icon name={weak.icon} size='lg' />
             <span className='text-stat'>{weak.name}</span>
             <span className={styles.separation} />
             <span className={`text-stat ${styles.danger}`}>+1 ATK avversario</span>
-          </Tile>
+          </Tile>}
 
         </div>
 
