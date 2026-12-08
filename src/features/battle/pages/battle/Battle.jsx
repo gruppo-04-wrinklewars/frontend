@@ -1,144 +1,202 @@
-import { getAsset } from '../../../../shared/utils/getAsset'
-import { useState } from 'react'
-import { decks } from '../../../../shared/data/decks'
-import { sentBattles, receivedBattles, battleHistory } from '../../../../shared/data/battles'
+import { useContext, useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { UserContext } from '../../../../shared/context/UserContext'
+import { battleService, gameService } from '../../../../shared/services/api'
 import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
 import Section from '../../../../shared/components/section/Section'
 import HeadingSection from '../../../../shared/components/headingsection/HeadingSection'
 import Button from '../../../../shared/components/button/Button'
 import TextInput from '../../../../shared/components/inputs/textinput/TextInput'
-import ResumeBattle from '../../../../shared/components/resumes/resumebattle/ResumeBattle'
-import DeckCarousel from '../../components/deckcarousel/DeckCarousel'
-import BattleTile from '../../components/battletile/BattleTile'
-import AcceptChallengeModal from '../../components/acceptchallengemodal/AcceptChallengeModal'
 import styles from './Battle.module.css'
 
-
-/**
- * Battaglia: lancio di una sfida (modalità, mazzo, avversario),
- * sfide in corso inviate e ricevute, ultime battaglie.
- * L'invio e l'accettazione delle sfide verranno collegati alle API.
- */
-
-
 function Battle() {
-
-  const [mode, setMode] = useState('rissa')
-  const [selectedDeck, setSelectedDeck] = useState(null)
+  const { user } = useContext(UserContext)
+  const [decks, setDecks] = useState([])
+  const [challenges, setChallenges] = useState([])
+  const [history, setHistory] = useState([])
+  const [selectedDeck, setSelectedDeck] = useState('')
+  const [acceptDecks, setAcceptDecks] = useState({})
+  const [nickname, setNickname] = useState('')
   const [list, setList] = useState('sent')
-  const [openedBattle, setOpenedBattle] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState('')
+  const [message, setMessage] = useState('')
+
+  const loadData = async () => {
+    const [deckList, challengeList, matches] = await Promise.all([
+      gameService.decks(),
+      battleService.challenges(),
+      gameService.matches(0, 5),
+    ])
+    setDecks(deckList)
+    setChallenges(challengeList)
+    setHistory(matches)
+    setSelectedDeck((current) => current || String(deckList[0]?.id || ''))
+  }
+
+  useEffect(() => {
+    let active = true
+    Promise.all([gameService.decks(), battleService.challenges(), gameService.matches(0, 5)])
+      .then(([deckList, challengeList, matches]) => {
+        if (!active) return
+        setDecks(deckList)
+        setChallenges(challengeList)
+        setHistory(matches)
+        setSelectedDeck(String(deckList[0]?.id || ''))
+      })
+      .catch((requestError) => { if (active) setError(requestError.message) })
+      .finally(() => { if (active) setLoading(false) })
+    return () => { active = false }
+  }, [])
+
+  const refresh = async () => {
+    try {
+      await loadData()
+      setError('')
+    } catch (requestError) {
+      setError(requestError.message)
+    }
+  }
+
+  const sendChallenge = async (event) => {
+    event.preventDefault()
+    setError('')
+    setMessage('')
+    if (!selectedDeck) {
+      setError('Prima devi creare un mazzo valido.')
+      return
+    }
+    setSending(true)
+    try {
+      const players = await battleService.players(nickname.trim())
+      const opponent = players.find((player) => player.displayName?.toLowerCase() === nickname.trim().toLowerCase())
+      if (!opponent) throw new Error('Giocatore non trovato. Controlla il nickname.')
+      await battleService.send(opponent.id, Number(selectedDeck))
+      setMessage('Sfida inviata.')
+      setNickname('')
+      await refresh()
+    } catch (requestError) {
+      setError(requestError.message)
+    } finally {
+      setSending(false)
+    }
+  }
+
+  const acceptChallenge = async (challenge) => {
+    const deckId = Number(acceptDecks[challenge.id] || selectedDeck)
+    if (!deckId) {
+      setError('Seleziona un mazzo prima di accettare.')
+      return
+    }
+    try {
+      const accepted = await battleService.accept(challenge.id, deckId)
+      await refresh()
+      window.location.assign(`/partita/${accepted.id}`)
+    } catch (requestError) {
+      setError(requestError.message)
+    }
+  }
+
+  const rejectChallenge = async (challenge) => {
+    try {
+      await battleService.reject(challenge.id)
+      await refresh()
+    } catch (requestError) {
+      setError(requestError.message)
+    }
+  }
+
+  const cancelChallenge = async (challenge) => {
+    try {
+      await battleService.cancel(challenge.id)
+      await refresh()
+    } catch (requestError) {
+      setError(requestError.message)
+    }
+  }
+
+  const sent = challenges.filter((item) => item.challengerId === user?.id)
+  const received = challenges.filter((item) => item.challengedId === user?.id)
+  const visible = list === 'sent' ? sent : received
 
   return (
     <>
       <title>Battaglia · Wrinkle Wars</title>
       <meta name='robots' content='noindex, nofollow' />
-
       <HeadingPage title='Sfida i tuoi amici' />
-
       <div className={styles.content}>
-
         <Section className={styles.launcher}>
-
           <div className={styles.block}>
             <HeadingSection title='Scegli modalità' icon='battaglia' />
             <div className={styles.tabs}>
-              <Button
-                title='Rissa'
-                icon='guanto'
-                variant={mode === 'rissa' ? 'gold' : 'grey'}
-                className={styles.tab}
-                handleClick={() => setMode('rissa')}
-              />
+              <Button title='Rissa' icon='guanto' variant='gold' className={styles.tab} />
               <div className={styles.soon}>
-                <Button
-                  title='Acciacchi'
-                  icon='cerotto'
-                  variant={mode === 'acciacchi' ? 'gold' : 'grey'}
-                  className={styles.tab}
-                  handleClick={() => setMode('acciacchi')}
-                />
+                <Button title='Acciacchi' icon='cerotto' variant='grey' className={styles.tab} disabled />
                 <span className={`text-h5 ${styles.label}`}>In arrivo</span>
               </div>
             </div>
-            <img
-              className={styles.banner}
-              src={getAsset(`banners/${mode}.png`)}
-              alt={mode === 'rissa' ? 'Modalità Rissa' : 'Modalità Acciacchi, in arrivo'}
-            />
+            <img className={styles.banner} src='/images/banners/rissa.png' alt='Modalità Rissa' />
           </div>
 
-          <div className={styles.block}>
+          <form className={styles.block} onSubmit={sendChallenge}>
             <HeadingSection title='Scegli il mazzo' icon='mazzi' />
-            <DeckCarousel decks={decks} selectedId={selectedDeck} handleSelect={setSelectedDeck} />
-          </div>
-
-          <form className={styles.block} onSubmit={(e) => e.preventDefault()}>
+            <select value={selectedDeck} onChange={(event) => setSelectedDeck(event.target.value)} aria-label='Mazzo da usare'>
+              {decks.map((deck) => <option key={deck.id} value={deck.id}>{deck.name}</option>)}
+            </select>
             <HeadingSection title='Nickname sfidante' icon='nickname' />
             <div className={styles.search}>
-              <TextInput
-                id='opponent'
-                name='opponent'
-                placeholder='Inserisci nome utente ...'
-                ariaLabel='Nickname dello sfidante'
-              />
-              <Button title='Invia' size='medium' type='submit' />
+              <TextInput id='opponent' name='opponent' placeholder='Inserisci nome utente ...' ariaLabel='Nickname dello sfidante' value={nickname} handleChange={setNickname} />
+              <Button title={sending ? 'Invio...' : 'Invia sfida'} size='medium' type='submit' />
             </div>
           </form>
-
         </Section>
 
         <Section title='Battaglie in corso' icon='orologio'>
           <div className={styles.tabs}>
-            <Button
-              title='Inviate'
-              icon='aeroplanino'
-              size='medium'
-              variant={list === 'sent' ? 'gold' : 'grey'}
-              className={styles.tab}
-              handleClick={() => setList('sent')}
-            />
-            <Button
-              title='Ricevute'
-              icon='lettera'
-              size='medium'
-              variant={list === 'received' ? 'gold' : 'grey'}
-              className={styles.tab}
-              handleClick={() => setList('received')}
-            />
+            <Button title={`Inviate (${sent.length})`} icon='aeroplanino' size='medium' variant={list === 'sent' ? 'gold' : 'grey'} className={styles.tab} handleClick={() => setList('sent')} />
+            <Button title={`Ricevute (${received.length})`} icon='lettera' size='medium' variant={list === 'received' ? 'gold' : 'grey'} className={styles.tab} handleClick={() => setList('received')} />
           </div>
-          <ul className={styles.list}>
-            {list === 'sent' && sentBattles.map((battle) => (
-              <BattleTile key={battle.id} battle={battle} direction='sent' />
-            ))}
-            {list === 'received' && receivedBattles.map((battle) => (
-              <BattleTile
-                key={battle.id}
-                battle={battle}
-                direction='received'
-                handleClick={() => setOpenedBattle(battle)}
-              />
-            ))}
-          </ul>
+          {loading ? <p>Caricamento sfide...</p> : (
+            <ul className={styles.list}>
+              {visible.map((challenge) => (
+                <li key={challenge.id} className='tile'>
+                  <strong>{list === 'sent' ? challenge.opponentName : challenge.challengerName}</strong>
+                  <span>{challenge.mode === 'BASE' ? 'Rissa' : 'Acciacchi'} · {challenge.status}</span>
+                  {challenge.status === 'IN_PROGRESS' && <Link to={`/partita/${challenge.id}`}>Visualizza partita</Link>}
+                  {challenge.status === 'PENDING' && list === 'sent' && <Button title='Annulla' variant='bordeaux' size='small' handleClick={() => cancelChallenge(challenge)} />}
+                  {challenge.status === 'PENDING' && list === 'received' && (
+                    <div className={styles.search}>
+                      <select value={acceptDecks[challenge.id] || selectedDeck} onChange={(event) => setAcceptDecks((current) => ({ ...current, [challenge.id]: event.target.value }))} aria-label='Seleziona il mazzo'>
+                        {decks.map((deck) => <option key={deck.id} value={deck.id}>{deck.name}</option>)}
+                      </select>
+                      <Button title='Accetta' size='small' handleClick={() => acceptChallenge(challenge)} />
+                      <Button title='Rifiuta' variant='bordeaux' size='small' handleClick={() => rejectChallenge(challenge)} />
+                    </div>
+                  )}
+                </li>
+              ))}
+              {!visible.length && <li>Nessuna sfida {list === 'sent' ? 'inviata' : 'ricevuta'}.</li>}
+            </ul>
+          )}
         </Section>
 
         <Section title='Ultime battaglie' icon='libro'>
           <ul className={styles.list}>
-            {battleHistory.map((battle) => (
-              <ResumeBattle key={battle.id} battle={battle} />
+            {history.map((match) => (
+              <li key={match.id}>
+                <Link to={`/partita/${match.id}`}>
+                  {match.opponentName} · {match.outcome} · {match.playerHousePoints} - {match.opponentHousePoints}
+                </Link>
+              </li>
             ))}
+            {!history.length && <li>Nessuna partita disputata.</li>}
           </ul>
         </Section>
-
       </div>
-
-      {openedBattle &&
-        <AcceptChallengeModal
-          battle={openedBattle}
-          onClose={() => setOpenedBattle(null)}
-          onAccept={() => setOpenedBattle(null)}
-        />}
+      {error && <p role='alert'>{error}</p>}
+      {message && <p role='status'>{message}</p>}
     </>
   )
 }
-
 export default Battle
