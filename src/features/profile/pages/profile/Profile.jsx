@@ -15,7 +15,7 @@ import DeleteAccountModal from '../../components/deleteaccountmodal/DeleteAccoun
 import styles from './Profile.module.css'
 
 function Profile() {
-  const { user, setUser, logout } = useContext(UserContext)
+  const { user, setUser } = useContext(UserContext)
   const navigate = useNavigate()
   const [stats, setStats] = useState({ matches: 0, wins: 0, uniqueCards: 0, catalogSize: 0 })
   const [showDelete, setShowDelete] = useState(false)
@@ -59,7 +59,8 @@ function Profile() {
     event.preventDefault()
     setPasswordError('')
     setPasswordMessage('')
-    const form = new FormData(event.currentTarget)
+    const formElement = event.currentTarget
+    const form = new FormData(formElement)
     if (form.get('newPassword') !== form.get('confirmPassword')) {
       setPasswordError('Le password non coincidono.')
       return
@@ -67,7 +68,7 @@ function Profile() {
     try {
       await profileService.changePassword(form.get('currentPassword'), form.get('newPassword'))
       setPasswordMessage('Password aggiornata.')
-      event.currentTarget.reset()
+      formElement.reset()
     } catch (requestError) {
       setPasswordError(requestError.message)
     }
