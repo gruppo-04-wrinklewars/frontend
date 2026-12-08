@@ -120,7 +120,7 @@ function Dashboard() {
             <ul className={styles.list}>
               {(dashboard.latestTrades || []).map((trade) => (
                 <li key={trade.id}>
-                  <Link to='/scambi'>{trade.senderName} · {trade.status}</Link>
+                  <Link to='/scambi'>{(trade.senderId === dashboard.user.id ? trade.recipientName : trade.senderName)} · {trade.status}</Link>
                 </li>
               ))}
               {!dashboard.latestTrades?.length && <li>Nessuno scambio recente.</li>}
