@@ -1,8 +1,8 @@
-const API_URL = import.meta.env.VITE_API_URL || ''
+const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\\/$/, '')
 
 let csrfToken = null
 
-export class ApiError extends Error {
+export function getApiUrl(path) {\n  if (!path) return path\n  if (path.startsWith('http://') || path.startsWith('https://')) return path\n  return `${API_URL}${path.startsWith('/') ? path : `/${path}`}`\n}\n\nexport class ApiError extends Error {
   constructor(message, status, data = null) {
     super(message)
     this.name = 'ApiError'
