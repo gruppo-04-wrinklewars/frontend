@@ -1,0 +1,36 @@
+.heading
+{
+ display: flex;
+ flex-wrap: wrap;
+ align-items: flex-end;
+ justify-content: space-between;
+ gap: var(--space-xl);
+ text-align: left;
+}
+
+
+.kicker,
+.accent
+{
+ color: var(--text-primary);
+}
+
+
+.title
+{
+ max-width: 700px;
+ color: var(--text-secondary);
+}
+
+
+.accent
+{
+ display: block;
+}
+
+
+.aside
+{
+ max-width: 35%;
+ color: var(--text-muted);
+}
