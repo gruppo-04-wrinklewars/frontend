@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { gameService } from '../../../../shared/services/api'
+import { gameService, getApiUrl } from '../../../../shared/services/api'
 import { getAsset } from '../../../../shared/utils/getAsset'
 import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
 import Section from '../../../../shared/components/section/Section'
@@ -47,7 +47,7 @@ function Decks() {
         ...card,
         factionLabel: factionNames[card.faction] || card.faction,
         rarityLabel: rarityNames[card.rarity] || card.rarity,
-        image: card.imageUrl || getAsset('cards/retro.png'),
+        image: card.imageUrl ? getApiUrl(card.imageUrl) : getAsset('cards/retro.png'),
         quantity: owned.get(card.id).availableQuantityForDeck,
       }))
     setCards(availableCards)
