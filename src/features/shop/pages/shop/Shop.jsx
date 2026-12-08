@@ -1,25 +1,63 @@
+import { useContext, useEffect, useState } from 'react'
 import { getAsset } from '../../../../shared/utils/getAsset'
-import { useContext } from 'react'
 import { UserContext } from '../../../../shared/context/UserContext'
-import { packs } from '../../../../shared/data/packs'
+import { shopService, profileService } from '../../../../shared/services/api'
 import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
 import PackCard from '../../components/packcard/PackCard'
 import styles from './Shop.module.css'
 
-
-/**
- * Negozio: banner dell'offerta stagionale e pacchetti acquistabili con i crediti.
- * Il bottone è disattivato se i crediti non bastano; l'acquisto verrà collegato alle API.
- */
-
+const packAssets = {
+  MEMORIES: 'packs/ricordi.png',
+  MEDALS: 'packs/medaglie.png',
+  RELICS: 'packs/reliquie.png',
+  DRAWER: 'packs/cassetto.png',
+}
+const rarityIcons = {
+  PORCELAIN: 'porcellana',
+  SILVER: 'argento',
+  GOLD: 'oro',
+  DIAMOND: 'diamante',
+}
 
 function Shop() {
+  const { user, setUser } = useContext(UserContext)
+  const [packs, setPacks] = useState([])
+  const [error, setError] = useState('')
+  const [message, setMessage] = useState('')
+  const [loading, setLoading] = useState(true)
 
-  const { user } = useContext(UserContext)
+  useEffect(() => {
+    shopService.packs()
+      .then((items) => setPacks(items.map((pack) => ({
+        ...pack,
+        name: pack.displayName || ({ MEMORIES: 'Ricordi', MEDALS: 'Medaglie', RELICS: 'Reliquie', DRAWER: 'Cassetto' }[pack.code] || pack.code),
+        image: pack.imageUrl || getAsset(packAssets[pack.code] || 'packs/ricordi.png'),
+        content: (pack.content || []).map((item) => ({
+          icon: rarityIcons[item.kind] || 'pillola',
+          label: `${item.count} ${item.kind}`,
+        })),
+        soon: !pack.enabled,
+      }))))
+      .catch((requestError) => setError(requestError.message))
+      .finally(() => setLoading(false))
+  }, [])
+
+  const buy = async (pack) => {
+    setError('')
+    setMessage('')
+    try {
+      await shopService.buy(pack.id)
+      const current = await profileService.get()
+      setUser(current)
+      setMessage(`Pacchetto ${pack.name} acquistato. Lo trovi nella Dashboard.`)
+    } catch (requestError) {
+      setError(requestError.message)
+    }
+  }
 
   const getState = (pack) => {
     if (pack.soon) return 'soon'
-    return user.credits >= pack.price ? 'available' : 'unavailable'
+    return (user?.credits || 0) >= pack.price ? 'available' : 'unavailable'
   }
 
   return (
@@ -27,29 +65,23 @@ function Shop() {
       <title>Negozio · Wrinkle Wars</title>
       <meta name='description' content='Acquista le bustine di Wrinkle Wars: Ricordi, Medaglie e Reliquie.' />
       <meta name='robots' content='noindex, nofollow' />
-
       <HeadingPage title='Negozio' />
-
       <div className={styles.content}>
-
-        <img
-          className={styles.banner}
-          src={getAsset('banners/market.png')}
-          alt='Offerta stagionale del Negozio'
-        />
-
+        <img className={styles.banner} src={getAsset('banners/market.png')} alt='Offerta stagionale del Negozio' />
         <section aria-labelledby='packs-title'>
           <h2 id='packs-title' className='visually-hidden'>Pacchetti</h2>
-          <ul className={styles.packs}>
-            {packs.map((pack) => (
-              <PackCard key={pack.id} pack={pack} state={getState(pack)} />
-            ))}
-          </ul>
+          {loading ? <p>Caricamento pacchetti...</p> : (
+            <ul className={styles.packs}>
+              {packs.map((pack) => (
+                <PackCard key={pack.id} pack={pack} state={getState(pack)} handleBuy={() => buy(pack)} />
+              ))}
+            </ul>
+          )}
         </section>
-
       </div>
+      {error && <p role='alert'>{error}</p>}
+      {message && <p role='status'>{message}</p>}
     </>
   )
 }
-
 export default Shop
