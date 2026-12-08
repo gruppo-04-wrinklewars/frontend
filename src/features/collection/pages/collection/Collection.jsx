@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { gameService } from '../../../../shared/services/api'
+import { gameService, getApiUrl } from '../../../../shared/services/api'
 import { getAsset } from '../../../../shared/utils/getAsset'
 import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
 import Card from '../../../../shared/components/cards/card/Card'
@@ -33,7 +33,7 @@ function Collection() {
             nickname: card.nickname || card.description || '',
             faction: factionNames[card.faction] || card.faction,
             rarity: rarityNames[card.rarity] || card.rarity,
-            image: card.imageUrl || getAsset('cards/retro.png'),
+            image: card.imageUrl ? getApiUrl(card.imageUrl) : getAsset('cards/retro.png'),
             copies: item.quantity,
           }
         }).filter(Boolean)
