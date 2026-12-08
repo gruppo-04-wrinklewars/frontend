@@ -1,5 +1,5 @@
 import { createContext, useCallback, useEffect, useState } from 'react'
-import { authService, ApiError } from '../services/api'
+import { authService, ApiError, getApiUrl } from '../services/api'
 import { getAsset } from '../utils/getAsset'
 
 /**
@@ -12,7 +12,7 @@ function normalizeUser(user) {
     firstName: user.name || user.displayName,
     lastName: user.surname || '',
     nickname: user.displayName,
-    avatar: user.avatarUpdatedAt ? '/api/profile/avatar' : getAsset('avatars/fausto.png'),
+    avatar: user.avatarUpdatedAt ? getApiUrl('/api/profile/avatar') : getAsset('avatars/fausto.png'),
   }
 }
 
