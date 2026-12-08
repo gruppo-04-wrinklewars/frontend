@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { gameService } from '../../../../shared/services/api'
 import { getAsset } from '../../../../shared/utils/getAsset'
 import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
@@ -33,7 +33,7 @@ function Decks() {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
 
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     const [catalog, collection, deckList, gameRules] = await Promise.all([
       gameService.cards(true),
       gameService.collection(),
@@ -53,13 +53,13 @@ function Decks() {
     setCards(availableCards)
     setDecks(deckList)
     setRules(gameRules)
-  }
+  }, [])
 
   useEffect(() => {
     loadData()
       .catch((requestError) => setError(requestError.message))
       .finally(() => setLoading(false))
-  }, [])
+  }, [loadData])
 
   const cardIds = useMemo(() => Object.entries(selected)
     .flatMap(([id, quantity]) => Array.from({ length: quantity }, () => Number(id))), [selected])
