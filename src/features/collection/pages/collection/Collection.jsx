@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react'
 import { gameService } from '../../../../shared/services/api'
 import { getAsset } from '../../../../shared/utils/getAsset'
 import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
-import Searchbar from '../../../../shared/components/inputs/searchbar/Searchbar'
 import Card from '../../../../shared/components/cards/card/Card'
 import CardDetailModal from '../../components/carddetailmodal/CardDetailModal'
 import styles from './Collection.module.css'
@@ -62,7 +61,7 @@ function Collection() {
       <HeadingPage title='La tua collezione' />
       <div className={styles.content}>
         <div className={styles.filters}>
-          <Searchbar placeholder='Cerca carta...' className={styles.search} value={search} handleChange={setSearch} />
+          <input type='search' placeholder='Cerca carta...' className={styles.search} value={search} onChange={(event) => setSearch(event.target.value)} aria-label='Cerca carta' />
           <select value={faction} onChange={(event) => setFaction(event.target.value)} aria-label='Filtra per fazione'>
             <option value=''>Tutte le fazioni</option>
             {['Saggi', 'Brontoloni', 'Nostalgici', 'Smemorati'].map((value) => <option key={value}>{value}</option>)}
