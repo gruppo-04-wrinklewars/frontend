@@ -135,7 +135,7 @@ function Dashboard() {
             {openedCards.map((card, index) => (
               <button key={card.id + '-' + index} onClick={() => reveal(index)} aria-label={`Mostra ${card.name}`}>
                 <img
-                  src={revealed.includes(index) ? (card.imageUrl || getAsset('cards/retro.png')) : getAsset('cards/retro.png')}
+                  src={revealed.includes(index) ? (card.imageUrl ? getApiUrl(card.imageUrl) : getAsset('cards/retro.png')) : getAsset('cards/retro.png')}
                   alt={revealed.includes(index) ? card.name : 'Carta coperta'}
                   width='140'
                 />
