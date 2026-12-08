@@ -1,7 +1,7 @@
 import { useContext, useEffect, useState } from 'react'
 import { getAsset } from '../../../../shared/utils/getAsset'
 import { UserContext } from '../../../../shared/context/UserContext'
-import { shopService, profileService } from '../../../../shared/services/api'
+import { shopService, profileService, getApiUrl } from '../../../../shared/services/api'
 import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
 import PackCard from '../../components/packcard/PackCard'
 import styles from './Shop.module.css'
@@ -31,7 +31,7 @@ function Shop() {
       .then((items) => setPacks(items.map((pack) => ({
         ...pack,
         name: pack.displayName || ({ MEMORIES: 'Ricordi', MEDALS: 'Medaglie', RELICS: 'Reliquie', DRAWER: 'Cassetto' }[pack.code] || pack.code),
-        image: pack.imageUrl || getAsset(packAssets[pack.code] || 'packs/ricordi.png'),
+        image: pack.imageUrl ? getApiUrl(pack.imageUrl) : getAsset(packAssets[pack.code] || 'packs/ricordi.png'),
         content: (pack.content || []).map((item) => ({
           icon: rarityIcons[item.kind] || 'pillola',
           label: `${item.count} ${item.kind}`,
