@@ -1,75 +1,64 @@
-import { useContext, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useContext, useEffect, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { UserContext } from '../../context/UserContext'
-import { notifications } from '../../data/notifications'
+import { notificationService } from '../../services/api'
 import Icon from '../icon/Icon'
 import Avatar from '../avatar/Avatar'
 import NotificationMenu from '../notificationmenu/NotificationMenu'
 import styles from './Navbar.module.css'
 
-
-/**
- * Barra superiore con crediti, notifiche e utente (componente Figma "navbar").
- * Su mobile mostra l'hamburger che apre il drawer della sidebar.
- * @param {object} props
- * @param {boolean} props.isMenuOpen stato del drawer
- * @param {Function} props.handleMenu apre o chiude il drawer
- */
-
-
 function Navbar({ isMenuOpen, handleMenu }) {
-
-  const { user } = useContext(UserContext)
+  const { user, logout } = useContext(UserContext)
+  const navigate = useNavigate()
   const [showNotifications, setShowNotifications] = useState(false)
+  const [notifications, setNotifications] = useState([])
+  const [unread, setUnread] = useState(0)
 
-  const hasUnread = notifications.some((notification) => !notification.read)
+  useEffect(() => {
+    let active = true
+    Promise.all([notificationService.list(0, 10), notificationService.unreadCount()])
+      .then(([inbox, count]) => {
+        if (!active) return
+        setNotifications(inbox.items || [])
+        setUnread(count.count || 0)
+      })
+      .catch(() => {})
+    return () => { active = false }
+  }, [])
+
+  const handleLogout = async () => {
+    try {
+      await logout()
+      navigate('/accesso')
+    } catch (error) {
+      console.error(error)
+    }
+  }
 
   return (
     <header className={styles.navbar}>
-
-      <button
-        className={styles.hamburger}
-        onClick={handleMenu}
-        aria-label={isMenuOpen ? 'Chiudi il menu' : 'Apri il menu'}
-        aria-expanded={isMenuOpen}
-        aria-controls='sidebar'>
-        <span />
-        <span />
-        <span />
+      <button className={styles.hamburger} onClick={handleMenu} aria-label={isMenuOpen ? 'Chiudi il menu' : 'Apri il menu'} aria-expanded={isMenuOpen} aria-controls='sidebar'>
+        <span /><span /><span />
       </button>
-
       <div className={styles.items}>
-
         <p className={styles.credits}>
           <Icon name='crediti' size='lg' className={styles['credits-icon']} />
           <span className={`text-stat ${styles.count}`}>{user.credits}</span>
           <span className='visually-hidden'>crediti</span>
         </p>
-
-        <button
-          className={styles.notifications}
-          onClick={() => setShowNotifications(prev => !prev)}
-          aria-label='Notifiche'
-          aria-expanded={showNotifications}
-          aria-controls='notification-menu'>
-          <Icon name={hasUnread ? 'notifiche-nuove' : 'notifiche'} size='lg' />
+        <button className={styles.notifications} onClick={() => setShowNotifications((current) => !current)} aria-label='Notifiche' aria-expanded={showNotifications} aria-controls='notification-menu'>
+          <Icon name={unread > 0 ? 'notifiche-nuove' : 'notifiche'} size='lg' />
         </button>
-
         <Link to='/profilo' className={styles.user}>
           <Avatar src={user.avatar} size={48} />
           <span className={`text-h4 ${styles.nickname}`}>{user.nickname}</span>
         </Link>
-
-        <Link to='/accesso' className={styles.logout} title='Esci'>
+        <button type='button' className={styles.logout} title='Esci' onClick={handleLogout}>
           <Icon name='esci' size='lg' alt='Esci' />
-        </Link>
-
+        </button>
       </div>
-
-      {showNotifications && <NotificationMenu notifications={notifications} />}
-
+      {showNotifications && <NotificationMenu notifications={notifications.map((item) => ({ ...item, read: item.readAt != null }))} />}
     </header>
   )
 }
-
 export default Navbar
