@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { dashboardService, shopService } from '../../../../shared/services/api'
 import { getAsset } from '../../../../shared/utils/getAsset'
@@ -17,17 +17,17 @@ function Dashboard() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
 
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     const [data, packs] = await Promise.all([dashboardService.get(), shopService.inventory()])
     setDashboard(data)
     setInventory(packs)
-  }
+  }, [])
 
   useEffect(() => {
     loadData()
       .catch((requestError) => setError(requestError.message))
       .finally(() => setLoading(false))
-  }, [])
+  }, [loadData])
 
   const openPack = async (pack) => {
     setError('')
