@@ -10,6 +10,7 @@ import RecoverPassword from '../features/auth/pages/recoverpassword/RecoverPassw
 import NewPassword from '../features/auth/pages/newpassword/NewPassword'
 import Dashboard from '../features/dashboard/pages/dashboard/Dashboard'
 import Battle from '../features/battle/pages/battle/Battle'
+import Partita from '../features/battle/pages/partita/Partita'
 import Decks from '../features/decks/pages/decks/Decks'
 import Collection from '../features/collection/pages/collection/Collection'
 import Trades from '../features/trades/pages/trades/Trades'
