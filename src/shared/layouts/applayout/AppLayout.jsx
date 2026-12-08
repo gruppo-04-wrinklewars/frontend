@@ -1,4 +1,4 @@
-import { useState, useContext, useEffect } from 'react'
+import { useState, useContext } from 'react'
 import { Outlet, Navigate, useLocation } from 'react-router-dom'
 import { UserContext } from '../../context/UserContext'
 import Sidebar from '../../components/sidebar/Sidebar'
