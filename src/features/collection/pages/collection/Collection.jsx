@@ -6,7 +6,7 @@ import Card from '../../../../shared/components/cards/card/Card'
 import CardDetailModal from '../../components/carddetailmodal/CardDetailModal'
 import styles from './Collection.module.css'
 
-const factionNames = { WISE: 'Saggi', GRUMBLERS: 'Brontoloni', NOSTALGIC: 'Nostalgici', FORGETFUL: 'Smemorati' }
+const factionNames = { WISE: 'saggi', GRUMBLERS: 'brontoloni', NOSTALGIC: 'nostalgici', FORGETFUL: 'smemorati' }
 const rarityNames = { PORCELAIN: 'porcellana', SILVER: 'argento', GOLD: 'oro', DIAMOND: 'diamante' }
 
 function Collection() {
@@ -26,7 +26,7 @@ function Collection() {
         const cardMap = new Map(catalog.map((card) => [card.id, card]))
         const owned = collection.map((item) => {
           const card = cardMap.get(item.cardId)
-          if (!card) return null
+          if (!card || card.type !== 'ELDER') return null
           return {
             ...card,
             id: card.id,
@@ -64,7 +64,7 @@ function Collection() {
           <input type='search' placeholder='Cerca carta...' className={styles.search} value={search} onChange={(event) => setSearch(event.target.value)} aria-label='Cerca carta' />
           <select value={faction} onChange={(event) => setFaction(event.target.value)} aria-label='Filtra per fazione'>
             <option value=''>Tutte le fazioni</option>
-            {['Saggi', 'Brontoloni', 'Nostalgici', 'Smemorati'].map((value) => <option key={value}>{value}</option>)}
+            {[['saggi', 'Saggi'], ['brontoloni', 'Brontoloni'], ['nostalgici', 'Nostalgici'], ['smemorati', 'Smemorati']].map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>
           <select value={rarity} onChange={(event) => setRarity(event.target.value)} aria-label='Filtra per rarità'>
             <option value=''>Tutte le rarità</option>
