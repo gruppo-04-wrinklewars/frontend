@@ -1,21 +1,10 @@
-import { useNavigate } from 'react-router-dom'
 import Modal from '../../../../shared/components/modal/Modal'
 import Icon from '../../../../shared/components/icon/Icon'
 import Button from '../../../../shared/components/button/Button'
 import styles from './DeleteAccountModal.module.css'
 
 
-/**
- * Conferma dell'eliminazione dell'account.
- * L'eliminazione verrà collegata alle API: per ora porta all'accesso, come nel prototipo.
- * @param {object} props
- * @param {Function} props.onClose
- */
-
-
-function DeleteAccountModal({ onClose }) {
-
-  const navigate = useNavigate()
+function DeleteAccountModal({ onClose, onDelete }) {
 
   return (
     <Modal title='Elimina account' onClose={onClose} className={styles.modal}>
@@ -29,7 +18,7 @@ function DeleteAccountModal({ onClose }) {
         </p>
         <div className={styles.actions}>
           <Button title='Annulla' variant='bordeaux' className={styles.button} handleClick={onClose} />
-          <Button title='Elimina account' variant='red' className={styles.button} handleClick={() => navigate('/accesso')} />
+          <Button title='Elimina account' variant='red' className={styles.button} handleClick={onDelete} />
         </div>
       </div>
     </Modal>

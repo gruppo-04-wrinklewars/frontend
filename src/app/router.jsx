@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router-dom'
+import { createBrowserRouter, useParams } from 'react-router-dom'
 
 import AppLayout from '../shared/layouts/applayout/AppLayout'
 import AuthLayout from '../shared/layouts/authlayout/AuthLayout'
@@ -10,6 +10,7 @@ import RecoverPassword from '../features/auth/pages/recoverpassword/RecoverPassw
 import NewPassword from '../features/auth/pages/newpassword/NewPassword'
 import Dashboard from '../features/dashboard/pages/dashboard/Dashboard'
 import Battle from '../features/battle/pages/battle/Battle'
+import Partita from '../features/battle/pages/partita/Partita'
 import Decks from '../features/decks/pages/decks/Decks'
 import Collection from '../features/collection/pages/collection/Collection'
 import Trades from '../features/trades/pages/trades/Trades'
@@ -23,6 +24,11 @@ import CookiePreferences from '../features/info/pages/cookiepreferences/CookiePr
 import Glossary from '../features/info/pages/glossary/Glossary'
 import NotFound from '../shared/pages/notfound/NotFound'
 
+
+function PartitaRoute() {
+  const { id } = useParams()
+  return <Partita key={id} id={id} />
+}
 
 export const router = createBrowserRouter([
   {
@@ -60,6 +66,10 @@ export const router = createBrowserRouter([
       {
         path: 'battaglia',
         element: <Battle/>
+      },
+      {
+        path: 'partita/:id',
+        element: <PartitaRoute />
       },
       {
         path: 'mazzi',

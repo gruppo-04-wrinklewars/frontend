@@ -1,9 +1,10 @@
-import { useContext, useState } from 'react'
-import { UserContext } from '../../../../shared/context/UserContext'
-import { packs } from '../../../../shared/data/packs'
-import { battleHistory } from '../../../../shared/data/battles'
-import { tradeHistory } from '../../../../shared/data/trades'
-import { packsToOpen, week, dailyStats } from '../../data/dashboard'
+import { useContext, useEffect, useState } from 'react'
+import { UserContext } from '../../../../shared/context/Context'
+import { cardView } from '../../../../shared/utils/cardView'
+import { matchView, tradeView } from '../../../../shared/utils/activityView'
+import { dashboardService } from '../../services/dashboardService'
+import { shopService } from '../../../shop/services/shopService'
+import { packView } from '../../../shop/services/packView'
 import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
 import Section from '../../../../shared/components/section/Section'
 import Icon from '../../../../shared/components/icon/Icon'
@@ -17,28 +18,78 @@ import styles from './Dashboard.module.css'
 
 function Dashboard() {
 
-  const { user } = useContext(UserContext)
+  const { user, setUser } = useContext(UserContext)
+  const [data, setData] = useState(null)
+  const [packs, setPacks] = useState([])
+  const [inventory, setInventory] = useState([])
   const [openedPack, setOpenedPack] = useState(null)
+  const [opening, setOpening] = useState(false)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    let active = true
+    Promise.all([dashboardService.get(), shopService.inventory(), shopService.packs()])
+      .then(([dashboard, purchases, catalog]) => {
+        if (!active) return
+        setData(dashboard)
+        setUser(dashboard.user)
+        setInventory(purchases)
+        setPacks(catalog.map(packView))
+      })
+      .catch((failure) => { if (active) setError(failure.message) })
+    return () => { active = false }
+  }, [setUser])
+
+  const openPack = async (pack, purchase) => {
+    if (opening || !purchase) return
+    setOpening(true)
+    setError('')
+    try {
+      const cards = await shopService.open(purchase.id)
+      setInventory((current) => current.filter((item) => item.id !== purchase.id))
+      setOpenedPack({ ...pack, cards: cards.map(cardView) })
+    } catch (failure) {
+      setError(failure.message)
+    } finally {
+      setOpening(false)
+    }
+  }
+
+  const days = data?.weeklyAccess?.days || []
+  const week = days.map((item, index) => {
+    const day = new Date(item.date + 'T12:00:00').toLocaleDateString('it-IT', { weekday: 'short' })
+    const state = item.accessed ? (days[index + 1]?.accessed ? 'done' : 'streak') : 'todo'
+    return { day, state, line: state === 'done' ? 'full' : state === 'streak' ? 'half' : 'empty' }
+  })
+  const dailyStats = {
+    bestStreak: data?.bestStreak ?? 0,
+    dailyCredits: data?.dailyCredits ?? 0,
+    rewardedGames: data?.rewardedMatchesToday ?? 0,
+    maxRewardedGames: data?.maxRewardedMatches ?? 3,
+  }
+  const battleHistory = (data?.latestBattles || []).map(matchView)
+  const tradeHistory = (data?.latestTrades || []).map((trade) => tradeView(trade, user.id))
 
   return (
     <>
       <title>Dashboard · Wrinkle Wars</title>
       <meta name='robots' content='noindex, nofollow' />
 
-      <HeadingPage title={`Bentornato, ${user.firstName}`} />
+      <HeadingPage title={`Bentornato, ${user.firstName || user.nickname}`} />
 
       <div className={styles.content}>
 
         <Section title='Pacchetti da aprire' icon='mazzi'>
           <ul className={styles.packs}>
-            {packsToOpen.map((item) => {
-              const pack = packs.find((p) => p.id === item.id)
+            {packs.map((pack) => {
+              const purchases = inventory.filter((item) => item.packId === pack.id || item.pack === pack.code)
               return (
                 <PackToOpen
                   key={pack.id}
                   pack={pack}
-                  count={item.count}
-                  handleOpen={() => setOpenedPack(pack)}
+                  count={purchases.length}
+                  disabled={opening || !purchases.length}
+                  handleOpen={() => openPack(pack, purchases[0])}
                 />
               )
             })}
@@ -97,6 +148,7 @@ function Dashboard() {
 
       </div>
 
+      {error && <p role='alert'>{error}</p>}
       {openedPack && <OpenPackModal pack={openedPack} onClose={() => setOpenedPack(null)} />}
     </>
   )

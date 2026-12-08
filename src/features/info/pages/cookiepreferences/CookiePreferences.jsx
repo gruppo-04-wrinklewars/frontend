@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { infoService } from '../../services/infoService'
+import { useEffect, useState } from 'react'
 import { cookies } from '../../data/info'
 import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
 import Section from '../../../../shared/components/section/Section'
@@ -8,22 +9,40 @@ import ItemTile from '../../components/itemtile/ItemTile'
 import styles from './CookiePreferences.module.css'
 
 
-/**
- * Preferenze cookie: categorie con interruttore e salvataggio delle scelte.
- * Il salvataggio del consenso verrà collegato in seguito.
- */
-
-
 function CookiePreferences() {
+  const [preferences, setPreferences] = useState({ necessary: true, analytics: false, marketing: false })
+  const [error, setError] = useState('')
+  const [message, setMessage] = useState('')
+  const [loading, setLoading] = useState(false)
 
-  const [preferences, setPreferences] = useState({
-    necessary: true,
-    analytics: true,
-    marketing: true,
-  })
+  useEffect(() => {
+    infoService.cookies()
+      .then((data) => setPreferences({
+        necessary: true,
+        analytics: data.analytics,
+        marketing: data.marketing,
+      }))
+      .catch((requestError) => setError(requestError.message))
+  }, [])
 
   const togglePreference = (id) => {
+    if (id === 'necessary') return
     setPreferences((current) => ({ ...current, [id]: !current[id] }))
+  }
+
+  const save = async () => {
+    setError('')
+    setMessage('')
+    setLoading(true)
+    try {
+      const saved = await infoService.saveCookies(preferences.analytics, preferences.marketing)
+      setPreferences({ necessary: true, analytics: saved.analytics, marketing: saved.marketing })
+      setMessage('Preferenze cookie salvate.')
+    } catch (requestError) {
+      setError(requestError.message)
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -79,7 +98,7 @@ function CookiePreferences() {
                     <Switch
                       checked={preferences[cookie.id]}
                       label={cookie.title}
-                      handleChange={() => togglePreference(cookie.id)}
+                      disabled={cookie.id === 'necessary' || loading} handleChange={() => togglePreference(cookie.id)}
                     />
                   }
                 />
@@ -87,7 +106,9 @@ function CookiePreferences() {
             ))}
           </ul>
 
-          <Button title='Salva preferenze' className={styles.button} />
+          {error && <p role='alert'>{error}</p>}
+          {message && <p role='status'>{message}</p>}
+          <Button title='Salva preferenze' className={styles.button} disabled={loading} handleClick={save} />
 
         </Section>
       </div>

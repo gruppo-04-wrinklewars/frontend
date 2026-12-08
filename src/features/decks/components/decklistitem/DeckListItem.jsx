@@ -14,7 +14,7 @@ import styles from './DeckListItem.module.css'
  */
 
 
-function DeckListItem({ deck, active = false, isMenuOpen = false, handleMenu }) {
+function DeckListItem({ deck, active = false, isMenuOpen = false, handleMenu, handleEdit, handleRename, handleDelete }) {
 
   return (
     <li className={`${styles['deck-list-item']} ${active ? styles.active : ''}`}>
@@ -43,7 +43,7 @@ function DeckListItem({ deck, active = false, isMenuOpen = false, handleMenu }) 
 
       {isMenuOpen &&
         <div className={styles.menu}>
-          <DeckMenu />
+          <DeckMenu handleEdit={handleEdit} handleRename={handleRename} handleDelete={handleDelete} />
         </div>}
 
     </li>

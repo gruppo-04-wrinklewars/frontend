@@ -1,0 +1,138 @@
+.opening {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-sm);
+  color: var(--text-secondary);
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: clamp(210px, 42vh, 302px);
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, var(--border-light), transparent 68%);
+}
+
+.pack,
+.pile {
+  position: relative;
+  width: clamp(102px, 32vw, 155px);
+  aspect-ratio: 180 / 269;
+  outline-offset: 6px;
+}
+
+.pack {
+  transform: rotate(-6deg);
+  transition: transform 180ms ease-out;
+  filter: drop-shadow(var(--shadow-pack));
+}
+
+.pack:hover:not(:disabled) {
+  transform: translateY(-5px) rotate(-2deg);
+}
+
+.wrapper,
+.strip,
+.layer,
+.flip,
+.face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.wrapper {
+  clip-path: polygon(0 23%, 12% 21%, 26% 25%, 40% 22%, 55% 25%, 70% 21%, 84% 24%, 100% 21%, 100% 100%, 0 100%);
+}
+
+.strip {
+  clip-path: polygon(0 0, 100% 0, 100% 21%, 84% 24%, 70% 21%, 55% 25%, 40% 22%, 26% 25%, 12% 21%, 0 23%);
+}
+
+.pack:disabled .strip {
+  animation: tear 520ms ease-out both;
+}
+
+.pack:disabled .wrapper {
+  animation: discard 570ms 80ms ease-in both;
+}
+
+.pile {
+  perspective: 800px;
+  animation: arrive 300ms ease-out both;
+}
+
+.layer {
+  transform: translate(calc(3px * var(--depth)), calc(4px * var(--depth))) rotate(calc(1.7deg * var(--depth)));
+  filter: brightness(.86);
+}
+
+.flip {
+  transform-style: preserve-3d;
+  transition: transform 560ms cubic-bezier(.22, .61, .36, 1);
+}
+
+.face {
+  backface-visibility: hidden;
+  filter: drop-shadow(0 5px 5px rgb(75 42 17 / 25%));
+}
+
+.front {
+  transform: rotateY(180deg);
+}
+
+.flipped {
+  transform: translateY(-8px) rotateY(180deg);
+}
+
+.status {
+  margin: 0;
+  text-align: center;
+}
+
+.revealed {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.revealed li {
+  flex: 0 1 clamp(48px, 13vw, 108px);
+  animation: arrive 280ms ease-out both;
+}
+
+.revealed img {
+  width: 100%;
+  aspect-ratio: 180 / 269;
+  object-fit: contain;
+  display: block;
+}
+
+@keyframes tear {
+  35% { transform: translate(22px, -21px) rotate(21deg); }
+  to { transform: translate(135px, -65px) rotate(51deg); opacity: 0; }
+}
+
+@keyframes discard {
+  to { transform: translate(-120px, 50px) rotate(-30deg); opacity: 0; }
+}
+
+@keyframes arrive {
+  from { transform: translateY(9px) scale(.93); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening *, .opening *::before, .opening *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

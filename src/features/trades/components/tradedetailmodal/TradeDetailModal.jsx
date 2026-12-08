@@ -1,4 +1,3 @@
-import { getCardById } from '../../../../shared/data/cards'
 import Modal from '../../../../shared/components/modal/Modal'
 import Avatar from '../../../../shared/components/avatar/Avatar'
 import Icon from '../../../../shared/components/icon/Icon'
@@ -17,23 +16,13 @@ const titles =
 }
 
 
-/**
- * Dettaglio di uno scambio: giocatore, stato, scadenza, carte offerte e richieste.
- * Accetta verrà collegato alle API (lo scambio è atomico, regolamento paragrafo 8).
- * @param {object} props
- * @param {{ player: object, status: string, time?: string, offered: number[], requested: number[] }} props.trade
- * @param {'sent'|'received'} props.direction
- * @param {Function} props.onClose
- */
-
-
-function TradeDetailModal({ trade, direction, onClose }) {
+function TradeDetailModal({ trade, direction, models, busy, error, onAccept, onDecline, onClose }) {
 
   const renderCards = (ids) => (
     <ul className={styles.cards}>
-      {ids.map((id) => (
+      {ids.filter((id) => models.has(id)).map((id) => (
         <li key={id}>
-          <Card card={getCardById(id)} copies={1} className={styles.card} />
+          <Card card={models.get(id)} copies={1} className={styles.card} />
         </li>
       ))}
     </ul>
@@ -81,10 +70,11 @@ function TradeDetailModal({ trade, direction, onClose }) {
           </Section>
         </div>
 
+        {error && <p role='alert'>{error}</p>}
         <div className={styles.actions}>
-          <Button title='Annulla' variant='bordeaux' className={styles.button} handleClick={onClose} />
+          <Button title={direction === 'received' ? 'Rifiuta' : 'Annulla scambio'} variant='bordeaux' className={styles.button} disabled={busy} handleClick={onDecline} />
           {direction === 'received' &&
-            <Button title='Accetta' className={styles.button} handleClick={onClose} />}
+            <Button title='Accetta' className={styles.button} disabled={busy} handleClick={onAccept} />}
         </div>
 
       </div>

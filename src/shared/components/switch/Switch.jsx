@@ -10,12 +10,14 @@ import styles from './Switch.module.css'
  */
 
 
-function Switch({ checked, label, handleChange }) {
+function Switch({ checked, label, handleChange, disabled = false }) {
 
   return (
     <button
       className={`${styles.switch} ${checked ? styles.on : ''}`}
+      type='button'
       role='switch'
+      disabled={disabled}
       aria-checked={checked}
       aria-label={label}
       onClick={handleChange}>

@@ -1,25 +1,48 @@
 import { getAsset } from '../../../../shared/utils/getAsset'
-import { useContext } from 'react'
-import { UserContext } from '../../../../shared/context/UserContext'
-import { packs } from '../../../../shared/data/packs'
+import { useContext, useEffect, useState } from 'react'
+import { UserContext } from '../../../../shared/context/Context'
+import { shopService } from '../../services/shopService'
+import { packView } from '../../services/packView'
 import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
 import PackCard from '../../components/packcard/PackCard'
 import styles from './Shop.module.css'
 
 
-/**
- * Negozio: banner dell'offerta stagionale e pacchetti acquistabili con i crediti.
- * Il bottone è disattivato se i crediti non bastano; l'acquisto verrà collegato alle API.
- */
-
-
 function Shop() {
+  const { user, setUser } = useContext(UserContext)
+  const [packs, setPacks] = useState([])
+  const [error, setError] = useState('')
+  const [message, setMessage] = useState('')
+  const [loading, setLoading] = useState(true)
+  const [buying, setBuying] = useState(false)
 
-  const { user } = useContext(UserContext)
+  useEffect(() => {
+    shopService.packs()
+      .then((items) => setPacks(items.map(packView)))
+      .catch((requestError) => setError(requestError.message))
+      .finally(() => setLoading(false))
+  }, [])
+
+  const buy = async (pack) => {
+    if (buying) return
+    setError('')
+    setMessage('')
+    setBuying(true)
+    try {
+      const purchase = await shopService.buy(pack.id)
+      setUser({ ...user, credits: purchase.credits })
+      setMessage(`Pacchetto ${pack.name} acquistato. Lo trovi nella Dashboard.`)
+    } catch (requestError) {
+      setError(requestError.message)
+    } finally {
+      setBuying(false)
+    }
+  }
 
   const getState = (pack) => {
     if (pack.soon) return 'soon'
-    return user.credits >= pack.price ? 'available' : 'unavailable'
+    if (buying) return 'unavailable'
+    return (user?.credits || 0) >= pack.price ? 'available' : 'unavailable'
   }
 
   return (
@@ -40,9 +63,12 @@ function Shop() {
 
         <section aria-labelledby='packs-title'>
           <h2 id='packs-title' className='visually-hidden'>Pacchetti</h2>
+          {loading && <p role='status'>Caricamento pacchetti…</p>}
+          {error && <p role='alert'>{error}</p>}
+          {message && <p role='status'>{message}</p>}
           <ul className={styles.packs}>
             {packs.map((pack) => (
-              <PackCard key={pack.id} pack={pack} state={getState(pack)} />
+              <PackCard key={pack.id} pack={pack} state={getState(pack)} handleBuy={() => buy(pack)} />
             ))}
           </ul>
         </section>
