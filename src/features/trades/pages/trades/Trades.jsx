@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react'
+import { useCallback, useContext, useEffect, useState } from 'react'
 import { UserContext } from '../../../../shared/context/UserContext'
 import { battleService, gameService, tradeService } from '../../../../shared/services/api'
 import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
@@ -22,17 +22,17 @@ function Trades() {
   const [loading, setLoading] = useState(true)
   const [searching, setSearching] = useState(false)
 
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     const [tradeList, catalog] = await Promise.all([tradeService.list(0, 100), gameService.cards()])
     setTrades(tradeList)
     setCards(catalog)
-  }
+  }, [])
 
   useEffect(() => {
     loadData()
       .catch((requestError) => setError(requestError.message))
       .finally(() => setLoading(false))
-  }, [])
+  }, [loadData])
 
   const searchOpponent = async (event) => {
     event.preventDefault()
