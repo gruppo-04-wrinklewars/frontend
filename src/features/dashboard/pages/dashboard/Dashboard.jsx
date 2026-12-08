@@ -1,9 +1,7 @@
-import { useContext, useState } from 'react'
+import { useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { api } from '../../../../shared/services/api'
+import { packView, cardView, battleView, tradeView, weekView } from '../../../../shared/services/viewModels'
 import { UserContext } from '../../../../shared/context/UserContext'
-import { packs } from '../../../../shared/data/packs'
-import { battleHistory } from '../../../../shared/data/battles'
-import { tradeHistory } from '../../../../shared/data/trades'
-import { packsToOpen, week, dailyStats } from '../../data/dashboard'
 import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
 import Section from '../../../../shared/components/section/Section'
 import Icon from '../../../../shared/components/icon/Icon'
@@ -17,8 +15,29 @@ import styles from './Dashboard.module.css'
 
 function Dashboard() {
 
-  const { user } = useContext(UserContext)
+  const { user, refreshUser } = useContext(UserContext)
   const [openedPack, setOpenedPack] = useState(null)
+  const [data, setData] = useState(null)
+  const [inventory, setInventory] = useState([])
+  const [packs, setPacks] = useState([])
+  const [error, setError] = useState('')
+  const lock = useRef(false)
+  const [busy, setBusy] = useState(false)
+  const fetchData = useCallback(() => Promise.all([api('/dashboard'), api('/inventory/packs'), api('/packs')]), [])
+  const apply = useCallback(([dashboard, owned, catalog]) => { setData(dashboard); setInventory(owned.filter(p => p.status === 'UNOPENED')); setPacks(catalog.map(packView)) }, [])
+  useEffect(() => { let active = true; fetchData().then(result => { if (active) apply(result) }).catch(e => { if (active) setError(e.message) }); return () => { active = false } }, [fetchData, apply])
+  const open = async pack => {
+    const purchase = inventory.find(p => p.packId === pack.id)
+    if (!purchase || lock.current) return
+    lock.current = true; setBusy(true); setError('')
+    try { const cards = await api('/inventory/packs/' + purchase.id + '/open', 'POST'); setOpenedPack({ ...pack, cards: cards.map(cardView) }); setInventory(current => current.filter(p => p.id !== purchase.id)); apply(await fetchData()); await refreshUser() }
+    catch (error) { setError(error.message) } finally { lock.current = false; setBusy(false) }
+  }
+  const packsToOpen = packs.map(p => ({ id: p.id, count: inventory.filter(i => i.packId === p.id).length }))
+  const week = weekView(data?.weeklyAccess)
+  const dailyStats = { bestStreak: data?.bestStreak ?? '—', dailyCredits: data?.dailyCredits ?? '—', rewardedGames: data?.rewardedMatchesToday ?? '—', maxRewardedGames: data?.maxRewardedMatches ?? '—' }
+  const battleHistory = (data?.latestBattles || []).map(battleView)
+  const tradeHistory = (data?.latestTrades || []).filter(t => !['PENDING','COUNTER_OFFERED'].includes(t.status)).map(t => tradeView(t, user.id))
 
   return (
     <>
@@ -27,6 +46,7 @@ function Dashboard() {
 
       <HeadingPage title={`Bentornato, ${user.firstName}`} />
 
+      {error && <p role='alert' className='text-body-big'>{error}</p>}
       <div className={styles.content}>
 
         <Section title='Pacchetti da aprire' icon='mazzi'>
@@ -38,7 +58,8 @@ function Dashboard() {
                   key={pack.id}
                   pack={pack}
                   count={item.count}
-                  handleOpen={() => setOpenedPack(pack)}
+                  disabled={busy || item.count === 0}
+                  handleOpen={() => open(pack)}
                 />
               )
             })}

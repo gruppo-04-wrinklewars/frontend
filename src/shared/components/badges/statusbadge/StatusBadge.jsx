@@ -8,6 +8,7 @@ const icons =
   waiting: 'sospeso',
   denied: 'errato',
   expired: 'orologio',
+  cancelled: 'errato',
 }
 
 
@@ -23,7 +24,7 @@ const icons =
 function StatusBadge({ status, title }) {
 
   return (
-    <span className={`${styles['status-badge']} ${styles[status]}`}>
+    <span className={`${styles['status-badge']} ${styles[status==='cancelled'?'denied':status]}`}>
       <Icon name={icons[status]} size='xxs' />
       <span className='text-label'>{title}</span>
     </span>

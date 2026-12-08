@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
+import { UserContext } from '../../../../shared/context/UserContext'
+import { api } from '../../../../shared/services/api'
 import { cookies } from '../../data/info'
 import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
 import Section from '../../../../shared/components/section/Section'
@@ -8,21 +10,21 @@ import ItemTile from '../../components/itemtile/ItemTile'
 import styles from './CookiePreferences.module.css'
 
 
-/**
- * Preferenze cookie: categorie con interruttore e salvataggio delle scelte.
- * Il salvataggio del consenso verrà collegato in seguito.
- */
+/** Original UI component connected to live data and actions. */
 
 
 function CookiePreferences() {
 
-  const [preferences, setPreferences] = useState({
-    necessary: true,
-    analytics: true,
-    marketing: true,
-  })
+  const { user } = useContext(UserContext)
+  const [preferences, setPreferences] = useState(() => { if(user)return {necessary:true,analytics:false,marketing:false};try{const saved=JSON.parse(localStorage.getItem('ww:guest-cookies')||'{}');return {necessary:true,analytics:saved.analytics===true,marketing:saved.marketing===true}}catch{return {necessary:true,analytics:false,marketing:false}} })
+  const [busy,setBusy] = useState(false)
+  const [message,setMessage] = useState('')
+  const [error,setError] = useState('')
+  useEffect(() => { let active=true; if (user) api('/privacy/cookies').then(d => { if(active) setPreferences({ necessary:true, analytics:d.analytics, marketing:d.marketing }) }).catch(e=>{if(active)setError(e.message)}); return()=>{active=false} },[user])
+  const save = async () => { if (busy) return; setBusy(true); setError(''); setMessage(''); try { if(!user){localStorage.setItem('ww:guest-cookies',JSON.stringify({analytics:preferences.analytics,marketing:preferences.marketing}));setMessage('Preferenze salvate su questo dispositivo.');return} const d=await api('/privacy/cookies','PUT',{analytics:preferences.analytics,marketing:preferences.marketing}); setPreferences({necessary:true,analytics:d.analytics,marketing:d.marketing}); setMessage('Preferenze salvate.') } catch(e){setError(e.message)} finally{setBusy(false)} }
 
   const togglePreference = (id) => {
+    if (id === 'necessary') return
     setPreferences((current) => ({ ...current, [id]: !current[id] }))
   }
 
@@ -87,7 +89,9 @@ function CookiePreferences() {
             ))}
           </ul>
 
-          <Button title='Salva preferenze' className={styles.button} />
+          {error && <p role='alert' className='text-body-big'>{error}</p>}
+          {message && <p role='status' className='text-body-big'>{message}</p>}
+          <Button title='Salva preferenze' className={styles.button} disabled={busy} handleClick={save} />
 
         </Section>
       </div>

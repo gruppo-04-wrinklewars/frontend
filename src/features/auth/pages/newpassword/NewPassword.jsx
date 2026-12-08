@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+import { api, validatePassword } from '../../../../shared/services/api'
 import { useNavigate } from 'react-router-dom'
 import LoginInput from '../../components/logininput/LoginInput'
 import Icon from '../../../../shared/components/icon/Icon'
@@ -5,19 +7,24 @@ import Button from '../../../../shared/components/button/Button'
 import styles from './NewPassword.module.css'
 
 
-/**
- * Pagina per impostare una nuova password (si apre dal link ricevuto via mail).
- * Il salvataggio non è ancora collegato: la conferma porta all'accesso.
- */
+/** Original UI component connected to live data and actions. */
 
 
 function NewPassword() {
 
   const navigate = useNavigate()
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    navigate('/accesso')
+  const [token] = useState(() => new URLSearchParams(window.location.hash.slice(1)).get('token'))
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  useEffect(() => { if (window.location.hash) window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search) }, [])
+  const handleSubmit = async (e) => {
+    e.preventDefault(); if (busy) return
+    const form = new FormData(e.currentTarget); const password = form.get('password')
+    if (!token || !validatePassword(password) || password !== form.get('confirmPassword')) { setError(!token ? 'Link non valido o scaduto.' : 'Controlla le due password (minimo 8 caratteri, massimo 72 byte).'); return }
+    setBusy(true); setError('')
+    try { await api('/auth/reset-password', 'POST', { token, newPassword: password }); navigate('/accesso', { replace: true }) }
+    catch (error) { setError(error.message) } finally { setBusy(false) }
   }
 
   return (
@@ -36,7 +43,8 @@ function NewPassword() {
       <form className={styles.form} onSubmit={handleSubmit}>
         <LoginInput type='password' id='password' name='password' placeholder='Password' autoComplete='new-password' />
         <LoginInput type='password' id='confirm-password' name='confirmPassword' placeholder='Conferma Password' autoComplete='new-password' />
-        <Button title='Conferma' variant='bordeaux' type='submit' className={styles.button} />
+        {error && <p role='alert' className='text-body-big'>{error}</p>}
+        <Button disabled={busy} title='Conferma' variant='bordeaux' type='submit' className={styles.button} />
       </form>
     </>
   )

@@ -1,5 +1,4 @@
-import { getCardById } from '../../../../shared/data/cards'
-import { offerSlots, requestSlots } from '../../data/duplicates'
+import { useState } from 'react'
 import Modal from '../../../../shared/components/modal/Modal'
 import Tile from '../../../../shared/components/tile/Tile'
 import Icon from '../../../../shared/components/icon/Icon'
@@ -11,26 +10,25 @@ import Button from '../../../../shared/components/button/Button'
 import styles from './NewTradeModal.module.css'
 
 
-/**
- * Nuova proposta di scambio: avversario (con verifica del nickname),
- * carte da offrire e da chiedere.
- * Verifica, ricerca, quantità e invio verranno collegati in seguito.
- * @param {object} props
- * @param {string} props.opponent nickname dell'avversario
- * @param {Function} props.onClose
- */
+/** Original UI component connected to live data and actions. */
 
 
-function NewTradeModal({ opponent, onClose }) {
+function NewTradeModal({ opponent, offerSlots, requestSlots, onClose, onSend, busy, error }) {
+  const [offered,setOffered]=useState(null)
+  const [requested,setRequested]=useState(null)
+  const [offerSearch,setOfferSearch]=useState('')
+  const [requestSearch,setRequestSearch]=useState('')
 
-  const renderSlots = (slots) => (
+  const renderSlots = (slots, selection, select, search) => (
     <ul className={styles.cards}>
-      {slots.map((slot) => (
+      {slots.filter(slot => (slot.card.name+' '+slot.card.nickname).toLowerCase().includes(search.toLowerCase())).map((slot) => (
         <li key={slot.id}>
           <CardSlot
-            card={getCardById(slot.id)}
-            value={slot.count}
-            selected={slot.count > 0}
+            card={slot.card}
+            value={selection===slot.id?1:0}
+            selected={selection===slot.id}
+            handlePlus={()=>select(slot.id)}
+            handleMinus={()=>{if(selection===slot.id)select(null)}}
             className={styles.slot}
           />
         </li>
@@ -40,11 +38,11 @@ function NewTradeModal({ opponent, onClose }) {
 
   return (
     <Modal title='Nuovo scambio' onClose={onClose} className={styles.modal}>
-      <form className={styles.content} onSubmit={(e) => { e.preventDefault(); onClose() }}>
+      <form className={styles.content} onSubmit={e=>{e.preventDefault();if(!busy&&offered!==null&&requested!==null)onSend(offered,requested)}}>
 
         <div className={styles.user}>
           <label htmlFor='trade-opponent' className={`text-h4 ${styles.label}`}>Avversario:</label>
-          <TextInput id='trade-opponent' name='opponent' defaultValue={opponent} className={styles.input} />
+          <TextInput id='trade-opponent' name='opponent' value={opponent.nickname} readOnly className={styles.input} />
           <Tile tone='success' className={styles.found}>
             <Icon name='corretto' size='sm' />
             <span className='text-body-semi-bold' role='status'>Giocatore trovato</span>
@@ -53,19 +51,21 @@ function NewTradeModal({ opponent, onClose }) {
 
         <div className={styles.trade}>
           <Section title='Offri' icon='collezione' className={styles.side}>
-            <Searchbar placeholder='Cerca tra le tue carte...' />
-            {renderSlots(offerSlots)}
+            <Searchbar placeholder='Cerca tra le tue carte...' value={offerSearch} onChange={e=>setOfferSearch(e.target.value)} />
+            {renderSlots(offerSlots,offered,setOffered,offerSearch)}
           </Section>
           <Icon name='scambi' size='xxl' />
           <Section title='Chiedi' icon='collezione' className={styles.side}>
-            <Searchbar placeholder={`Cerca tra le carte di ${opponent}...`} />
-            {renderSlots(requestSlots)}
+            <Searchbar placeholder={`Cerca tra le carte di ${opponent.nickname}...`} value={requestSearch} onChange={e=>setRequestSearch(e.target.value)} />
+            {renderSlots(requestSlots,requested,setRequested,requestSearch)}
           </Section>
         </div>
 
+        {error && <p role='alert' className='text-body-big'>{error}</p>}
+        <p className='text-body-big'>Seleziona una carta da offrire e una da ricevere.</p>
         <div className={styles.actions}>
           <Button title='Annulla' variant='bordeaux' size='medium' className={styles.button} handleClick={onClose} />
-          <Button title='Invia proposta' size='medium' type='submit' className={styles.button} />
+          <Button disabled={busy||offered===null||requested===null} title='Invia proposta' size='medium' type='submit' className={styles.button} />
         </div>
 
       </form>

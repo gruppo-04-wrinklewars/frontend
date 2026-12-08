@@ -1,3 +1,6 @@
+import { useContext,useEffect,useState } from 'react'
+import { UserContext } from '../../../../shared/context/UserContext'
+import { api } from '../../../../shared/services/api'
 import { getAsset } from '../../../../shared/utils/getAsset'
 import { contactReasons } from '../../data/info'
 import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
@@ -9,13 +12,18 @@ import Dropdown from '../../../../shared/components/inputs/dropdown/Dropdown'
 import styles from './Contact.module.css'
 
 
-/**
- * Contatti: modulo per scrivere al team e indirizzo del supporto di gioco.
- * L'invio del modulo verrà collegato in seguito.
- */
+/** Original UI component connected to live data and actions. */
 
 
 function Contact() {
+  const {user}=useContext(UserContext)
+  const [tickets,setTickets]=useState([])
+  const [replies,setReplies]=useState({})
+  const [busy,setBusy] = useState(false)
+  const [message,setMessage] = useState('')
+  const [error,setError] = useState('')
+  useEffect(()=>{let active=true;if(user?.id)api('/support/messages').then(items=>{if(active)setTickets(items)}).catch(e=>{if(active)setError(e.message)});return()=>{active=false}},[user?.id])
+  const send = async e => { e.preventDefault(); if (busy) return; const form=e.currentTarget; const f=new FormData(form); setBusy(true); setError(''); setMessage(''); try { await api('/support/messages','POST',{type:'CONTACT',name:f.get('name'),email:f.get('email'),subject:f.get('reason'),message:f.get('message')}); setMessage('Messaggio inviato.'); form.reset();if(user) setTickets(await api('/support/messages')) } catch(e) { setError(e.message) } finally {setBusy(false)} }
 
   return (
     <>
@@ -56,7 +64,7 @@ function Contact() {
             Hai una domanda, un problema o un suggerimento su Wrinkle Wars? Compila il modulo
             qui sotto e il nostro team ti risponderà al più presto.
           </p>
-          <form className={styles.form} onSubmit={(e) => e.preventDefault()}>
+          <form className={styles.form} onSubmit={send}>
             <div className={styles.field}>
               <label htmlFor='contact-name' className={`text-h5 ${styles.label}`}>Nome</label>
               <TextInput id='contact-name' name='name' placeholder='Il tuo nome' />
@@ -73,10 +81,13 @@ function Contact() {
               <label htmlFor='contact-message' className={`text-h5 ${styles.label}`}>Messaggio</label>
               <TextInput id='contact-message' name='message' type='textarea' placeholder='Scrivi qui il tuo messaggio' />
             </div>
-            <Button title='Invia messaggio' icon='aeroplanino' type='submit' className={styles.button} />
+            {error && <p role='alert' className='text-body-big'>{error}</p>}
+            {message && <p role='status' className='text-body-big'>{message}</p>}
+            <Button disabled={busy} title='Invia messaggio' icon='aeroplanino' type='submit' className={styles.button} />
           </form>
         </Section>
 
+        {user&&<Section title='Le tue richieste' icon='lettera' className={styles.section}>{tickets.map(t=><article key={t.id}><h3 className='text-h4'>{t.subject}</h3><p className='text-body-big'>{t.message}</p><p className='text-stat'>{t.status}</p><Button title='Mostra risposte' size='small' handleClick={async()=>{try{const result=await api('/support/messages/'+t.id+'/replies');setReplies(current=>({...current,[t.id]:result}))}catch(e){setError(e.message)}}}/>{replies[t.id]&&<ul>{replies[t.id].map(r=><li key={r.id} className='text-body-big'>{r.text}</li>)}{!replies[t.id].length&&<li>Nessuna risposta.</li>}</ul>}</article>)}</Section>}
         <Section title='Supporto di gioco' icon='telefono' className={styles.section}>
           <p className='text-body-big'>
             Problemi con una partita, uno scambio o il tuo account? Il nostro team di supporto

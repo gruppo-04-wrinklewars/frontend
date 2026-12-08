@@ -1,3 +1,7 @@
+import { useContext, useState } from 'react'
+import { useLocation } from 'react-router-dom'
+import { UserContext } from '../../../../shared/context/UserContext'
+import { api, returnPath } from '../../../../shared/services/api'
 import { Link, useNavigate } from 'react-router-dom'
 import Tab from '../../components/tab/Tab'
 import LoginInput from '../../components/logininput/LoginInput'
@@ -6,19 +10,23 @@ import Button from '../../../../shared/components/button/Button'
 import styles from './Login.module.css'
 
 
-/**
- * Pagina di accesso.
- * L'autenticazione non è ancora collegata: l'invio porta alla Dashboard, come nel prototipo.
- */
+/** Original UI component connected to live data and actions. */
 
 
 function Login() {
 
   const navigate = useNavigate()
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    navigate('/dashboard')
+  const { setUser } = useContext(UserContext)
+  const location = useLocation()
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const handleSubmit = async (e) => {
+    e.preventDefault(); if (busy) return
+    const form = new FormData(e.currentTarget)
+    setBusy(true); setError('')
+    try { const user = await api('/auth/login', 'POST', { email: form.get('email'), password: form.get('password'), rememberMe: form.get('remember') === 'on' }); setUser(user); const destination = user.staffSetupRequired ? '/backoffice' : await api('/backoffice/me').then(() => '/backoffice', () => returnPath(location.state?.from)); navigate(destination, { replace: true }) }
+    catch (error) { setError(error.message) } finally { setBusy(false) }
   }
 
   return (
@@ -41,7 +49,8 @@ function Login() {
           </Link>
         </div>
 
-        <Button title='Accedi' variant='bordeaux' type='submit' className={styles.button} />
+        {error && <p role='alert' className='text-body-big'>{error}</p>}
+        <Button disabled={busy} title='Accedi' variant='bordeaux' type='submit' className={styles.button} />
 
       </form>
     </>

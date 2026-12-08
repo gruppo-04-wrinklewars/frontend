@@ -1,3 +1,4 @@
+import Button from '../../../../shared/components/button/Button'
 import UserInfo from '../../../../shared/components/userinfo/UserInfo'
 import Icon from '../../../../shared/components/icon/Icon'
 import ModeBadge from '../../../../shared/components/badges/modebadge/ModeBadge'
@@ -23,21 +24,18 @@ const titles =
  */
 
 
-function BattleTile({ battle, direction, handleClick }) {
+function BattleTile({ battle, direction, handleClick, handleCancel, busy }) {
 
-  if (direction === 'received') {
+  if (direction === 'received' || battle.originalStatus === 'IN_PROGRESS') {
     return (
       <li>
         <button
           className={styles['battle-tile']}
           onClick={handleClick}
-          aria-label={`Sfida di ${battle.player.nickname}, modalità ${battle.mode}: rispondi`}>
+          aria-label={battle.originalStatus==='IN_PROGRESS'?`Visualizza partita con ${battle.player.nickname}`:`Sfida di ${battle.player.nickname}, modalità ${battle.mode}: rispondi`}>
           <UserInfo player={battle.player} date={battle.date} />
           <ModeBadge mode={battle.mode} highlight />
-          <span className={styles.actions}>
-            <Icon name='corretto' size='lg' />
-            <Icon name='errato' size='lg' />
-          </span>
+          <span className={styles.actions}>{battle.originalStatus==='IN_PROGRESS'?<Icon name='naviga' size='lg' />:<><Icon name='corretto' size='lg' /><Icon name='errato' size='lg' /></>}</span>
         </button>
       </li>
     )
@@ -48,6 +46,7 @@ function BattleTile({ battle, direction, handleClick }) {
       <UserInfo player={battle.player} date={battle.date} />
       <ModeBadge mode={battle.mode} highlight />
       <StatusBadge status={battle.status} title={titles[battle.status]} />
+      {battle.originalStatus==='PENDING' && <Button title='Annulla' variant='bordeaux' size='small' disabled={busy} handleClick={handleCancel} />}
     </li>
   )
 }

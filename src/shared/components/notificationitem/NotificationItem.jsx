@@ -18,10 +18,10 @@ const icons =
  */
 
 
-function NotificationItem({ notification }) {
+function NotificationItem({ notification, onToggle }) {
 
   return (
-    <li className={`${styles['notification-item']} ${notification.read ? '' : styles.unread}`}>
+    <li tabIndex={0} role='button' aria-label={notification.title+(notification.read?' (segna non letta)':' (segna letta)')} onClick={()=>onToggle(notification)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onToggle(notification)}}} className={`${styles['notification-item']} ${notification.read ? '' : styles.unread}`}>
       <Icon name={icons[notification.type]} size='lg' />
       <div className={styles.text}>
         <span className={`${notification.read ? 'text-body-big' : 'text-h6'} ${styles.title}`}>

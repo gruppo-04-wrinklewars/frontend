@@ -1,4 +1,3 @@
-import { getCardById } from '../../../../shared/data/cards'
 import Modal from '../../../../shared/components/modal/Modal'
 import Avatar from '../../../../shared/components/avatar/Avatar'
 import Icon from '../../../../shared/components/icon/Icon'
@@ -14,26 +13,21 @@ const titles =
   waiting: 'IN ATTESA',
   accepted: 'ACCETTATO',
   denied: 'RIFIUTATO',
+  expired: 'SCADUTO',
+  cancelled: 'ANNULLATO',
 }
 
 
-/**
- * Dettaglio di uno scambio: giocatore, stato, scadenza, carte offerte e richieste.
- * Accetta verrà collegato alle API (lo scambio è atomico, regolamento paragrafo 8).
- * @param {object} props
- * @param {{ player: object, status: string, time?: string, offered: number[], requested: number[] }} props.trade
- * @param {'sent'|'received'} props.direction
- * @param {Function} props.onClose
- */
+/** Original UI component connected to live data and actions. */
 
 
-function TradeDetailModal({ trade, direction, onClose }) {
+function TradeDetailModal({ trade, direction, onClose, onAction, busy, error }) {
 
-  const renderCards = (ids) => (
+  const renderCards = (cards) => (
     <ul className={styles.cards}>
-      {ids.map((id) => (
-        <li key={id}>
-          <Card card={getCardById(id)} copies={1} className={styles.card} />
+      {cards.map((card) => (
+        <li key={card.id}>
+          <Card card={card} copies={1} className={styles.card} />
         </li>
       ))}
     </ul>
@@ -72,19 +66,20 @@ function TradeDetailModal({ trade, direction, onClose }) {
         </div>
 
         <div className={styles.trade}>
-          <Section title='Carte offerte' icon='collezione' className={styles.side}>
+          <Section title='Carte che offri' icon='collezione' className={styles.side}>
             {renderCards(trade.offered)}
           </Section>
           <Icon name='scambi' size='xxl' />
-          <Section title='Carte richieste' icon='collezione' className={styles.side}>
+          <Section title='Carte che ricevi' icon='collezione' className={styles.side}>
             {renderCards(trade.requested)}
           </Section>
         </div>
 
+        {error && <p role='alert' className='text-body-big'>{error}</p>}
         <div className={styles.actions}>
-          <Button title='Annulla' variant='bordeaux' className={styles.button} handleClick={onClose} />
-          {direction === 'received' &&
-            <Button title='Accetta' className={styles.button} handleClick={onClose} />}
+          <Button title='Chiudi' variant='bordeaux' className={styles.button} handleClick={onClose} />
+          {trade.status==='waiting' && direction==='sent' && <Button title='Annulla proposta' variant='red' disabled={busy} className={styles.button} handleClick={()=>onAction('cancel')} />}
+          {trade.status==='waiting' && direction==='received' && <><Button title='Rifiuta' variant='red' disabled={busy} className={styles.button} handleClick={()=>onAction('reject')} /><Button title='Accetta' disabled={busy} className={styles.button} handleClick={()=>onAction('accept')} /></>}
         </div>
 
       </div>

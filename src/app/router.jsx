@@ -10,6 +10,8 @@ import RecoverPassword from '../features/auth/pages/recoverpassword/RecoverPassw
 import NewPassword from '../features/auth/pages/newpassword/NewPassword'
 import Dashboard from '../features/dashboard/pages/dashboard/Dashboard'
 import Battle from '../features/battle/pages/battle/Battle'
+import Backoffice from '../features/backoffice/pages/backoffice/Backoffice'
+import Partita from '../features/battle/pages/partita/Partita'
 import Decks from '../features/decks/pages/decks/Decks'
 import Collection from '../features/collection/pages/collection/Collection'
 import Trades from '../features/trades/pages/trades/Trades'
@@ -25,6 +27,7 @@ import NotFound from '../shared/pages/notfound/NotFound'
 
 
 export const router = createBrowserRouter([
+  { path: '/backoffice', element: <Backoffice /> },
   {
     path: '/',
     element: <Landing />
@@ -61,6 +64,7 @@ export const router = createBrowserRouter([
         path: 'battaglia',
         element: <Battle/>
       },
+      {path:'partita/:id',element:<Partita />},
       {
         path: 'mazzi',
         element: <Decks/>

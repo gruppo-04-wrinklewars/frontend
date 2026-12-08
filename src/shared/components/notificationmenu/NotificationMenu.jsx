@@ -1,3 +1,4 @@
+import Button from '../button/Button'
 import NotificationItem from '../notificationitem/NotificationItem'
 import styles from './NotificationMenu.module.css'
 
@@ -10,13 +11,14 @@ import styles from './NotificationMenu.module.css'
  */
 
 
-function NotificationMenu({ notifications }) {
+function NotificationMenu({ notifications, onToggle, onReadAll }) {
 
   return (
     <div id='notification-menu' className={styles['notification-menu']}>
+      <Button title='Segna tutte come lette' size='small' disabled={!notifications.some(n=>!n.read)} handleClick={onReadAll} />
       <ul className={styles.items} aria-label='Ultime notifiche'>
         {notifications.map((notification) => (
-          <NotificationItem key={notification.id} notification={notification} />
+          <NotificationItem key={notification.id} notification={notification} onToggle={onToggle} />
         ))}
       </ul>
     </div>

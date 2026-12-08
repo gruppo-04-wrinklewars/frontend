@@ -12,15 +12,15 @@ import styles from './PackToOpen.module.css'
  */
 
 
-function PackToOpen({ pack, count, handleOpen }) {
+function PackToOpen({ pack, count, handleOpen, disabled = false }) {
 
   return (
     <li className={styles.pack}>
-      <button className={styles.art} onClick={handleOpen} aria-label={`Apri un pacchetto ${pack.name}`}>
+      <button className={styles.art} onClick={handleOpen} disabled={disabled} aria-label={`Apri un pacchetto ${pack.name}`}>
         <img className={styles.image} src={pack.image} alt='' />
         <Counter count={count} available={count > 0} className={styles.counter} />
       </button>
-      <Button title='Apri' size='small' className={styles.button} handleClick={handleOpen} />
+      <Button disabled={disabled} title='Apri' size='small' className={styles.button} handleClick={handleOpen} />
     </li>
   )
 }
