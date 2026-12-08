@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { dashboardService, shopService } from '../../../../shared/services/api'
+import { dashboardService, shopService, getApiUrl } from '../../../../shared/services/api'
 import { getAsset } from '../../../../shared/utils/getAsset'
 import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
 import Section from '../../../../shared/components/section/Section'
@@ -57,7 +57,7 @@ function Dashboard() {
             <ul className={styles.packs}>
               {inventory.map((pack) => (
                 <li key={pack.id}>
-                  <img src={pack.imageUrl || getAsset(packImages[pack.pack] || 'packs/ricordi.png')} alt='' width='100' />
+                  <img src={pack.imageUrl ? getApiUrl(pack.imageUrl) : getAsset(packImages[pack.pack] || 'packs/ricordi.png')} alt='' width='100' />
                   <span>{pack.displayName || packNames[pack.pack] || pack.pack}</span>
                   <Button title='Apri pacchetto' size='medium' handleClick={() => openPack(pack)} />
                 </li>
