@@ -1,87 +1,110 @@
-import { useState } from 'react'
-import { getCardById } from '../../../../shared/data/cards'
-import { ownedCards, filters } from '../../data/collection'
+import { useEffect, useMemo, useState } from 'react'
+import { gameService } from '../../../../shared/services/api'
+import { getAsset } from '../../../../shared/utils/getAsset'
 import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
 import Searchbar from '../../../../shared/components/inputs/searchbar/Searchbar'
-import Dropdown from '../../../../shared/components/inputs/dropdown/Dropdown'
-import FilterChip from '../../../../shared/components/filterchip/FilterChip'
 import Card from '../../../../shared/components/cards/card/Card'
 import CardDetailModal from '../../components/carddetailmodal/CardDetailModal'
 import styles from './Collection.module.css'
 
-
-/**
- * Collezione: carte possedute in griglia, con filtri e dettaglio della carta.
- * Ricerca, filtri e ordinamento verranno collegati in seguito.
- */
-
+const factionNames = { WISE: 'Saggi', GRUMBLERS: 'Brontoloni', NOSTALGIC: 'Nostalgici', FORGETFUL: 'Smemorati' }
+const rarityNames = { PORCELAIN: 'porcellana', SILVER: 'argento', GOLD: 'oro', DIAMOND: 'diamante' }
 
 function Collection() {
-
-  const [favorites, setFavorites] = useState(
-    ownedCards.filter((item) => item.favorite).map((item) => item.id)
-  )
+  const [cards, setCards] = useState([])
+  const [search, setSearch] = useState('')
+  const [faction, setFaction] = useState('')
+  const [rarity, setRarity] = useState('')
   const [onlyFavorites, setOnlyFavorites] = useState(false)
+  const [favorites, setFavorites] = useState([])
   const [openedCard, setOpenedCard] = useState(null)
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(true)
 
-  const toggleFavorite = (id) => {
-    setFavorites((current) => current.includes(id)
-      ? current.filter((favoriteId) => favoriteId !== id)
-      : [...current, id])
-  }
+  useEffect(() => {
+    Promise.all([gameService.cards(), gameService.collection()])
+      .then(([catalog, collection]) => {
+        const cardMap = new Map(catalog.map((card) => [card.id, card]))
+        const owned = collection.map((item) => {
+          const card = cardMap.get(item.cardId)
+          if (!card) return null
+          return {
+            ...card,
+            id: card.id,
+            nickname: card.nickname || card.description || '',
+            faction: factionNames[card.faction] || card.faction,
+            rarity: rarityNames[card.rarity] || card.rarity,
+            image: card.imageUrl || getAsset('cards/retro.png'),
+            copies: item.quantity,
+          }
+        }).filter(Boolean)
+        setCards(owned)
+      })
+      .catch((requestError) => setError(requestError.message))
+      .finally(() => setLoading(false))
+  }, [])
+
+  const visibleCards = useMemo(() => cards
+    .filter((card) => card.name.toLowerCase().includes(search.toLowerCase())
+      || card.nickname.toLowerCase().includes(search.toLowerCase()))
+    .filter((card) => !faction || card.faction === faction)
+    .filter((card) => !rarity || card.rarity === rarity)
+    .filter((card) => !onlyFavorites || favorites.includes(card.id)), [cards, search, faction, rarity, onlyFavorites, favorites])
+
+  const toggleFavorite = (id) => setFavorites((current) => current.includes(id)
+    ? current.filter((value) => value !== id)
+    : [...current, id])
 
   return (
     <>
       <title>Collezione · Wrinkle Wars</title>
       <meta name='robots' content='noindex, nofollow' />
-
       <HeadingPage title='La tua collezione' />
-
       <div className={styles.content}>
-
-        <form className={styles.filters} onSubmit={(e) => e.preventDefault()} aria-label='Filtri della collezione'>
-          <Searchbar placeholder='Cerca carta...' className={styles.search} />
-          <Dropdown label='Tipo carta:' name='type' options={filters.type} />
-          <Dropdown label='Fazione :' name='faction' options={filters.faction} />
-          <Dropdown label='Rarità:' name='rarity' options={filters.rarity} />
-          <Dropdown label='Ordina per:' name='sort' options={filters.sort} />
-          <FilterChip
-            title='Preferiti'
-            active={onlyFavorites}
-            handleClick={() => setOnlyFavorites(prev => !prev)}
-          />
-        </form>
-
-        <ul className={styles.cards} aria-label='Carte possedute'>
-          {ownedCards.map((item) => {
-            const card = getCardById(item.id)
-            return (
+        <div className={styles.filters}>
+          <Searchbar placeholder='Cerca carta...' className={styles.search} value={search} handleChange={setSearch} />
+          <select value={faction} onChange={(event) => setFaction(event.target.value)} aria-label='Filtra per fazione'>
+            <option value=''>Tutte le fazioni</option>
+            {['Saggi', 'Brontoloni', 'Nostalgici', 'Smemorati'].map((value) => <option key={value}>{value}</option>)}
+          </select>
+          <select value={rarity} onChange={(event) => setRarity(event.target.value)} aria-label='Filtra per rarità'>
+            <option value=''>Tutte le rarità</option>
+            {['porcellana', 'argento', 'oro', 'diamante'].map((value) => <option key={value}>{value}</option>)}
+          </select>
+          <button type='button' onClick={() => setOnlyFavorites((value) => !value)} aria-pressed={onlyFavorites}>
+            {onlyFavorites ? 'Mostra tutte' : 'Preferiti'}
+          </button>
+          <span>{cards.length} carte possedute · {visibleCards.length} visualizzate</span>
+        </div>
+        {loading ? <p>Caricamento collezione...</p> : (
+          <ul className={styles.cards} aria-label='Carte possedute'>
+            {visibleCards.map((card) => (
               <li key={card.id}>
                 <Card
                   card={card}
-                  copies={item.copies}
+                  copies={card.copies}
                   favorite={favorites.includes(card.id)}
                   className={styles.card}
-                  handleClick={() => setOpenedCard(item)}
+                  handleClick={() => setOpenedCard(card)}
                   handleFavorite={() => toggleFavorite(card.id)}
                 />
               </li>
-            )
-          })}
-        </ul>
-
+            ))}
+            {!visibleCards.length && <li>Nessuna carta corrisponde ai filtri selezionati.</li>}
+          </ul>
+        )}
       </div>
-
-      {openedCard &&
+      {openedCard && (
         <CardDetailModal
-          card={getCardById(openedCard.id)}
+          card={openedCard}
           copies={openedCard.copies}
           favorite={favorites.includes(openedCard.id)}
           handleFavorite={() => toggleFavorite(openedCard.id)}
           onClose={() => setOpenedCard(null)}
-        />}
+        />
+      )}
+      {error && <p role='alert'>{error}</p>}
     </>
   )
 }
-
 export default Collection
