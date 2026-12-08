@@ -19,7 +19,8 @@ function Contact() {
     event.preventDefault()
     setError('')
     setMessage('')
-    const form = new FormData(event.currentTarget)
+    const formElement = event.currentTarget
+    const form = new FormData(formElement)
     setLoading(true)
     try {
       await infoService.sendSupport({
@@ -30,7 +31,7 @@ function Contact() {
         message: form.get('message'),
       })
       setMessage('Messaggio inviato. Il team prenderà in carico la richiesta.')
-      event.currentTarget.reset()
+      formElement.reset()
     } catch (requestError) {
       setError(requestError.message)
     } finally {
