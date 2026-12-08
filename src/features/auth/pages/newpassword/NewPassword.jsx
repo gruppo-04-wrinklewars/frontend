@@ -1,30 +1,46 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import LoginInput from '../../components/logininput/LoginInput'
 import Icon from '../../../../shared/components/icon/Icon'
 import Button from '../../../../shared/components/button/Button'
+import { authService } from '../../../../shared/services/api'
 import styles from './NewPassword.module.css'
 
-
-/**
- * Pagina per impostare una nuova password (si apre dal link ricevuto via mail).
- * Il salvataggio non è ancora collegato: la conferma porta all'accesso.
- */
-
-
 function NewPassword() {
-
   const navigate = useNavigate()
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    navigate('/accesso')
+  const handleSubmit = async (event) => {
+    event.preventDefault()
+    setError('')
+    const form = new FormData(event.currentTarget)
+    const password = form.get('password')
+    if (password !== form.get('confirmPassword')) {
+      setError('Le password non coincidono.')
+      return
+    }
+    const token = new URLSearchParams(window.location.hash.slice(1)).get('token')
+    if (!token) {
+      setError('Il link di recupero non è valido o è scaduto.')
+      return
+    }
+    window.history.replaceState(null, '', window.location.pathname)
+    setLoading(true)
+    try {
+      await authService.resetPassword(token, password)
+      navigate('/accesso')
+    } catch (requestError) {
+      setError(requestError.message)
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
     <>
       <title>Nuova password · Wrinkle Wars</title>
       <meta name='robots' content='noindex, nofollow' />
-
       <div className={styles.header}>
         <Icon name='lucchetto' className={styles.lock} />
         <div className={styles.text}>
@@ -32,14 +48,13 @@ function NewPassword() {
           <p className={`text-stat ${styles.subtitle}`}>Inserisci una nuova password e conferma</p>
         </div>
       </div>
-
       <form className={styles.form} onSubmit={handleSubmit}>
         <LoginInput type='password' id='password' name='password' placeholder='Password' autoComplete='new-password' />
         <LoginInput type='password' id='confirm-password' name='confirmPassword' placeholder='Conferma Password' autoComplete='new-password' />
-        <Button title='Conferma' variant='bordeaux' type='submit' className={styles.button} />
+        {error && <p role='alert'>{error}</p>}
+        <Button title={loading ? 'Salvataggio...' : 'Conferma'} variant='bordeaux' type='submit' className={styles.button} />
       </form>
     </>
   )
 }
-
 export default NewPassword
