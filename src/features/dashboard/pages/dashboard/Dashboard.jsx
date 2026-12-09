@@ -140,7 +140,7 @@ function Dashboard() {
         </Section>
 
         <Section title='Ultimi scambi' icon='scambi'>
-          <ul className={styles.list}>
+          <ul className={`${styles.list} ${styles.trades}`}>
             {tradeHistory.map((trade) => (
               <ResumeTrade key={trade.id} trade={trade} />
             ))}

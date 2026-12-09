@@ -1,7 +1,7 @@
 import { getAsset } from '../../../../shared/utils/getAsset'
 import FeedbackNotice from '../../../../shared/components/feedbacknotice/FeedbackNotice'
 import { useNavigate } from 'react-router-dom'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { infoService } from '../../services/infoService'
 import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
 import Section from '../../../../shared/components/section/Section'
@@ -25,6 +25,7 @@ function Faq() {
   const [loading, setLoading] = useState(true)
   const [query, setQuery] = useState('')
   const [filters, setFilters] = useState(['', '', ''])
+  const faqList = useRef(null)
 
   useEffect(() => {
     infoService.publications()
@@ -32,6 +33,10 @@ function Faq() {
       .catch((failure) => setError(failure.message))
       .finally(() => setLoading(false))
   }, [])
+
+  useEffect(() => {
+    if (faqList.current) faqList.current.scrollTop = 0
+  }, [query, filters])
 
   const visible = filterFaqs(faqs, query, filters)
   const changeFilter = (level, value) => setFilters(current => current.map((item, index) => index < level ? item : index === level ? value : ''))
@@ -92,7 +97,8 @@ function Faq() {
             </div>
           </div>
           {!loading && !error && !visible.length && <p className='text-body-big'>Nessuna domanda corrisponde ai filtri selezionati.</p>}
-          <ul className={styles.faqs}>
+          <ul className={styles.faqs} ref={faqList} tabIndex={visible.length ? 0 : undefined}
+            aria-label='Domande frequenti filtrate'>
             {visible.map((faq, index) => (
               <FaqItem key={faq.id} question={faq.title} answer={faq.content} defaultOpen={index === 0} />
             ))}

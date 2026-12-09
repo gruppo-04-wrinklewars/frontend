@@ -72,7 +72,7 @@ function Navbar({ isMenuOpen, handleMenu }) {
       if (item.challengeId || item.tradeId) {
         setShowNotifications(false)
         const matchReady = ['CHALLENGE_ACCEPTED', 'BATTLE_COMPLETED'].includes(item.type)
-        navigate(item.tradeId ? '/scambi' : matchReady ? `/partita/${item.challengeId}` : '/battaglia')
+        navigate(item.tradeId ? '/scambi' : matchReady ? `/arena/${item.challengeId}` : '/battaglia')
       }
     } catch (requestError) {
       setError(requestError.message)

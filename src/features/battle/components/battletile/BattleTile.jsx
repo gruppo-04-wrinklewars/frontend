@@ -56,7 +56,7 @@ function BattleTile({ battle, direction, handleClick }) {
   return handleClick ? (
     <li>
       <button type='button' className={styles['battle-tile']} onClick={handleClick}
-        aria-label={battle.apiStatus === 'PENDING' ? 'Annulla la sfida' : 'Visualizza partita'}>
+        aria-label={battle.apiStatus === 'PENDING' ? 'Annulla la sfida' : 'Apri l’Arena'}>
         {status}
       </button>
     </li>

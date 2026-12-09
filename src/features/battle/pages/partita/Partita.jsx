@@ -202,8 +202,8 @@ function Partita({ id }) {
 
   return (
     <>
-      <title>Partita · Wrinkle Wars</title>
-      <HeadingPage title='Arena Rissa' />
+      <title>Arena · Wrinkle Wars</title>
+      <HeadingPage title='Arena' />
       <div className={styles.content}>
         <div className={styles.arena} ref={arena}>
           <img className={styles.background} src={getAsset('backgrounds/arena-rissa.png')} alt='' />

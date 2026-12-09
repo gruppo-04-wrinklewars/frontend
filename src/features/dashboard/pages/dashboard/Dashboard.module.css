@@ -109,6 +109,11 @@
  gap: var(--space-xs);
 }
 
+.trades > li
+{
+ background-color: var(--bg-light);
+}
+
 
 
 

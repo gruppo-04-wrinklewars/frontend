@@ -121,7 +121,7 @@ function Battle() {
       const updated = await battleService[action](battle.id, deckId)
       setChallenges((items) => items.map((item) => item.id === updated.id ? updated : item))
       setOpenedBattle(null)
-      if (action === 'accept') navigate('/partita/' + updated.id)
+      if (action === 'accept') navigate('/arena/' + updated.id)
     } catch (failure) {
       setError(failure.message)
     } finally {
@@ -131,7 +131,7 @@ function Battle() {
 
   const openBattle = (battle, direction) => {
     if (['IN_PROGRESS', 'ACCEPTED'].includes(battle.apiStatus)) {
-      navigate('/partita/' + battle.id)
+      navigate('/arena/' + battle.id)
     } else if (battle.apiStatus === 'PENDING' && direction === 'received') {
       setError('')
       setOpenedBattle(battle)
