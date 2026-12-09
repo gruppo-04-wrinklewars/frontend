@@ -1,4 +1,4 @@
-import { createBrowserRouter, useParams } from 'react-router-dom'
+import { createBrowserRouter, Navigate, useLocation, useParams } from 'react-router-dom'
 
 import AppLayout from '../shared/layouts/applayout/AppLayout'
 import AuthLayout from '../shared/layouts/authlayout/AuthLayout'
@@ -26,9 +26,15 @@ import NotFound from '../shared/pages/notfound/NotFound'
 import Backoffice from '../features/backoffice/pages/backoffice/Backoffice'
 
 
-function PartitaRoute() {
+function ArenaRoute() {
   const { id } = useParams()
   return <Partita key={id} id={id} />
+}
+
+function LegacyPartitaRoute() {
+  const { id } = useParams()
+  const { search, hash } = useLocation()
+  return <Navigate to={`/arena/${encodeURIComponent(id)}${search}${hash}`} replace />
 }
 
 export const router = createBrowserRouter([
@@ -73,8 +79,12 @@ export const router = createBrowserRouter([
         element: <Battle/>
       },
       {
+        path: 'arena/:id',
+        element: <ArenaRoute />
+      },
+      {
         path: 'partita/:id',
-        element: <PartitaRoute />
+        element: <LegacyPartitaRoute />
       },
       {
         path: 'mazzi',
