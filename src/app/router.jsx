@@ -23,6 +23,7 @@ import PrivacyPolicy from '../features/info/pages/privacypolicy/PrivacyPolicy'
 import CookiePreferences from '../features/info/pages/cookiepreferences/CookiePreferences'
 import Glossary from '../features/info/pages/glossary/Glossary'
 import NotFound from '../shared/pages/notfound/NotFound'
+import Backoffice from '../features/backoffice/pages/backoffice/Backoffice'
 
 
 function PartitaRoute() {
@@ -34,6 +35,10 @@ export const router = createBrowserRouter([
   {
     path: '/',
     element: <Landing />
+  },
+  {
+    path: '/backoffice',
+    element: <Backoffice />
   },
   {
     element: <AuthLayout />,

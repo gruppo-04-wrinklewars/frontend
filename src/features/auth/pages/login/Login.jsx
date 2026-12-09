@@ -1,4 +1,5 @@
 import { useContext, useState } from 'react'
+import FeedbackNotice from '../../../../shared/components/feedbacknotice/FeedbackNotice'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { UserContext } from '../../../../shared/context/Context'
 import { authService } from '../../services/authService'
@@ -57,7 +58,7 @@ function Login() {
           </Link>
         </div>
 
-        {error && <p role='alert'>{error}</p>}
+        {error && <FeedbackNotice message={error} />}
         <Button title='Accedi' variant='bordeaux' type='submit' disabled={loading} className={styles.button} />
 
       </form>

@@ -1,0 +1,7 @@
+.log { min-width: 0; overflow-wrap: anywhere; }
+.log summary { cursor: pointer; }
+.turns { display: grid; gap: var(--space-sm); margin-top: var(--space-sm); }
+.turn { display: grid; gap: var(--space-xs); padding: var(--space-sm); border: 1px solid var(--border-dark); border-radius: var(--radius-md); }
+.rounds { display: grid; gap: var(--space-xs); }
+.round { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-xs); }
+@media (max-width: 600px) { .round { grid-template-columns: 1fr; } }

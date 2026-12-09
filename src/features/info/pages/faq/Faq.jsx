@@ -1,4 +1,5 @@
 import { getAsset } from '../../../../shared/utils/getAsset'
+import FeedbackNotice from '../../../../shared/components/feedbacknotice/FeedbackNotice'
 import { useNavigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { infoService } from '../../services/infoService'
@@ -6,6 +7,8 @@ import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
 import Section from '../../../../shared/components/section/Section'
 import Button from '../../../../shared/components/button/Button'
 import FaqItem from '../../components/faqitem/FaqItem'
+import Searchbar from '../../../../shared/components/inputs/searchbar/Searchbar'
+import { faqLevels, faqOptions, filterFaqs } from '../../utils/faqFilters'
 import styles from './Faq.module.css'
 
 
@@ -19,12 +22,19 @@ function Faq() {
   const navigate = useNavigate()
   const [faqs, setFaqs] = useState([])
   const [error, setError] = useState('')
+  const [loading, setLoading] = useState(true)
+  const [query, setQuery] = useState('')
+  const [filters, setFilters] = useState(['', '', ''])
 
   useEffect(() => {
     infoService.publications()
       .then((items) => setFaqs(items.filter((item) => item.kind === 'faq')))
       .catch((failure) => setError(failure.message))
+      .finally(() => setLoading(false))
   }, [])
+
+  const visible = filterFaqs(faqs, query, filters)
+  const changeFilter = (level, value) => setFilters(current => current.map((item, index) => index < level ? item : index === level ? value : ''))
 
   return (
     <>
@@ -62,9 +72,28 @@ function Faq() {
             le domande che fanno quotidianamente gli utenti ma se non trovi quello che cerchi
             puoi procedere a contattarci.
           </p>
-          {error && <p role='alert'>{error}</p>}
+          {error && <FeedbackNotice message={error} />}
+          <div className={styles.filters} aria-label='Filtri FAQ'>
+            <Searchbar placeholder='Cerca nelle FAQ ...' value={query} onChange={(event) => setQuery(event.target.value)} />
+            <div className={styles.categories}>
+              {faqLevels.map((label, level) => (
+                <label key={label} className={styles.filter}>
+                  <span className='text-body-semi-bold'>{label}</span>
+                  <select value={filters[level]} onChange={(event) => changeFilter(level, event.target.value)}>
+                    <option value=''>Tutte</option>
+                    {faqOptions(faqs, filters, level).map(option => <option key={option} value={option}>{option}</option>)}
+                  </select>
+                </label>
+              ))}
+            </div>
+            <div className={styles.filterFooter}>
+              <p role='status' className='text-body-big'>{loading ? 'Caricamento FAQ…' : `${visible.length} di ${faqs.length} domande`}</p>
+              <Button title='Azzera filtri' size='small' variant='bordeaux' disabled={!query && filters.every(value => !value)} handleClick={() => { setQuery(''); setFilters(['', '', '']) }} />
+            </div>
+          </div>
+          {!loading && !error && !visible.length && <p className='text-body-big'>Nessuna domanda corrisponde ai filtri selezionati.</p>}
           <ul className={styles.faqs}>
-            {faqs.map((faq, index) => (
+            {visible.map((faq, index) => (
               <FaqItem key={faq.id} question={faq.title} answer={faq.content} defaultOpen={index === 0} />
             ))}
           </ul>

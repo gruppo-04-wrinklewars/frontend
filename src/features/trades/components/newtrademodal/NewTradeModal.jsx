@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import FeedbackNotice from '../../../../shared/components/feedbacknotice/FeedbackNotice'
 import Modal from '../../../../shared/components/modal/Modal'
 import Tile from '../../../../shared/components/tile/Tile'
 import Icon from '../../../../shared/components/icon/Icon'
@@ -64,7 +65,7 @@ function NewTradeModal({ opponent, offerSlots, requestSlots, busy, error, onSend
           </Section>
         </div>
 
-        {error && <p role='alert'>{error}</p>}
+        {error && <FeedbackNotice message={error} />}
         <div className={styles.actions}>
           <Button title='Annulla' variant='bordeaux' size='medium' className={styles.button} handleClick={onClose} />
           <Button title='Invia proposta' size='medium' type='submit' disabled={busy || !offer || !request} className={styles.button} />

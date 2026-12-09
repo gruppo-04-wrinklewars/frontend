@@ -1,4 +1,5 @@
 import { getAsset } from '../../../../shared/utils/getAsset'
+import FeedbackNotice from '../../../../shared/components/feedbacknotice/FeedbackNotice'
 import { useContext, useEffect, useState } from 'react'
 import { UserContext } from '../../../../shared/context/Context'
 import { shopService } from '../../services/shopService'
@@ -64,7 +65,7 @@ function Shop() {
         <section aria-labelledby='packs-title'>
           <h2 id='packs-title' className='visually-hidden'>Pacchetti</h2>
           {loading && <p role='status'>Caricamento pacchetti…</p>}
-          {error && <p role='alert'>{error}</p>}
+          {error && <FeedbackNotice message={error} />}
           {message && <p role='status'>{message}</p>}
           <ul className={styles.packs}>
             {packs.map((pack) => (

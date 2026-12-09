@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import FeedbackNotice from '../../../../shared/components/feedbacknotice/FeedbackNotice'
 import { cardService } from '../../../../shared/services/cardService'
 import { cardView } from '../../../../shared/utils/cardView'
 import { deckService } from '../../services/deckService'
@@ -12,6 +13,7 @@ import ValidationItem from '../../components/validationitem/ValidationItem'
 import ValidationCounter from '../../components/validationcounter/ValidationCounter'
 import CheckLine from '../../components/checkline/CheckLine'
 import DeckListItem from '../../components/decklistitem/DeckListItem'
+import DeckActionModal from '../../components/deckactionmodal/DeckActionModal'
 import styles from './Decks.module.css'
 
 
@@ -27,6 +29,10 @@ function Decks() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
+  const [deckAction, setDeckAction] = useState(null)
+  const [actionBusy, setActionBusy] = useState(false)
+  const [actionError, setActionError] = useState('')
+  const [message, setMessage] = useState('')
 
   const loadData = useCallback(async () => {
     const [catalog, collection, deckList, gameRules] = await Promise.all([
@@ -81,7 +87,8 @@ function Decks() {
   }
 
   const save = async () => {
-    if (saving) return
+    if (saving || actionBusy) return
+    setMessage('')
     if (!name.trim()) {
       setError('Inserisci un nome per il mazzo.')
       return
@@ -104,6 +111,7 @@ function Decks() {
   }
 
   const edit = (deck) => {
+    setMessage('')
     setOpenMenu(null)
     setEditingId(deck?.id ?? null)
     setName(deck?.name || '')
@@ -113,32 +121,57 @@ function Decks() {
     setSelected(counts)
   }
 
-  const remove = async (id) => {
-    if (!window.confirm('Vuoi eliminare questo mazzo?')) return
-    try {
-      setOpenMenu(null)
-      await deckService.deleteDeck(id)
-      await loadData()
-      if (editingId === id) {
-        setEditingId(null)
-        setName('')
-        setSelected({})
-      }
-    } catch (requestError) {
-      setError(requestError.message)
-    }
+  const openAction = (type, deck) => {
+    if (saving || actionBusy) return
+    setOpenMenu(null)
+    setError('')
+    setMessage('')
+    setActionError('')
+    setDeckAction({ type, deck })
   }
 
-  const rename = async (deck) => {
-    const newName = window.prompt('Nuovo nome del mazzo', deck.name)
-    if (!newName?.trim()) return
+  const closeAction = () => {
+    if (!actionBusy) setDeckAction(null)
+  }
+
+  const confirmAction = async (newName) => {
+    if (!deckAction || actionBusy) return
+    const { type, deck } = deckAction
+    const trimmed = newName.trim()
+    if (type === 'rename' && !trimmed) {
+      setActionError('Inserisci un nome per il mazzo.')
+      return
+    }
+    if (type === 'rename' && rules?.maxDeckNameLength && trimmed.length > rules.maxDeckNameLength) {
+      setActionError(`Il nome può contenere al massimo ${rules.maxDeckNameLength} caratteri.`)
+      return
+    }
+    setActionBusy(true)
+    setActionError('')
     try {
-      setOpenMenu(null)
-      await deckService.renameDeck(deck.id, newName.trim())
-      if (editingId === deck.id) setName(newName.trim())
-      await loadData()
+      if (type === 'delete') {
+        await deckService.deleteDeck(deck.id)
+        setDecks(current => current.filter(item => item.id !== deck.id))
+        if (editingId === deck.id) {
+          setEditingId(null)
+          setName('')
+          setSelected({})
+        }
+      } else {
+        await deckService.renameDeck(deck.id, trimmed)
+        setDecks(current => current.map(item => item.id === deck.id ? { ...item, name: trimmed } : item))
+        if (editingId === deck.id) setName(trimmed)
+      }
+      setMessage(type === 'delete' ? 'Mazzo eliminato.' : 'Mazzo rinominato.')
+      try { await loadData() } catch (requestError) {
+        setMessage('')
+        setError(requestError.message)
+      }
+      setDeckAction(null)
     } catch (requestError) {
-      setError(requestError.message)
+      setActionError(requestError.message)
+    } finally {
+      setActionBusy(false)
     }
   }
 
@@ -254,8 +287,8 @@ function Decks() {
                 deck={{ ...deck, cards: deck.cardIds.length, weight: deck.cardIds.reduce((sum, id) => sum + (models.get(id)?.weight || 0), 0) }}
                 active={editingId === deck.id}
                 handleEdit={() => edit(deck)}
-                handleRename={() => rename(deck)}
-                handleDelete={() => remove(deck.id)}
+                handleRename={() => openAction('rename', deck)}
+                handleDelete={() => openAction('delete', deck)}
                 isMenuOpen={openMenu === deck.id}
                 handleMenu={() => setOpenMenu((current) => current === deck.id ? null : deck.id)}
               />
@@ -263,8 +296,14 @@ function Decks() {
           </ul>
         </Section>
 
-        {error && <p role='alert'>{error}</p>}
+        {error && <FeedbackNotice message={error} floating onDismiss={() => setError('')} />}
+        {!error && message && <FeedbackNotice message={message} type='success' floating onDismiss={() => setMessage('')} />}
       </div>
+      {deckAction && <DeckActionModal
+        key={`${deckAction.type}-${deckAction.deck.id}`}
+        type={deckAction.type} deck={deckAction.deck} busy={actionBusy}
+        error={actionError} onClose={closeAction} onConfirm={confirmAction}
+      />}
     </>
   )
 }

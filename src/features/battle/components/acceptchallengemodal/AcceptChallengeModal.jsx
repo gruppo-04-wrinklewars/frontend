@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import FeedbackNotice from '../../../../shared/components/feedbacknotice/FeedbackNotice'
 import Modal from '../../../../shared/components/modal/Modal'
 import Avatar from '../../../../shared/components/avatar/Avatar'
 import ModeBadge from '../../../../shared/components/badges/modebadge/ModeBadge'
@@ -36,7 +37,7 @@ function AcceptChallengeModal({ battle, decks, working, error, onClose, onAccept
           <DeckCarousel decks={decks} selectedId={selectedDeck} handleSelect={setSelectedDeck} />
         </div>
 
-        {error && <p role='alert'>{error}</p>}
+        {error && <FeedbackNotice message={error} />}
         <div className={styles.actions}>
           <Button title='Rifiuta' variant='bordeaux' className={styles.button} disabled={working} handleClick={onReject} />
           <Button title='Accetta' className={styles.button} disabled={working || !selectedDeck} handleClick={() => onAccept(selectedDeck)} />

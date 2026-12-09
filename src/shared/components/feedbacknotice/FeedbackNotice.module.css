@@ -1,0 +1,38 @@
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--space-sm);
+  border: 2px solid;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  text-align: left;
+}
+.error {
+  background: var(--state-danger-light);
+  color: var(--text-primary);
+  border-color: var(--state-danger);
+}
+.success {
+  background: var(--state-success-light);
+  color: #245d18;
+  border-color: var(--state-success);
+}
+.copy { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.copy p { margin-top: var(--space-xxs); color: var(--text-black); white-space: pre-line; }
+.close { display: flex; padding: 4px; flex-shrink: 0; border-radius: var(--radius-sm); }
+.close:focus-visible { outline: 2px solid var(--border-dark); outline-offset: 2px; }
+.floating {
+  position: fixed;
+  z-index: 95;
+  inset-inline-end: var(--space-md);
+  top: 76px;
+  width: min(440px, calc(100vw - 40px));
+  max-height: calc(100dvh - 100px);
+  overflow: auto;
+}
+@media (max-width: 600px) {
+  .floating { inset-inline-end: var(--space-xs); width: calc(100vw - 20px); }
+}

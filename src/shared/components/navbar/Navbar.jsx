@@ -1,4 +1,5 @@
 import { useContext, useEffect, useState } from 'react'
+import FeedbackNotice from '../feedbacknotice/FeedbackNotice'
 import { Link, useNavigate } from 'react-router-dom'
 import { UserContext } from '../../context/Context'
 import { notificationService } from '../../services/notificationService'
@@ -133,7 +134,7 @@ function Navbar({ isMenuOpen, handleMenu }) {
         onOpen: () => openNotification(item),
       }))} />}
 
-      {error && <span role='alert'>{error}</span>}
+      {error && <FeedbackNotice message={error} floating onDismiss={() => setError('')} />}
     </header>
   )
 }

@@ -1,4 +1,5 @@
 import { getAsset } from '../../../../shared/utils/getAsset'
+import FeedbackNotice from '../../../../shared/components/feedbacknotice/FeedbackNotice'
 import { useContext, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { UserContext } from '../../../../shared/context/Context'
@@ -92,6 +93,25 @@ function Battle() {
     }
   }
 
+  const findOpponent = async () => {
+    if (busy) return
+    setWorking(true)
+    setError('')
+    setMessage('')
+    try {
+      const challenge = await battleService.automatic(selectedDeck)
+      setChallenges((items) => [challenge, ...items.filter((item) => item.id !== challenge.id)])
+      setMessage(challenge.opponentName
+        ? `Sfida automatica inviata a ${challenge.opponentName}. In attesa di accettazione.`
+        : 'Sfida automatica inviata. In attesa di accettazione.')
+      setList('sent')
+    } catch (failure) {
+      setError(failure.message)
+    } finally {
+      setWorking(false)
+    }
+  }
+
   const act = async (battle, action, deckId) => {
     if (working) return
     setWorking(true)
@@ -177,6 +197,7 @@ function Battle() {
               />
               <Button title='Invia' size='medium' type='submit' disabled={busy} />
             </div>
+            <Button title='Trova avversario automatico' icon='ricerca' size='medium' disabled={busy} handleClick={findOpponent} />
           </form>
 
         </Section>
@@ -225,8 +246,8 @@ function Battle() {
 
       </div>
 
-      {error && !openedBattle && <p role='alert'>{error}</p>}
-      {message && <p role='status'>{message}</p>}
+      {error && !openedBattle && <FeedbackNotice message={error} floating onDismiss={() => setError('')} />}
+      {!error && message && <FeedbackNotice message={message} type='success' floating onDismiss={() => setMessage('')} />}
       {openedBattle &&
         <AcceptChallengeModal
           battle={openedBattle}

@@ -57,3 +57,15 @@
   display: none;
  }
 }
+
+/* FAQ filters only; retain the existing accordion and page layout. */
+.filters { display: grid; gap: var(--space-xs); min-width: 0; }
+.categories { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: var(--space-xs); }
+.filter { display: flex; flex-direction: column; gap: var(--space-xxs); min-width: 0; color: var(--text-secondary); }
+.filter select {
+  width: 100%; min-width: 0; height: 45px;
+  font: inherit; color: var(--text-black); background: var(--bg-light);
+  border: 1.5px solid var(--border-black); border-radius: var(--radius-sm); padding: 0 var(--space-xs);
+}
+.filter select:focus-visible { outline: 2px solid var(--border-dark); }
+.filterFooter { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-xs); }

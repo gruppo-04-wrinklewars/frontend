@@ -1,4 +1,5 @@
 import Modal from '../../../../shared/components/modal/Modal'
+import FeedbackNotice from '../../../../shared/components/feedbacknotice/FeedbackNotice'
 import Avatar from '../../../../shared/components/avatar/Avatar'
 import Icon from '../../../../shared/components/icon/Icon'
 import Section from '../../../../shared/components/section/Section'
@@ -70,7 +71,7 @@ function TradeDetailModal({ trade, direction, models, busy, error, onAccept, onD
           </Section>
         </div>
 
-        {error && <p role='alert'>{error}</p>}
+        {error && <FeedbackNotice message={error} />}
         <div className={styles.actions}>
           <Button title={direction === 'received' ? 'Rifiuta' : 'Annulla scambio'} variant='bordeaux' className={styles.button} disabled={busy} handleClick={onDecline} />
           {direction === 'received' &&

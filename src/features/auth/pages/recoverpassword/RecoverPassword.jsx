@@ -1,4 +1,5 @@
 import { authService } from '../../services/authService'
+import FeedbackNotice from '../../../../shared/components/feedbacknotice/FeedbackNotice'
 import { getAsset } from '../../../../shared/utils/getAsset'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -59,7 +60,7 @@ function RecoverPassword() {
 
       <form className={styles.form} onSubmit={handleSubmit}>
         <LoginInput type='mail' id='email' name='email' placeholder='Email' autoComplete='email' />
-        {error && <p role='alert'>{error}</p>}
+        {error && <FeedbackNotice message={error} />}
         <Button title='Invia Email' variant='bordeaux' type='submit' disabled={loading} className={styles.button} />
         <Link to='/accesso' className={styles.back}>
           <img src={getAsset('decorations/arrow-back.svg')} alt='' />

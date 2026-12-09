@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import FeedbackNotice from '../../../../shared/components/feedbacknotice/FeedbackNotice'
 import { infoService } from '../../services/infoService'
 import { getAsset } from '../../../../shared/utils/getAsset'
 import { contactReasons } from '../../data/info'
@@ -96,7 +97,7 @@ function Contact() {
               <label htmlFor='contact-message' className={`text-h5 ${styles.label}`}>Messaggio</label>
               <TextInput id='contact-message' name='message' type='textarea' placeholder='Scrivi qui il tuo messaggio' />
             </div>
-            {error && <p role='alert'>{error}</p>}
+            {error && <FeedbackNotice message={error} />}
             {message && <p role='status'>{message}</p>}
             <Button title='Invia messaggio' icon='aeroplanino' type='submit' disabled={loading} className={styles.button} />
           </form>

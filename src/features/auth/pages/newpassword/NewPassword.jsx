@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import FeedbackNotice from '../../../../shared/components/feedbacknotice/FeedbackNotice'
 import { authService } from '../../services/authService'
 import { useNavigate } from 'react-router-dom'
 import LoginInput from '../../components/logininput/LoginInput'
@@ -54,7 +55,7 @@ function NewPassword() {
       <form className={styles.form} onSubmit={handleSubmit}>
         <LoginInput type='password' id='password' name='password' placeholder='Password' autoComplete='new-password' />
         <LoginInput type='password' id='confirm-password' name='confirmPassword' placeholder='Conferma Password' autoComplete='new-password' />
-        {error && <p role='alert'>{error}</p>}
+        {error && <FeedbackNotice message={error} />}
         <Button title='Conferma' variant='bordeaux' type='submit' disabled={loading} className={styles.button} />
       </form>
     </>
