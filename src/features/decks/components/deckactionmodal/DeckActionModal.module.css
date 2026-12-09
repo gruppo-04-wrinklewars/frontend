@@ -1,0 +1,5 @@
+.modal { width: 530px; }
+.form { display: flex; flex-direction: column; align-items: center; gap: var(--space-sm); text-align: center; overflow-wrap: anywhere; }
+.field { display: flex; width: 100%; flex-direction: column; gap: var(--space-xxs); text-align: left; color: var(--text-secondary); }
+.actions { width: 100%; display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.actions > button { flex: 1 1 120px; }

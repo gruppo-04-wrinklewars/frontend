@@ -1,4 +1,5 @@
 import { useContext, useEffect, useState } from 'react'
+import FeedbackNotice from '../../../../shared/components/feedbacknotice/FeedbackNotice'
 import { UserContext } from '../../../../shared/context/Context'
 import { cardService } from '../../../../shared/services/cardService'
 import { cardView, factionNames, rarityNames } from '../../../../shared/utils/cardView'
@@ -108,7 +109,7 @@ function Collection() {
 
       </div>
 
-      {error && <p role='alert'>{error}</p>}
+      {error && <FeedbackNotice message={error} floating onDismiss={() => setError('')} />}
       {openedCard &&
         <CardDetailModal
           card={openedCard}

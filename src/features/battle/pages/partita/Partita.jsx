@@ -1,10 +1,12 @@
 import { useContext, useEffect, useMemo, useRef, useState } from 'react'
+import FeedbackNotice from '../../../../shared/components/feedbacknotice/FeedbackNotice'
 import { Link } from 'react-router-dom'
 import { UserContext } from '../../../../shared/context/Context'
 import { getApiUrl } from '../../../../shared/services/api'
 import { getAsset } from '../../../../shared/utils/getAsset'
 import { cards } from '../../../../shared/data/cards'
 import { battleService } from '../../services/battleService'
+import BattleLog from '../../components/battlelog/BattleLog'
 import Avatar from '../../../../shared/components/avatar/Avatar'
 import Button from '../../../../shared/components/button/Button'
 import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
@@ -150,6 +152,7 @@ function Partita({ id }) {
             otherHouse: match.opponentHousePoints,
             opponentName: match.opponentName,
             outcome: match.outcome,
+            reason: match.reason,
           }
         }
         if (!active) return
@@ -222,13 +225,14 @@ function Partita({ id }) {
             <strong>{result}</strong><span>{houses[0]} – {houses[1]}</span>
           </div>}
         </div>
-        {error && <p role='alert'>{error}</p>}
+        {error && <FeedbackNotice message={error} />}
         {!error && !progress && <p role='status'>Caricamento partita…</p>}
         {!error && skip && !completed && <p role='status'>In attesa del risultato ufficiale…</p>}
         <div className={styles.actions}>
           <Link to='/battaglia'>Torna a Battaglia</Link>
           {!skip && !result && <Button title='Salta animazioni' size='medium' handleClick={() => setSkip(true)} />}
         </div>
+        <BattleLog progress={progress} playerName={user.nickname || user.displayName || 'Tu'} opponentName={opponentName} />
       </div>
     </>
   )

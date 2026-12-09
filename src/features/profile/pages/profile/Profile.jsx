@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom'
+import FeedbackNotice from '../../../../shared/components/feedbacknotice/FeedbackNotice'
 import { useContext, useEffect, useState } from 'react'
 import { UserContext } from '../../../../shared/context/Context'
 import { profileService } from '../../services/profileService'
@@ -158,7 +159,7 @@ function Profile() {
 
       </div>
 
-      {error && <p role='alert'>{error}</p>}
+      {error && <FeedbackNotice message={error} floating onDismiss={() => setError('')} />}
       {message && <p role='status'>{message}</p>}
       {showDelete && <DeleteAccountModal onClose={() => setShowDelete(false)} onDelete={deleteAccount} />}
     </>

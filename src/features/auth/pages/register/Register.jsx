@@ -1,4 +1,5 @@
 import { useContext, useState } from 'react'
+import FeedbackNotice from '../../../../shared/components/feedbacknotice/FeedbackNotice'
 import { UserContext } from '../../../../shared/context/Context'
 import { authService } from '../../services/authService'
 import { useNavigate } from 'react-router-dom'
@@ -64,7 +65,7 @@ function Register() {
 
         <Checkbox title='Ricordami' name='remember' />
 
-        {error && <p role='alert'>{error}</p>}
+        {error && <FeedbackNotice message={error} />}
         <Button title='Registrati' variant='bordeaux' type='submit' disabled={loading} className={styles.button} />
 
       </form>

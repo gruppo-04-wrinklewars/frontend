@@ -1,4 +1,5 @@
 import { useContext, useEffect, useState } from 'react'
+import FeedbackNotice from '../../../../shared/components/feedbacknotice/FeedbackNotice'
 import { UserContext } from '../../../../shared/context/Context'
 import { cardView } from '../../../../shared/utils/cardView'
 import { matchView, tradeView } from '../../../../shared/utils/activityView'
@@ -148,7 +149,7 @@ function Dashboard() {
 
       </div>
 
-      {error && <p role='alert'>{error}</p>}
+      {error && <FeedbackNotice message={error} floating onDismiss={() => setError('')} />}
       {openedPack && <OpenPackModal pack={openedPack} onClose={() => setOpenedPack(null)} />}
     </>
   )

@@ -1,4 +1,5 @@
 import { infoService } from '../../services/infoService'
+import FeedbackNotice from '../../../../shared/components/feedbacknotice/FeedbackNotice'
 import { useEffect, useState } from 'react'
 import { cookies } from '../../data/info'
 import HeadingPage from '../../../../shared/components/headingpage/HeadingPage'
@@ -106,7 +107,7 @@ function CookiePreferences() {
             ))}
           </ul>
 
-          {error && <p role='alert'>{error}</p>}
+          {error && <FeedbackNotice message={error} />}
           {message && <p role='status'>{message}</p>}
           <Button title='Salva preferenze' className={styles.button} disabled={loading} handleClick={save} />
 

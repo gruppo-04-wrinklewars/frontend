@@ -5,6 +5,9 @@ export const battleService = {
   send: (recipientId, deckId) => apiRequest('/challenges', {
     method: 'POST', ...body({ recipientId: String(recipientId), deckId: String(deckId), mode: 'BASE' }),
   }),
+  automatic: (deckId) => apiRequest('/challenges/automatic', {
+    method: 'POST', ...body({ deckId: String(deckId), mode: 'BASE' }),
+  }),
   accept: (id, deckId) => apiRequest('/challenges/' + id + '/accept', {
     method: 'POST', ...body({ deckId: String(deckId) }),
   }),

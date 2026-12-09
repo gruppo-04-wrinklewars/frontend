@@ -1,4 +1,5 @@
 import { useCallback, useContext, useEffect, useState } from 'react'
+import FeedbackNotice from '../../../../shared/components/feedbacknotice/FeedbackNotice'
 import { UserContext } from '../../../../shared/context/Context'
 import { cardService } from '../../../../shared/services/cardService'
 import { playerService } from '../../../../shared/services/playerService'
@@ -186,7 +187,7 @@ function Trades() {
 
       </div>
 
-      {error && !showTrade && !showNewTrade && <p role='alert'>{error}</p>}
+      {error && !showTrade && !showNewTrade && <FeedbackNotice message={error} floating onDismiss={() => setError('')} />}
       {showTrade &&
         <TradeDetailModal
           trade={showTrade.trade}
